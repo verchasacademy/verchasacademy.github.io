@@ -162,21 +162,19 @@ button:hover{
 <input type="text" name="Current School/College" placeholder="Current School / College" required>
 
 <h3>Academic Performance</h3>
-<input 
-  type="text" 
-  name="High_School_Marks" 
-  placeholder="High School Marks (%) or NA" 
-  pattern="^([0-9]{1,2}|100|NA|na)$"
-  title="Enter marks between 0–100 or NA"
+<input
+  type="text"
+  name="High_School_Marks"
+  placeholder="High School Marks (0–100, decimal allowed, or NA)"
+  oninput="validateMarks(this)"
   required
 >
 
-<input 
-  type="text" 
-  name="Inter_Marks" 
-  placeholder="Intermediate Marks (%) or NA" 
-  pattern="^([0-9]{1,2}|100|NA|na)$"
-  title="Enter marks between 0–100 or NA"
+<input
+  type="text"
+  name="Inter_Marks"
+  placeholder="Intermediate Marks (0–100, decimal allowed, or NA)"
+  oninput="validateMarks(this)"
   required
 >
 
@@ -189,7 +187,14 @@ Write <b>NA</b> if the exam has not been appeared yet.
 <input type="email" name="Email" placeholder="Email Address">
 <textarea name="Address" rows="3" placeholder="Full Address" required></textarea>
 
-<input type="text" name="Aadhaar Number" placeholder="Aadhaar Number (12 digits)" pattern="[0-9]{12}" required>
+<input
+  type="tel"
+  name="Aadhaar Number"
+  placeholder="Aadhaar Number (12 digits)"
+  maxlength="12"
+  inputmode="numeric"
+  required
+>
 <div class="note">
 Aadhaar details will be kept confidential and used only for official admission purposes.
 </div>
@@ -248,7 +253,10 @@ Aadhaar details will be kept confidential and used only for official admission p
 
 <input type="hidden" name="_subject" value="New Student Registration – Verchas Academy">
 <input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="thankyou.html">
+<input type="hidden" name="_next" value="https://verchasacademy.in/thankyou.html">
+<p id="formError" style="color:red; font-weight:600; display:none; margin-top:10px;">
+Please check the highlighted fields. Some information is invalid or missing.
+</p>
 
 </form>
 
@@ -258,44 +266,57 @@ Aadhaar details will be kept confidential and used only for official admission p
 document.addEventListener("DOMContentLoaded", function () {
   const dob = document.getElementById("dob");
 
-  dob.addEventListener("input", function () {
-    let value = dob.value.replace(/[^0-9]/g, "");
+  dob.addEventListener("input", function (e) {
+    let raw = dob.value.replace(/[^0-9]/g, "");
 
-    if (value.length > 8) value = value.slice(0, 8);
+    // limit to DDMMYYYY
+    if (raw.length > 8) raw = raw.slice(0, 8);
 
-    let day = value.slice(0, 2);
-    let month = value.slice(2, 4);
-    let year = value.slice(4, 8);
-
-    // Validate day
-    if (day.length === 2 && (day < "01" || day > "31")) {
-      dob.value = "";
-      return;
-    }
-
-    // Validate month
-    if (month.length === 2 && (month < "01" || month > "12")) {
-      dob.value = day + "/";
-      return;
-    }
-
-    // Validate year
-    if (year.length === 4) {
-      const currentYear = new Date().getFullYear().toString();
-      if (year > currentYear) {
-        dob.value = day + "/" + month + "/";
+    // ---------- VALIDATION ----------
+    if (raw.length >= 2) {
+      const dd = parseInt(raw.slice(0, 2), 10);
+      if (dd < 1 || dd > 31) {
+        dob.value = "";
         return;
       }
     }
 
-    // Auto format
-    if (value.length > 4) {
-      dob.value = day + "/" + month + "/" + year;
-    } else if (value.length > 2) {
-      dob.value = day + "/" + month;
-    } else {
-      dob.value = value;
+    if (raw.length >= 4) {
+      const mm = parseInt(raw.slice(2, 4), 10);
+      if (mm < 1 || mm > 12) {
+        dob.value = "";
+        return;
+      }
     }
+
+    if (raw.length === 8) {
+      const yyyy = parseInt(raw.slice(4, 8), 10);
+      const currentYear = new Date().getFullYear();
+      if (yyyy > currentYear) {
+        dob.value = "";
+        return;
+      }
+    }
+
+    // ---------- FORCE "/" INSERTION ----------
+    let formatted = "";
+
+    if (raw.length <= 2) {
+      formatted = raw;
+      if (raw.length === 2) formatted += "/";
+    } 
+    else if (raw.length <= 4) {
+      formatted = raw.slice(0, 2) + "/" + raw.slice(2);
+      if (raw.length === 4) formatted += "/";
+    } 
+    else {
+      formatted =
+        raw.slice(0, 2) + "/" +
+        raw.slice(2, 4) + "/" +
+        raw.slice(4);
+    }
+
+    dob.value = formatted;
   });
 });
 </script>
@@ -318,6 +339,64 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+</script>
+<script>
+const form = document.querySelector("form");
+const errorMsg = document.getElementById("formError");
+
+form.addEventListener("submit", function(e){
+  if(!form.checkValidity()){
+    e.preventDefault();
+    errorMsg.style.display = "block";
+    errorMsg.scrollIntoView({behavior:"smooth"});
+  }
+});
+</script>
+<script>
+function validateMarks(input) {
+  let value = input.value;
+
+  // Allow only digits, decimal point, or letters N/A
+  if (!/^[0-9NAna.]*$/.test(value)) {
+    input.value = "";
+    return;
+  }
+
+  // Handle NA / na
+  if (/^[A-Za-z]/.test(value)) {
+    if (!/^NA$/i.test(value)) {
+      // Allow partial typing: N or n
+      if (!/^N$/i.test(value)) {
+        input.value = "";
+      }
+    }
+    return;
+  }
+
+  // Handle numbers (including decimals)
+  if (/^[0-9.]+$/.test(value)) {
+
+    // More than one decimal → invalid
+    if ((value.match(/\./g) || []).length > 1) {
+      input.value = "";
+      return;
+    }
+
+    // Prevent starting with just "."
+    if (value === ".") {
+      input.value = "";
+      return;
+    }
+
+    const num = parseFloat(value);
+
+    // Must be <= 100
+    if (!isNaN(num) && num > 100) {
+      input.value = "";
+      return;
+    }
+  }
+}
 </script>
 </body>
 </html>

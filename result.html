@@ -301,10 +301,12 @@ const params = new URLSearchParams(window.location.search);
 
 // 1. Grab the exact sheet name directly from the URL (defaults to "Misc")
 const sheetName = params.get("sheet") || "Misc";
+const isMiscSheet = sheetName.toLowerCase() === "misc" || sheetName.toLowerCase() === "miscellaneous";
 
 // 2. Automatically generate the Page Title based on the sheet name
-const displayTitle = sheetName === "Misc" ? "Miscellaneous Result" : sheetName + " Result";
+const displayTitle = isMiscSheet ? "Scholarship Test Result" : sheetName + " Result";
 document.getElementById("pageTitle").textContent = displayTitle;
+document.title = displayTitle + " | Verchas Academy";
 
 const returnPage = params.get("lang") === "hi" ? "hindi.html" : "index.html";
 document.getElementById("homeBtn").href = returnPage;
@@ -378,7 +380,7 @@ function getResult() {
     })
     .then(data => {
         const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", """: "&quot;", "'": "&#39;"
         }[ch]));
         let rawMarks = String(data.marks ?? "");
         let tableHTML = "";
@@ -430,16 +432,19 @@ function getResult() {
         }
 
         const rankLabels = { 1: "1st", 2: "2nd", 3: "3rd" };
+        const rankScope = (data.isMisc || isMiscSheet) ? "in this test." : "in your batch.";
         const rankMessage = rankLabels[data.rank]
           ? "<div class='rank-message'><span class='rank-icon'>🏆🎉</span>" +
             "Congratulations! You ranked <strong>" + rankLabels[data.rank] +
-            "</strong> in your batch.</div>"
+            "</strong> " + rankScope + "</div>"
           : "";
+
+        const detailsLabel = (data.isMisc || isMiscSheet) ? "Details" : "Batch";
 
         resultDiv.innerHTML =
           "<div class='success'>" +
           "<div style='font-size: 1.15em; margin-bottom: 5px; color: #004aad;'>Name: <span style='color: #333;'><b>" + escapeHTML(data.name) + "</b></span></div>" +
-          (data.batch ? "<div style='font-size: 1em; margin-bottom: 8px; color: #004aad;'>Batch: <span style='color: #333;'><b>" + escapeHTML(data.batch) + "</b></span></div>" : "") +
+          (data.batch ? "<div style='font-size: 1em; margin-bottom: 8px; color: #004aad;'>" + detailsLabel + ": <span style='color: #333;'><b>" + escapeHTML(data.batch) + "</b></span></div>" : "") +
           rankMessage +
           tableHTML +
           "</div>";

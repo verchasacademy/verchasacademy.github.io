@@ -286,6 +286,7 @@
       id="mobile"
       placeholder="Registered Mobile Number"
       maxlength="10"
+      onkeydown="if(event.key==='Enter') getResult()"
     >
 
     <button id="viewResultBtn" onclick="getResult()">View Result</button>
@@ -380,7 +381,7 @@ function getResult() {
     })
     .then(data => {
         const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
-          "&": "&amp;", "<": "&lt;", ">": "&gt;", """: "&quot;", "'": "&#39;"
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
         }[ch]));
         let rawMarks = String(data.marks ?? "");
         let tableHTML = "";

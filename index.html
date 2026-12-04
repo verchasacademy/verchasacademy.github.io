@@ -149,7 +149,7 @@ nav{
 
 /* Hide duplicated links on Desktop */
 @media (min-width: 769px) {
-  .nav-links > *:nth-child(n+11) {
+  .nav-links > *:nth-child(n+10) {
      display: none !important;
   }
 }
@@ -2605,9 +2605,14 @@ white-space:normal;
   box-shadow: 0 18px 40px rgba(0,0,0,0.45);
 }
 
-/* Pushes the Scroll to Top button up so it doesn't overlap the new Study Zone button */
+/* ===== FLOATING SCHOLARSHIP RESULT BUTTON (ABOVE STUDY ZONE ON LHS) ===== */
+.floating-scholarship-lhs {
+  bottom: 95px;
+}
+
+/* Pushes the Scroll to Top button up so it doesn't overlap the LHS floating buttons */
 .scroll-to-top {
-  bottom: 100px !important;
+  bottom: 168px !important;
   left: 30px !important;
 }
 
@@ -2619,9 +2624,16 @@ white-space:normal;
     font-size: 1.05em;
     padding: 14px 26px;
   }
+
+  .floating-scholarship-lhs {
+    bottom: 78px;
+    left: 18px;
+    font-size: 1.05em;
+    padding: 14px 26px;
+  }
   
   .scroll-to-top {
-    bottom: 85px !important;
+    bottom: 142px !important;
     left: 25px !important;
   }
 .news-ticker-header {
@@ -2938,7 +2950,6 @@ white-space:normal;
     <a href="result.html?sheet=8th Minor">8th Minor Test</a>
   </div>
 </div>
-    <a href="result.html?sheet=Misc" class="cta-animate">Scholarship Result</a>
     <a href="career-guidance-cell.html" class="nav-btn career-btn">
   🎯Career Guidance</a>
     <a href="faq.html" class="cta-animate">FAQ</a>
@@ -2948,7 +2959,6 @@ white-space:normal;
     <a href="#about" class="cta-animate">About Us</a>
     <a href="#courses" class="cta-animate">Our Courses</a>
     <a href="#contact" class="cta-animate">Contact Us</a>
-    <a href="result.html?sheet=Misc" class="cta-animate">Scholarship Result</a>
     <a href="#founders" class="cta-animate">Know the Founders</a>
     <a href="#hods" class="cta-animate">Our Educators</a>
     <a href="career-guidance-cell.html" class="nav-btn career-btn">
@@ -3478,6 +3488,8 @@ Founded & Mentored by Dr Ambrish Sir, Mr Satish Sir and Mr Nikhil Sir, VERCHAS A
 </a>
 <!-- FLOATING ENROLL BUTTON -->
 <a href="registration.html" class="floating-enroll cta-animate">Enroll Now</a>
+<!-- FLOATING SCHOLARSHIP RESULT BUTTON (LHS) -->
+<a href="result.html?sheet=Misc" class="floating-mock-test floating-scholarship-lhs cta-animate">Scholarship Result</a>
 <!-- FLOATING STUDY ZONE BUTTON -->
 <a href="https://verchasacademy.in/studyzone" class="floating-mock-test cta-animate">Study Zone</a>
 <!-- Floating Result Button -->

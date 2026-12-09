@@ -303,7 +303,7 @@ const params = new URLSearchParams(window.location.search);
 const sheetName = params.get("sheet") || "Misc";
 
 // 2. Automatically generate the Page Title based on the sheet name
-const displayTitle = sheetName === "Misc" ? "Miscellaneous Result" : sheetName + " Result";
+const displayTitle = sheetName === "Misc" ? "Scholarship Result 2027" : sheetName + " Result";
 document.getElementById("pageTitle").textContent = displayTitle;
 
 const returnPage = params.get("lang") === "hi" ? "hindi.html" : "index.html";

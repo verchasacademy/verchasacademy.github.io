@@ -2732,6 +2732,59 @@ white-space:normal;
     display: none !important;
   }
 }
+/* ===== OLDER TESTS SUB-DROPDOWN ===== */
+.result-menu {
+  z-index: 100005 !important; /* Keeps menu above Call/WhatsApp icons */
+}
+
+.older-tests-group {
+  width: 100%;
+}
+
+.older-tests-group summary {
+  list-style: none;
+  cursor: pointer;
+  color: #004aad;
+  background: #e6eefc;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-weight: 800;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.older-tests-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.older-tests-group summary::after {
+  content: "▾";
+  font-size: 0.9em;
+  transition: transform 0.25s ease;
+}
+
+.older-tests-group[open] summary {
+  background: #004aad;
+  color: #ffffff;
+}
+
+.older-tests-group[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.older-tests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+  padding-left: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
 </style>
 <script type="application/ld+json">
 {
@@ -2849,17 +2902,21 @@ white-space:normal;
   <button type="button" class="cta-animate result-toggle">परीक्षा परिणाम</button>
   <div class="result-menu">
     <a href="result.html?sheet=Misc&lang=hi">स्कॉलरशिप टेस्ट</a>
-    <a href="result.html?sheet=1st Minor&lang=hi">1st माइनर टेस्ट</a>
-    <a href="result.html?sheet=2nd Minor&lang=hi">2nd माइनर टेस्ट</a>
-    <a href="result.html?sheet=3rd Minor&lang=hi">3rd माइनर टेस्ट</a>
-    <a href="result.html?sheet=4th Minor&lang=hi">4th माइनर टेस्ट</a>
-    <a href="result.html?sheet=5th Minor&lang=hi">5th माइनर टेस्ट</a>
-    <a href="result.html?sheet=6th Minor&lang=hi">6th माइनर टेस्ट</a>
-    <a href="result.html?sheet=7th Minor&lang=hi">7th माइनर टेस्ट</a>
-    <a href="result.html?sheet=8th Minor&lang=hi">8th माइनर टेस्ट</a>
     <a href="result.html?sheet=9th Minor&lang=hi">9th माइनर टेस्ट</a>
+    <details class="older-tests-group">
+      <summary>Older Tests</summary>
+      <div class="older-tests-list">
+        <a href="result.html?sheet=8th Minor&lang=hi">8th माइनर टेस्ट</a>
+        <a href="result.html?sheet=7th Minor&lang=hi">7th माइनर टेस्ट</a>
+        <a href="result.html?sheet=6th Minor&lang=hi">6th माइनर टेस्ट</a>
+        <a href="result.html?sheet=5th Minor&lang=hi">5th माइनर टेस्ट</a>
+        <a href="result.html?sheet=4th Minor&lang=hi">4th माइनर टेस्ट</a>
+        <a href="result.html?sheet=3rd Minor&lang=hi">3rd माइनर टेस्ट</a>
+        <a href="result.html?sheet=2nd Minor&lang=hi">2nd माइनर टेस्ट</a>
+        <a href="result.html?sheet=1st Minor&lang=hi">1st माइनर टेस्ट</a>
+      </div>
+    </details>
   </div>
-</div>
     <a href="career-guidance-cell-hindi.html" class="nav-btn career-btn">
   🎯करियर मार्गदर्शन</a>
     <a href="faq-hindi.html" class="cta-animate">सामान्य प्रश्न</a>
@@ -3408,18 +3465,22 @@ NEET एवं IIT-JEE अभ्यर्थियों के लिए हम
 <div class="result-dropdown floating-result-dropdown floating-enroll floating-scholarship cta-animate">
   <button type="button" class="result-toggle">परीक्षा परिणाम</button>
   <div class="result-menu">
-  <a href="result.html?sheet=Misc&lang=hi">स्कॉलरशिप टेस्ट</a>
-  <a href="result.html?sheet=1st Minor&lang=hi">1st माइनर टेस्ट</a>
-  <a href="result.html?sheet=2nd Minor&lang=hi">2nd माइनर टेस्ट</a>
-  <a href="result.html?sheet=3rd Minor&lang=hi">3rd माइनर टेस्ट</a>
-  <a href="result.html?sheet=4th Minor&lang=hi">4th माइनर टेस्ट</a>
-  <a href="result.html?sheet=5th Minor&lang=hi">5th माइनर टेस्ट</a>
-  <a href="result.html?sheet=6th Minor&lang=hi">6th माइनर टेस्ट</a>
-  <a href="result.html?sheet=7th Minor&lang=hi">7th माइनर टेस्ट</a>
-  <a href="result.html?sheet=8th Minor&lang=hi">8th माइनर टेस्ट</a>
-  <a href="result.html?sheet=9th Minor&lang=hi">9th माइनर टेस्ट</a>
-</div>
-</div>
+    <a href="result.html?sheet=Misc&lang=hi">स्कॉलरशिप टेस्ट</a>
+    <a href="result.html?sheet=9th Minor&lang=hi">9th माइनर टेस्ट</a>
+    <details class="older-tests-group">
+      <summary>Older Tests</summary>
+      <div class="older-tests-list">
+        <a href="result.html?sheet=8th Minor&lang=hi">8th माइनर टेस्ट</a>
+        <a href="result.html?sheet=7th Minor&lang=hi">7th माइनर टेस्ट</a>
+        <a href="result.html?sheet=6th Minor&lang=hi">6th माइनर टेस्ट</a>
+        <a href="result.html?sheet=5th Minor&lang=hi">5th माइनर टेस्ट</a>
+        <a href="result.html?sheet=4th Minor&lang=hi">4th माइनर टेस्ट</a>
+        <a href="result.html?sheet=3rd Minor&lang=hi">3rd माइनर टेस्ट</a>
+        <a href="result.html?sheet=2nd Minor&lang=hi">2nd माइनर टेस्ट</a>
+        <a href="result.html?sheet=1st Minor&lang=hi">1st माइनर टेस्ट</a>
+      </div>
+    </details>
+  </div>
 
 <!-- Scroll to Top Button -->
 <button id="scrollToTopBtn" class="scroll-to-top" aria-label="Scroll to top" title="Go to top">

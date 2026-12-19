@@ -2899,6 +2899,47 @@ white-space:normal;
 .result-menu:has(.older-tests-group[open]) > a {
   display: none !important;
 }
+/* ===== UNIFORM RESULT DROPDOWN BUTTONS & MOBILE OVERLAP FIX ===== */
+.result-menu a,
+.older-tests-group summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative;
+  width: 100%;
+  padding: 10px 14px !important;
+  background: #f4f7fb !important;
+  color: #004aad !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  font-size: 0.92em !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.older-tests-group summary::after {
+  position: absolute;
+  right: 12px;
+}
+
+.result-menu a:hover,
+.result-menu a:focus-visible,
+.older-tests-group summary:hover,
+.older-tests-group[open] summary {
+  background: #004aad !important;
+  color: #ffffff !important;
+}
+
+/* Mobile mein dropdown khulne par Call/WhatsApp buttons ke upar rahega */
+@media (max-width: 768px) {
+  nav:has(.result-dropdown.open) {
+    z-index: 100005 !important;
+  }
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -3777,6 +3818,25 @@ document.addEventListener("DOMContentLoaded", function () {
   const navLinks = document.querySelector(".nav-links");
   const dropdowns = document.querySelectorAll(".result-dropdown");
 
+  function positionMobileMenu(dropdown, menu) {
+    if (window.innerWidth > 768 || !dropdown.classList.contains("mobile-nav-result")) {
+      menu.style.left = "";
+      menu.style.right = "";
+      return;
+    }
+
+    const dropdownRect = dropdown.getBoundingClientRect();
+    const menuWidth = menu.offsetWidth || 210;
+    const margin = 12;
+
+    // Button ke neeche center karne ki koshish, lekin screen ke andar locked
+    const idealLeft = dropdownRect.left + (dropdownRect.width - menuWidth) / 2;
+    const clampedLeft = Math.max(margin, Math.min(idealLeft, window.innerWidth - menuWidth - margin));
+
+    menu.style.left = (clampedLeft - dropdownRect.left) + "px";
+    menu.style.right = "auto";
+  }
+
   dropdowns.forEach(function (dropdown) {
     const toggleBtn = dropdown.querySelector(".result-toggle");
     const menu = dropdown.querySelector(".result-menu");
@@ -3790,22 +3850,23 @@ document.addEventListener("DOMContentLoaded", function () {
       dropdowns.forEach(d => d.classList.remove("open"));
 
       if (willOpen) {
-        dropdown.classList.add("open");
         if (navLinks && window.innerWidth <= 768) {
           navLinks.style.animationPlayState = "paused";
         }
+        dropdown.classList.add("open");
+        positionMobileMenu(dropdown, menu);
       } else if (navLinks && window.innerWidth <= 768) {
         navLinks.style.animationPlayState = "running";
       }
     });
 
-    // Keeps menu open when tapping "Older Tests" inside it
+    // Andar "Older Tests / पुराने टेस्ट" click karne par menu open rahe
     menu.addEventListener("click", function (e) {
       e.stopPropagation();
     });
   });
 
-  // Close dropdown when tapping anywhere outside
+  // Screen par kahin aur tap karne par menu band ho jaye
   document.addEventListener("click", function () {
     dropdowns.forEach(d => d.classList.remove("open"));
     if (navLinks && window.innerWidth <= 768) {
@@ -3814,5 +3875,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
+
 </body>
 </html>

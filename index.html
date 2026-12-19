@@ -2883,6 +2883,22 @@ white-space:normal;
   max-height: 220px;
   overflow-y: auto;
 }
+/* ===== MOBILE RESULTS DROPDOWN CLICK FIX ===== */
+.result-dropdown.open .result-menu {
+  display: flex !important;
+}
+
+@media (max-width: 768px) {
+  .mobile-nav-result .result-menu {
+    left: 0;
+    right: auto;
+    top: calc(100% + 6px);
+  }
+}
+/* Older Tests khulne par Scholarship aur 9th Minor hide ho jayenge */
+.result-menu:has(.older-tests-group[open]) > a {
+  display: none !important;
+}
 </style>
 <script type="application/ld+json">
 {
@@ -3753,6 +3769,48 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Resume the marquee animation seamlessly
     navLinks.style.animationPlayState = 'running';
+  });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const navLinks = document.querySelector(".nav-links");
+  const dropdowns = document.querySelectorAll(".result-dropdown");
+
+  dropdowns.forEach(function (dropdown) {
+    const toggleBtn = dropdown.querySelector(".result-toggle");
+    const menu = dropdown.querySelector(".result-menu");
+    if (!toggleBtn || !menu) return;
+
+    toggleBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const willOpen = !dropdown.classList.contains("open");
+      dropdowns.forEach(d => d.classList.remove("open"));
+
+      if (willOpen) {
+        dropdown.classList.add("open");
+        if (navLinks && window.innerWidth <= 768) {
+          navLinks.style.animationPlayState = "paused";
+        }
+      } else if (navLinks && window.innerWidth <= 768) {
+        navLinks.style.animationPlayState = "running";
+      }
+    });
+
+    // Keeps menu open when tapping "Older Tests" inside it
+    menu.addEventListener("click", function (e) {
+      e.stopPropagation();
+    });
+  });
+
+  // Close dropdown when tapping anywhere outside
+  document.addEventListener("click", function () {
+    dropdowns.forEach(d => d.classList.remove("open"));
+    if (navLinks && window.innerWidth <= 768) {
+      navLinks.style.animationPlayState = "running";
+    }
   });
 });
 </script>

@@ -3713,6 +3713,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const navLinks = document.querySelector(".nav-links");
   const dropdowns = document.querySelectorAll(".result-dropdown");
 
+  function resetOlderTests(dropdown) {
+    dropdown.querySelectorAll(".older-tests-group").forEach(function (details) {
+      details.open = false;
+    });
+  }
+
   function positionMobileMenu(dropdown, menu) {
     if (window.innerWidth > 768 || !dropdown.classList.contains("mobile-nav-result")) {
       menu.style.left = "";
@@ -3724,7 +3730,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const menuWidth = menu.offsetWidth || 210;
     const margin = 12;
 
-    // Button ke neeche center karne ki koshish, lekin screen ke andar locked
     const idealLeft = dropdownRect.left + (dropdownRect.width - menuWidth) / 2;
     const clampedLeft = Math.max(margin, Math.min(idealLeft, window.innerWidth - menuWidth - margin));
 
@@ -3742,7 +3747,10 @@ document.addEventListener("DOMContentLoaded", function () {
       e.stopPropagation();
 
       const willOpen = !dropdown.classList.contains("open");
-      dropdowns.forEach(d => d.classList.remove("open"));
+      dropdowns.forEach(function (d) {
+        d.classList.remove("open");
+        resetOlderTests(d);
+      });
 
       if (willOpen) {
         if (navLinks && window.innerWidth <= 768) {
@@ -3755,21 +3763,31 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
+    // Desktop hover se mouse hatne par bhi Older Tests reset ho jaye
+    dropdown.addEventListener("mouseleave", function () {
+      if (window.innerWidth > 768) {
+        dropdown.classList.remove("open");
+        resetOlderTests(dropdown);
+      }
+    });
+
     // Andar "Older Tests / पुराने टेस्ट" click karne par menu open rahe
     menu.addEventListener("click", function (e) {
       e.stopPropagation();
     });
   });
 
-  // Screen par kahin aur tap karne par menu band ho jaye
+  // Screen par kahin aur tap/click karne par menu band + Older Tests reset
   document.addEventListener("click", function () {
-    dropdowns.forEach(d => d.classList.remove("open"));
+    dropdowns.forEach(function (d) {
+      d.classList.remove("open");
+      resetOlderTests(d);
+    });
     if (navLinks && window.innerWidth <= 768) {
       navLinks.style.animationPlayState = "running";
     }
   });
 });
 </script>
-
 </body>
 </html>

@@ -2830,7 +2830,7 @@ white-space:normal;
     display: none !important;
   }
 }
-/* ===== OLDER TESTS SUB-DROPDOWN ===== */
+/* ===== Minor Tests SUB-DROPDOWN ===== */
 .result-menu {
   z-index: 100005 !important; /* Keeps menu above Call/WhatsApp icons */
 }
@@ -2895,7 +2895,7 @@ white-space:normal;
     top: calc(100% + 6px);
   }
 }
-/* Older Tests khulne par Scholarship aur 9th Minor hide ho jayenge */
+/* Minor Tests khulne par Scholarship aur 9th Minor hide ho jayenge */
 .result-menu:has(.older-tests-group[open]) > a {
   display: none !important;
 }
@@ -3050,7 +3050,7 @@ white-space:normal;
     <a href="result.html?sheet=Misc">Scholarship Test</a>
     <a href="result.html?sheet=9th Minor">9th Minor Test</a>
     <details class="older-tests-group">
-      <summary>Older Tests</summary>
+      <summary>Minor Tests</summary>
       <div class="older-tests-list">
         <a href="result.html?sheet=8th Minor">8th Minor Test</a>
         <a href="result.html?sheet=7th Minor">7th Minor Test</a>
@@ -3612,7 +3612,7 @@ Founded & Mentored by Dr Ambrish Sir, Mr Satish Sir and Mr Nikhil Sir, VERCHAS A
     <a href="result.html?sheet=Misc">Scholarship Test</a>
     <a href="result.html?sheet=9th Minor">9th Minor Test</a>
     <details class="older-tests-group">
-      <summary>Older Tests</summary>
+      <summary>Minor Tests</summary>
       <div class="older-tests-list">
         <a href="result.html?sheet=8th Minor">8th Minor Test</a>
         <a href="result.html?sheet=7th Minor">7th Minor Test</a>
@@ -3867,7 +3867,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-    // Desktop hover se mouse hatne par bhi Older Tests reset ho jaye
+    // Desktop hover se mouse hatne par bhi Minor Tests reset ho jaye
     dropdown.addEventListener("mouseleave", function () {
       if (window.innerWidth > 768) {
         dropdown.classList.remove("open");
@@ -3875,13 +3875,13 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-    // Andar "Older Tests / पुराने टेस्ट" click karne par menu open rahe
+    // Andar "Minor Tests / पुराने टेस्ट" click karne par menu open rahe
     menu.addEventListener("click", function (e) {
       e.stopPropagation();
     });
   });
 
-  // Screen par kahin aur tap/click karne par menu band + Older Tests reset
+  // Screen par kahin aur tap/click karne par menu band + Minor Tests reset
   document.addEventListener("click", function () {
     dropdowns.forEach(function (d) {
       d.classList.remove("open");

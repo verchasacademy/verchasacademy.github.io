@@ -2895,8 +2895,9 @@ white-space:normal;
     top: calc(100% + 6px);
   }
 }
-/* Minor Tests khulne par Scholarship aur 9th Minor hide ho jayenge */
-.result-menu:has(.older-tests-group[open]) > a {
+/* Rankers TS ya Minor Tests khulne par baaki entries hide ho jayengi */
+.result-menu:has(.older-tests-group[open]) > a,
+.result-menu:has(.older-tests-group[open]) > .older-tests-group:not([open]) {
   display: none !important;
 }
 /* ===== UNIFORM RESULT DROPDOWN BUTTONS & MOBILE OVERLAP FIX ===== */
@@ -3048,10 +3049,16 @@ white-space:normal;
   <button type="button" class="cta-animate result-toggle">Results</button>
   <div class="result-menu">
     <a href="result.html?sheet=Misc">Scholarship Test</a>
-    <a href="result.html?sheet=9th Minor">9th Minor Test</a>
+    <details class="older-tests-group">
+      <summary>Rankers TS</summary>
+      <div class="older-tests-list">
+        <a href="result.html?sheet=XI-01">XI-01</a>
+      </div>
+    </details>
     <details class="older-tests-group">
       <summary>Minor Tests</summary>
       <div class="older-tests-list">
+        <a href="result.html?sheet=9th Minor">9th Minor Test</a>
         <a href="result.html?sheet=8th Minor">8th Minor Test</a>
         <a href="result.html?sheet=7th Minor">7th Minor Test</a>
         <a href="result.html?sheet=6th Minor">6th Minor Test</a>
@@ -3610,10 +3617,16 @@ Founded & Mentored by Dr Ambrish Sir, Mr Satish Sir and Mr Nikhil Sir, VERCHAS A
   <button type="button" class="result-toggle">Results</button>
   <div class="result-menu">
     <a href="result.html?sheet=Misc">Scholarship Test</a>
-    <a href="result.html?sheet=9th Minor">9th Minor Test</a>
+    <details class="older-tests-group">
+      <summary>Rankers TS</summary>
+      <div class="older-tests-list">
+        <a href="result.html?sheet=XI-01">XI-01</a>
+      </div>
+    </details>
     <details class="older-tests-group">
       <summary>Minor Tests</summary>
       <div class="older-tests-list">
+        <a href="result.html?sheet=9th Minor">9th Minor Test</a>
         <a href="result.html?sheet=8th Minor">8th Minor Test</a>
         <a href="result.html?sheet=7th Minor">7th Minor Test</a>
         <a href="result.html?sheet=6th Minor">6th Minor Test</a>

@@ -672,8 +672,8 @@
   .testimonial-section { padding: 40px 18px 30px; }
   .testimonial-section .section-center { padding: 0; }
   .testimonial-intro { margin: 0 0 16px; }
-  .testimonial-stars-top,
   .testimonial-divider { display: none; }
+  .testimonial-stars-top { margin-bottom: 6px; color: #8a5a00; font: 600 13px/1.4 var(--m-head); letter-spacing: 0; text-align: left; }
   .testimonial-main-title { margin-bottom: 4px; }
   .testimonial-main-title:lang(en) { text-transform: capitalize; font-size: 0; }
   .testimonial-main-title:lang(en)::after { content: "Student testimonials"; font-size: 26px; text-transform: none; }

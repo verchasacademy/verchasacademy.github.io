@@ -219,7 +219,9 @@
 
   /* ---------- News line ---------- */
   .news-ticker-header { margin: 0; padding: 9px 0; background: #fff4d1; }
-  .ticker-track span { color: #4a3500; font: 500 15px/1.5 var(--d-head); }
+  .ticker-track { animation-duration: 40s; }
+  .ticker-track span { padding-right: 0; color: #4a3500; font: 500 20px/1.5 var(--d-head); }
+  .ticker-star { margin: 0 16px 0 34px; color: #c77700; font-style: normal; }
 
   /* ---------- Welcome block with photos ---------- */
   header { grid-row: 1; }

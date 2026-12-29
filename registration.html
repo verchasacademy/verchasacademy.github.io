@@ -47,23 +47,24 @@ h3{
   color:#004aad;
 }
 input, select, textarea, button{
+  box-sizing:border-box;
   width:100%;
   padding:12px;
   margin-top:12px;
   font-size:1em;
 }
 /* 🔴 Highlight invalid fields after user interaction */
-input:invalid,
-select:invalid,
-textarea:invalid{
+input.touched:invalid,
+select.touched:invalid,
+textarea.touched:invalid{
   border: 2px solid #d32f2f;
   background: #fff6f6;
 }
 
 /* ✅ Valid fields (optional but clean UX) */
-input:valid,
-select:valid,
-textarea:valid{
+input.touched:valid,
+select.touched:valid,
+textarea.touched:valid{
   border: 2px solid #2e7d32;
   background: #f6fff8;
 }
@@ -75,6 +76,19 @@ textarea:focus{
   outline: none;
 }
 
+#acceptRules{
+  flex:none;
+}
+input:not([type="checkbox"]), select, textarea{
+  border:2px solid #cfd8dc;
+  border-radius:6px;
+  background:#fff;
+}
+input:focus,
+select:focus,
+textarea:focus{
+  border-color:#004aad;
+}
 textarea{resize:none}
 button{
   background:#004aad;
@@ -176,7 +190,7 @@ button:disabled{
 }
 
 #acceptRules{
-  transform: scale(1.5);
+  transform: none;
   margin-top:4px;
   cursor:pointer;
 }
@@ -190,7 +204,7 @@ button:disabled{
 /* Mobile enhancement */
 @media (max-width:600px){
   #acceptRules{
-    transform: scale(1.7);
+    transform: scale(1.1);
   }
 }
 /* ---------- MOBILE: Header Font Balance ---------- */
@@ -436,8 +450,24 @@ document.addEventListener("DOMContentLoaded", function () {
     submitBtn.disabled = !(checkbox.checked && form.checkValidity());
   }
 
+  // Colour a field only after the visitor has used it
+  const fields = Array.from(form.querySelectorAll("input:not([type=checkbox]):not([type=hidden]), select"));
+  fields.forEach(function (field) {
+    field.addEventListener("blur", function () { field.classList.add("touched"); });
+    field.addEventListener("change", function () { field.classList.add("touched"); });
+  });
+  const formError = document.getElementById("formError");
+  function updateFormError() {
+    formError.style.display = checkbox.checked && !form.checkValidity() ? "block" : "none";
+  }
+
   // checkbox change
-  checkbox.addEventListener("change", updateSubmitState);
+  checkbox.addEventListener("change", function () {
+    if (checkbox.checked) fields.forEach(function (field) { field.classList.add("touched"); });
+    updateSubmitState();
+    updateFormError();
+  });
+  form.addEventListener("input", updateFormError);
 
   // form ke kisi bhi input me change ho
   form.addEventListener("input", updateSubmitState);

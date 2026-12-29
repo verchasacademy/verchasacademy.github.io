@@ -83,13 +83,13 @@ input, select, button{
   border-radius:6px;
   background:#fff;
 }
-input:invalid,
-select:invalid{
+input.touched:invalid,
+select.touched:invalid{
   border-color:#d32f2f;
   background:#fff6f6;
 }
-input:valid,
-select:valid{
+input.touched:valid,
+select.touched:valid{
   border-color:#2e7d32;
   background:#f6fff8;
 }
@@ -443,7 +443,16 @@ document.addEventListener("DOMContentLoaded", function(){
   dobField.addEventListener("input", updateSubmitState);
   dateField.addEventListener("input", updateSubmitState);
   slotField.addEventListener("change", updateSubmitState);
-  checkbox.addEventListener("change", updateSubmitState);
+  // Colour a field only after the visitor has used it
+  const fields = Array.from(form.querySelectorAll("input:not([type=checkbox]):not([type=hidden]), select"));
+  fields.forEach(function (field) {
+    field.addEventListener("blur", function () { field.classList.add("touched"); });
+    field.addEventListener("change", function () { field.classList.add("touched"); });
+  });
+  checkbox.addEventListener("change", function () {
+    if (checkbox.checked) fields.forEach(function (field) { field.classList.add("touched"); });
+    updateSubmitState();
+  });
   form.addEventListener("input", updateSubmitState);
 
   form.addEventListener("submit", async function(e){

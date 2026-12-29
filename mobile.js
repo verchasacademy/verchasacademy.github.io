@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
   phone.addEventListener("change", () => setMenu(false));
 
   // Results pop-up: Scholarship Test, Rankers Test Series and Minor Tests as three buttons.
-  // The last two show their tests in the same pop-up, with a back button. The links come from
+  // Minor Tests shows its tests in the same pop-up, with a back button. The links come from
   // the Results menu. It opens from the homepage button and from "Results" in the phone menu.
   const dialog = document.createElement("dialog");
   dialog.className = "rankers-dialog m-results";
@@ -56,18 +56,23 @@ document.addEventListener("DOMContentLoaded", function () {
     if (back) dialog.prepend(iconButton("m-results-back", "\u2039", hindi ? "वापस जाएँ" : "Back", showResults));
   }
 
+  // Rankers Test Series opens its results in the pop-up from rankers.js
+  function copyItem(item) {
+    const copy = item.cloneNode(true);
+    if (item.dataset.rankers) copy.addEventListener("click", () => { dialog.close(); item.click(); });
+    return copy;
+  }
+
   function showResults() {
     const menu = results.querySelector(".result-menu");
-    const items = Array.from(menu.querySelectorAll(":scope > a"), link => link.cloneNode(true));
-    menu.querySelectorAll("details").forEach(group => {
-      const rankers = group.querySelector("[data-rankers-results]");
-      const name = (rankers ? document.querySelector(".floating-rankers-dropdown .result-toggle") : group.querySelector("summary")).textContent.trim();
+    const items = Array.from(menu.children, item => {
+      if (!item.matches("details")) return copyItem(item);
+      const name = item.querySelector("summary").textContent.trim();
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = name;
-      button.addEventListener("click", () =>
-        showView(name, Array.from(group.querySelectorAll("a"), link => link.cloneNode(true)), true));
-      items.push(button);
+      button.addEventListener("click", () => showView(name, Array.from(item.querySelectorAll("a"), copyItem), true));
+      return button;
     });
     showView(results.querySelector(".result-toggle").textContent, items, false);
   }

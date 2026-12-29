@@ -753,7 +753,7 @@
   .floating-rankers-dropdown { left: 75%; }
   .floating-rankers-dropdown.open { z-index: 100005; }
 
-  /* Round buttons on the right: up arrow, Call, WhatsApp */
+  /* Round buttons: Call and WhatsApp on the right, up arrow on the left */
   .floating-contact,
   .scroll-to-top {
     --m-round: calc(var(--m-tabs) + env(safe-area-inset-bottom, 0px) + 12px);
@@ -779,7 +779,7 @@
   .floating-whatsapp img { width: 35px; }
   .floating-whatsapp { bottom: var(--m-round) !important; }
   .floating-call { bottom: calc(var(--m-round) + 56px) !important; }
-  .scroll-to-top { bottom: calc(var(--m-round) + 112px) !important; color: var(--m-blue); font-size: 15px; }
+  .scroll-to-top { right: auto; left: 12px !important; bottom: var(--m-round) !important; color: var(--m-blue); font-size: 15px; }
 
   .m-tab-icon {
     display: block;

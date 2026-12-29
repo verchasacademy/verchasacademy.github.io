@@ -644,7 +644,7 @@
   .floating-whatsapp img { width: 40px; }
   .floating-whatsapp { bottom: 22px; }
   .floating-call { bottom: 86px; }
-  .scroll-to-top { bottom: 150px !important; color: var(--d-blue); font-size: 17px; }
+  .scroll-to-top { right: auto; left: 22px !important; bottom: 22px !important; color: var(--d-blue); font-size: 17px; }
   .scroll-to-top:hover { border-color: var(--d-line); background: var(--d-tint); color: var(--d-blue); transform: none; }
 
   /* ---------- Pop-ups ---------- */

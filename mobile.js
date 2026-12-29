@@ -27,41 +27,54 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   phone.addEventListener("change", () => setMenu(false));
 
-  // Results pop-up: the same links as the Results menu, all in view under clear headings.
-  // It opens from the homepage button and from "Results" in the phone menu.
+  // Results pop-up: Scholarship Test, Rankers Test Series and Minor Tests as three buttons.
+  // The last two show their tests in the same pop-up, with a back button. The links come from
+  // the Results menu. It opens from the homepage button and from "Results" in the phone menu.
   const dialog = document.createElement("dialog");
   dialog.className = "rankers-dialog m-results";
   dialog.setAttribute("aria-labelledby", "mResultsTitle");
   document.body.appendChild(dialog);
 
-  function linkList(links) {
+  function iconButton(className, sign, label, action) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.textContent = sign;
+    button.setAttribute("aria-label", label);
+    button.addEventListener("click", action);
+    return button;
+  }
+
+  function showView(title, items, back) {
+    const heading = document.createElement("h2");
+    heading.id = "mResultsTitle";
+    heading.textContent = title;
     const list = document.createElement("div");
-    list.className = "rankers-dialog-list";
-    list.append(...Array.from(links, link => link.cloneNode(true)));
-    return list;
+    list.className = "rankers-dialog-list" + (back ? "" : " m-results-main");
+    list.append(...items);
+    dialog.replaceChildren(iconButton("rankers-dialog-close", "\u00d7", hindi ? "बंद करें" : "Close", () => dialog.close()), heading, list);
+    if (back) dialog.prepend(iconButton("m-results-back", "\u2039", hindi ? "वापस जाएँ" : "Back", showResults));
+  }
+
+  function showResults() {
+    const menu = results.querySelector(".result-menu");
+    const items = Array.from(menu.querySelectorAll(":scope > a"), link => link.cloneNode(true));
+    menu.querySelectorAll("details").forEach(group => {
+      const rankers = group.querySelector("[data-rankers-results]");
+      const name = (rankers ? document.querySelector(".floating-rankers-dropdown .result-toggle") : group.querySelector("summary")).textContent.trim();
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.addEventListener("click", () =>
+        showView(name, Array.from(group.querySelectorAll("a"), link => link.cloneNode(true)), true));
+      items.push(button);
+    });
+    showView(results.querySelector(".result-toggle").textContent, items, false);
   }
 
   function openResults() {
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "rankers-dialog-close";
-    close.textContent = "\u00d7";
-    close.setAttribute("aria-label", hindi ? "बंद करें" : "Close");
-    close.addEventListener("click", () => dialog.close());
-    const title = document.createElement("h2");
-    title.id = "mResultsTitle";
-    title.textContent = results.querySelector(".result-toggle").textContent;
-    dialog.replaceChildren(close, title);
-
-    const menu = results.querySelector(".result-menu");
-    dialog.append(linkList(menu.querySelectorAll(":scope > a")));
-    menu.querySelectorAll("details").forEach(group => {
-      const heading = document.createElement("h3");
-      heading.textContent = group.querySelector("summary").textContent;
-      dialog.append(heading, linkList(group.querySelectorAll("a")));
-    });
+    showResults();
     dialog.showModal();
-    dialog.scrollTop = 0;
   }
 
   dialog.addEventListener("click", e => {

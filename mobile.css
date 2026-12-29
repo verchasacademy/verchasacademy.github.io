@@ -1,10 +1,8 @@
 /*
   Phone and small-tablet look for index.html and hindi.html (screens up to 768px).
-  Nothing here changes the desktop view: outside the media query this file only
-  hides the elements that exist for phones.
+  The laptop and desktop look is in desktop.css.
 */
 .m-only { display: none; }
-@media (min-width: 769px) { .standout-box h3 { text-transform: uppercase; } }
 
 @media (max-width: 768px) {
   :root {

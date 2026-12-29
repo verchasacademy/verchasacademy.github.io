@@ -490,8 +490,22 @@
   .founder-description { grid-column: 1 / -1; margin-top: 16px; color: var(--d-text); font-size: 16px; line-height: 1.65; text-align: left; }
 
   /* ---------- Educators ---------- */
-  .hod-flex { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; max-width: none; }
+  .hod-flex { /* moved by educators.js, from edge to edge of the screen */
+    display: flex;
+    gap: 18px;
+    width: 100vw;
+    max-width: none;
+    margin: 0 0 0 calc(50% - 50vw);
+    padding: 0 18px;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+  }
+  .hod-flex::-webkit-scrollbar { display: none; }
+  .hod-flex:active { cursor: grabbing; }
   .hod-card {
+    flex: 0 0 230px;
     align-items: flex-start;
     min-width: 0;
     padding: 0 0 18px;
@@ -704,7 +718,6 @@
   .m-welcome p { font-size: 17px; }
   .m-btn { padding: 0 20px; }
   .founder-cards { grid-template-columns: minmax(0, 1fr); }
-  .hod-flex { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .standout-box { column-gap: 36px; }
   .standout-box h3 { font-size: 22px; }
 }

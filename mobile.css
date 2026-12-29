@@ -560,7 +560,7 @@
   }
   .founder .m-more { grid-column: 1 / -1; justify-self: start; }
 
-  /* ---------- Educators: swipe sideways ---------- */
+  /* ---------- Educators: moved by educators.js, and can be swiped ---------- */
   #hods { padding-left: 18px; padding-right: 18px; }
   .hod-flex,
   .testimonial-slider {
@@ -578,6 +578,7 @@
   }
   .hod-flex::-webkit-scrollbar,
   .testimonial-slider::-webkit-scrollbar { display: none; }
+  .hod-flex { scroll-snap-type: none; }
   .hod-card {
     flex: 0 0 min(42vw, 180px);
     align-items: flex-start;

@@ -357,6 +357,10 @@
   }
 
   .educational-initiatives .initiatives-intro { text-align: center; }
+  .initiatives-full { display: none; }
+  .initiatives-short, .initiatives-sub { display: block; }
+  .initiatives-short { font-size: clamp(20px, 6.4vw, 26px); }
+  .initiatives-sub { margin-top: 6px; color: #a65200; font-size: 19px; font-weight: 600; letter-spacing: 0; }
 
   /* Long text: first lines, then a button (added by mobile.js) */
   .m-clamp {

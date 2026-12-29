@@ -342,7 +342,7 @@
     color: var(--m-navy);
     font: 700 26px/1.22 var(--m-head);
     letter-spacing: -.015em;
-    text-align: left;
+    text-align: center;
     text-transform: none;
     white-space: normal;
   }
@@ -355,6 +355,8 @@
     line-height: 1.65;
     text-align: left;
   }
+
+  .educational-initiatives .initiatives-intro { text-align: center; }
 
   /* Long text: first lines, then a button (added by mobile.js) */
   .m-clamp {
@@ -444,9 +446,9 @@
     text-align: left;
     cursor: default;
   }
-  .countdown-heading { display: block; margin: 0; color: #fff; font-size: 24px; text-align: left; }
+  .countdown-heading { display: block; margin: 0; color: #fff; font-size: 24px; text-align: center; }
   .toggle-icon { display: none; }
-  .countdown-subtitle { margin: 6px 0 0; color: #d3def3; font-size: 15px; font-weight: 400; line-height: 1.5; text-align: left; }
+  .countdown-subtitle { margin: 6px 0 0; color: #d3def3; font-size: 15px; font-weight: 400; line-height: 1.5; text-align: center; }
   .countdown-content,
   .exam-countdown-section.expanded .countdown-content { display: block; margin-top: 18px; animation: none; }
   .exam-countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
@@ -479,7 +481,7 @@
     margin: 0 0 12px;
     font: 700 22px/1.28 var(--m-head);
     letter-spacing: -.01em;
-    text-align: left;
+    text-align: center;
     text-transform: none;
     animation: none;
   }
@@ -641,7 +643,7 @@
   .testimonial-section .section-center { padding: 0; }
   .testimonial-intro { margin: 0 0 16px; }
   .testimonial-divider { display: none; }
-  .testimonial-stars-top { margin-bottom: 6px; color: #8a5a00; font: 600 13px/1.4 var(--m-head); letter-spacing: 0; text-align: left; }
+  .testimonial-stars-top { margin-bottom: 6px; color: #8a5a00; font: 600 13px/1.4 var(--m-head); letter-spacing: 0; text-align: center; }
   .testimonial-main-title { margin-bottom: 4px; }
   .testimonial-main-title:lang(en) { text-transform: capitalize; font-size: 0; }
   .testimonial-main-title:lang(en)::after { content: "Student Testimonials"; font-size: 26px; text-transform: none; }
@@ -650,7 +652,7 @@
     color: var(--m-muted);
     font-size: 15px;
     font-weight: 500 !important;
-    text-align: left !important;
+    text-align: center !important;
     white-space: normal;
   }
   .testimonial-track { gap: 12px; transform: none !important; }

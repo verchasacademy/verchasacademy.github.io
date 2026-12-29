@@ -323,13 +323,11 @@
     color: var(--d-navy);
     font: 700 36px/1.2 var(--d-head);
     letter-spacing: -.02em;
-    text-align: left;
+    text-align: center;
     text-transform: none;
     white-space: normal;
   }
-  #about .section-center { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 40px; }
-  #about h2 { margin: 0; }
-  #about p { margin: 4px 0 0; color: var(--d-text); font-size: 18px; line-height: 1.75; }
+  #about p { max-width: 54em; margin: 0 auto; color: var(--d-text); font-size: 18px; line-height: 1.75; }
 
   /* ---------- Courses ---------- */
   #courses { background: var(--d-tint); }
@@ -378,9 +376,9 @@
     text-align: left;
     cursor: default;
   }
-  .countdown-heading { display: block; margin: 0; color: #fff; text-align: left; }
+  .countdown-heading { display: block; margin: 0; color: #fff; text-align: center; }
   .toggle-icon { display: none; }
-  .countdown-subtitle { margin: 8px 0 0; color: #d3def3; font-size: 18px; font-weight: 400; text-align: left; }
+  .countdown-subtitle { margin: 8px 0 0; color: #d3def3; font-size: 18px; font-weight: 400; text-align: center; }
   .countdown-content { display: block !important; margin-top: 28px; }
   .exam-countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
   .countdown-box {
@@ -419,7 +417,7 @@
     margin: 0 0 14px !important;
     font: 700 27px/1.28 var(--d-head);
     letter-spacing: -.015em;
-    text-align: left;
+    text-align: center;
     text-transform: none;
     animation: none;
   }
@@ -526,7 +524,7 @@
 
   /* ---------- Free initiatives ---------- */
   .educational-initiatives { padding: 72px var(--d-side); background: var(--d-tint); }
-  .initiatives-intro { max-width: 46em; margin: 0 0 28px; color: var(--d-text); font-size: 18px; text-align: left; }
+  .initiatives-intro { max-width: 46em; margin: 0 auto 28px; color: var(--d-text); font-size: 18px; text-align: center; }
   .initiatives-flex { flex-wrap: nowrap; gap: 20px; max-width: none; }
   .initiative-card { min-width: 0; padding: 32px; border-radius: 18px; text-align: left; box-shadow: none; }
   .initiative-card::before { display: none; }
@@ -549,13 +547,13 @@
   /* ---------- Reviews: scroll sideways, with arrows from desktop.js ---------- */
   .testimonial-section { padding: 72px var(--d-side) 56px; overflow: visible; text-align: left; }
   .testimonial-section .section-center { position: relative; max-width: none; padding: 0; }
-  .testimonial-intro { margin: 0 0 24px; padding: 0 130px 0 0; }
-  .testimonial-stars-top { margin-bottom: 8px; color: #8a5a00; font: 600 15px/1.4 var(--d-head); letter-spacing: 0; }
+  .testimonial-intro { margin: 0 0 24px; padding: 0 130px; }
+  .testimonial-stars-top { margin-bottom: 8px; color: #8a5a00; font: 600 15px/1.4 var(--d-head); letter-spacing: 0; text-align: center; }
   .testimonial-main-title { margin-bottom: 6px; }
   .testimonial-main-title:lang(en) { font-size: 0; }
   .testimonial-main-title:lang(en)::after { content: "Student Testimonials"; font-size: 36px; }
   .testimonial-divider { display: none; }
-  .testimonial-subtitle { margin: 0; color: var(--d-muted); font-size: 17px; font-weight: 500 !important; text-align: left !important; }
+  .testimonial-subtitle { margin: 0; color: var(--d-muted); font-size: 17px; font-weight: 500 !important; text-align: center !important; }
   .testimonial-slider {
     width: auto;
     margin: 0;
@@ -612,15 +610,15 @@
   #contact {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    grid-template-rows: repeat(4, auto) 1fr;
+    grid-template-rows: repeat(5, auto) 1fr;
     column-gap: 56px;
     background: var(--d-tint);
     text-align: left;
   }
-  #contact h2 { margin-bottom: 12px; }
+  #contact h2 { grid-column: 1 / -1; }
   #contact > p { margin: 0; padding: 14px 0; border-bottom: 1px solid #d3dcec; font-size: 17px; text-align: left; }
   #contact a[href^="tel"] { margin-right: 10px; white-space: nowrap; }
-  #contact .map-section { grid-area: 1 / 2 / 6 / 3; width: 100%; max-width: none !important; margin: 0 !important; }
+  #contact .map-section { grid-area: 2 / 2 / 7 / 3; width: 100%; max-width: none !important; margin: 0 !important; }
   #contact .map-section iframe { display: block; height: 100%; min-height: 380px; }
   .google-social-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 14px; margin-top: 22px; }
   .google-text,

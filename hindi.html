@@ -2843,6 +2843,63 @@ white-space:normal;
   }
 }
 
+/* ===== FLOATING RANKERS TEST SERIES DROPDOWN (LHS) ===== */
+.floating-rankers-dropdown {
+  padding: 0;
+}
+
+.floating-rankers-dropdown .result-toggle {
+  padding: 16px 36px;
+  border-radius: 50px;
+  background: transparent;
+  color: inherit;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+.floating-rankers-dropdown .result-menu {
+  min-width: 250px;
+  top: auto;
+  bottom: calc(100% + 6px);
+  left: 0;
+  right: auto;
+}
+
+/* Hover bridge between the button and its menu */
+.floating-rankers-dropdown .result-menu::before {
+  top: auto;
+  bottom: -10px;
+}
+
+.floating-rankers-dropdown.open {
+  z-index: 100005;
+}
+
+.coming-soon {
+  padding: 10px 14px;
+  color: #555;
+  font-size: 0.92em;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .floating-rankers-dropdown {
+    padding: 0;
+  }
+
+  .floating-rankers-dropdown .result-toggle {
+    padding: 9px 18px;
+  }
+}
+
+/* Touch screens: a second tap closes the menu */
+@media (hover: none) {
+  .floating-rankers-dropdown:not(.open) .result-menu {
+    display: none;
+  }
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -3521,8 +3578,30 @@ NEET एवं IIT-JEE अभ्यर्थियों के लिए हम
 </a>
 <!-- FLOATING ENROLL BUTTON -->
 <a href="registration.html" class="floating-enroll cta-animate">अभी प्रवेश लें</a>
-<!-- FLOATING SCHOLARSHIP RESULT BUTTON (LHS) -->
-<a href="result.html?sheet=Misc&lang=hi" class="floating-mock-test floating-scholarship-lhs cta-animate">छात्रवृत्ति परिणाम</a>
+<!-- FLOATING RANKERS TEST SERIES DROPDOWN (LHS) -->
+<div class="result-dropdown floating-mock-test floating-scholarship-lhs floating-rankers-dropdown cta-animate">
+  <button type="button" class="result-toggle">रैंकर्स टेस्ट सीरीज़</button>
+  <div class="result-menu">
+    <details class="older-tests-group">
+      <summary>परिणाम</summary>
+      <div class="older-tests-list">
+        <a href="result.html?sheet=Rankers XI-01&lang=hi">XI-01</a>
+      </div>
+    </details>
+    <details class="older-tests-group">
+      <summary>उत्तर कुंजी</summary>
+      <div class="older-tests-list">
+        <span class="coming-soon">शीघ्र उपलब्ध</span>
+      </div>
+    </details>
+    <details class="older-tests-group">
+      <summary>हल</summary>
+      <div class="older-tests-list">
+        <span class="coming-soon">शीघ्र उपलब्ध</span>
+      </div>
+    </details>
+  </div>
+</div>
 <!-- FLOATING STUDY ZONE BUTTON -->
 <a href="https://verchasacademy.in/studyzone" class="floating-mock-test cta-animate">शिक्षा केंद्र</a>
 <!-- Floating Result Button -->

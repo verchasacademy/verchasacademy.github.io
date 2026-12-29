@@ -18,8 +18,8 @@ document.addEventListener("DOMContentLoaded", function () {
     results: "Results",
     answer: "Answer Keys",
     solution: "Solutions",
-    select: "Select your test",
-    loading: "Loading…", empty: "Coming soon",
+    select: "Select Your Test",
+    loading: "Loading…", empty: "Coming Soon",
     error: "Could not load. Please try again.", close: "Close"
   };
 

@@ -140,15 +140,17 @@
   nav,
   nav:has(.result-dropdown.open) {
     position: fixed;
-    inset: var(--m-bar) 0 auto;
+    inset: calc(var(--m-bar) + 6px) 10px auto auto;
     z-index: 100009 !important;
-    max-height: calc(100vh - var(--m-bar));
-    max-height: calc(100dvh - var(--m-bar));
-    padding: 6px 0 14px;
+    width: 216px;
+    max-height: calc(100vh - var(--m-bar) - 20px);
+    max-height: calc(100dvh - var(--m-bar) - 20px);
+    padding: 6px 0;
+    border-radius: 14px;
     overflow: hidden auto !important;
     overscroll-behavior: contain;
     background: #fff;
-    box-shadow: 0 0 0 100vmax rgba(10, 35, 81, .55);
+    box-shadow: 0 0 0 100vmax rgba(10, 35, 81, .4);
     opacity: 0;
     visibility: hidden;
     transition: opacity .18s ease, visibility .18s;
@@ -162,7 +164,7 @@
     gap: 0;
     width: auto;
     margin: 0 !important;
-    padding: 0 18px;
+    padding: 0 16px;
     animation: none;
   }
   .nav-links > *:nth-child(n+10) { display: none !important; } /* repeated set for the old moving menu */
@@ -177,57 +179,23 @@
   .nav-links .result-toggle.active {
     justify-content: flex-start !important;
     width: 100% !important;
-    min-height: 50px;
-    padding: 0 2px !important;
+    min-height: 44px;
+    padding: 0 !important;
     border: 0 !important;
     border-bottom: 1px solid var(--m-line) !important;
     border-radius: 0 !important;
     background: none !important;
     color: var(--m-ink) !important;
-    font: 500 16px/1.4 var(--m-head) !important;
+    font: 500 15px/1.3 var(--m-head) !important;
     box-shadow: none !important;
     transform: none !important;
     animation: none;
   }
+  .nav-links > a:nth-child(9) { border-bottom: 0 !important; }
   .nav-links > a:active { color: var(--m-blue) !important; }
 
   .mobile-nav-result { display: block !important; width: 100% !important; }
-  .mobile-nav-result .result-toggle::after {
-    content: "";
-    width: 9px;
-    height: 9px;
-    margin: -4px 6px 0 auto;
-    border: solid var(--m-blue);
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-  }
-  .mobile-nav-result.open .result-toggle::after { margin-top: 5px; transform: rotate(225deg); }
-  .mobile-nav-result:not(.open) .result-menu { display: none; }
-  .mobile-nav-result .result-menu {
-    position: static;
-    min-width: 0;
-    margin: 10px 0;
-    padding: 10px;
-    border-radius: 12px;
-    background: var(--m-tint);
-    box-shadow: none;
-  }
-  .mobile-nav-result .result-menu a,
-  .mobile-nav-result .result-menu summary {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    border-radius: 8px !important;
-    background: #fff !important;
-    font-size: 15px !important;
-  }
-  .mobile-nav-result .older-tests-group[open] summary { background: var(--m-blue) !important; }
-  .mobile-nav-result .older-tests-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    max-height: none;
-  }
+  .mobile-nav-result .result-menu { display: none !important; } /* shown in the Results pop-up instead */
 
   /* ---------- Welcome block ---------- */
   .m-welcome {
@@ -243,18 +211,18 @@
     letter-spacing: -.02em;
   }
   .m-welcome p { margin: 12px 0 0; color: #d3def3; font-size: 16px; line-height: 1.55; }
-  .m-welcome-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .m-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .m-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 50px;
-    padding: 8px 10px;
+    min-height: 44px;
+    padding: 6px 18px;
     border: 1px solid transparent;
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--m-amber);
     color: var(--m-navy);
-    font: 600 16px/1.25 var(--m-head);
+    font: 600 14px/1.25 var(--m-head);
     text-align: center;
     text-decoration: none;
   }
@@ -448,7 +416,7 @@
     color: var(--m-blue);
     font: 600 0/1.3 var(--m-head);
   }
-  .course-card .click-info::after { content: "View details"; font-size: 14px; }
+  .course-card .click-info::after { content: "View Details"; font-size: 14px; }
   .course-card .click-info:lang(hi)::after { content: "जानकारी देखें"; }
   .courses .course-card.active { background: var(--m-navy); }
   .course-card.active h3,
@@ -613,7 +581,7 @@
   .hod-flex::-webkit-scrollbar,
   .testimonial-slider::-webkit-scrollbar { display: none; }
   .hod-card {
-    flex: 0 0 min(62vw, 250px);
+    flex: 0 0 min(42vw, 180px);
     align-items: flex-start;
     padding: 0 0 16px;
     overflow: hidden;
@@ -628,11 +596,11 @@
     width: 100%;
     margin: 0 0 12px;
     border-radius: 0;
-    aspect-ratio: 1;
+    aspect-ratio: 8 / 7;
     object-fit: cover;
     object-position: top;
   }
-  .hod-card > :not(img) { margin-left: 14px; margin-right: 14px; }
+  .hod-card > :not(img) { margin-left: 12px; margin-right: 12px; }
   .hod-department {
     margin-bottom: 4px;
     color: #b85c00;
@@ -641,8 +609,9 @@
     text-transform: capitalize;
   }
   .hod-department br { display: none; }
-  .hod-card h4 { margin-top: 0; margin-bottom: 6px; color: var(--m-navy); font: 700 18px/1.25 var(--m-head); }
-  .hod-qualification { color: var(--m-muted); font-size: 14px; font-weight: 500; line-height: 1.5; text-align: left; }
+  .hod-department span { margin-left: 4px; }
+  .hod-card h4 { margin-top: 0; margin-bottom: 6px; color: var(--m-navy); font: 700 16px/1.25 var(--m-head); }
+  .hod-qualification { color: var(--m-muted); font-size: 13px; font-weight: 500; line-height: 1.5; text-align: left; }
   .hod-description { margin-top: 10px; }
 
   /* ---------- Free initiatives ---------- */
@@ -676,7 +645,7 @@
   .testimonial-stars-top { margin-bottom: 6px; color: #8a5a00; font: 600 13px/1.4 var(--m-head); letter-spacing: 0; text-align: left; }
   .testimonial-main-title { margin-bottom: 4px; }
   .testimonial-main-title:lang(en) { text-transform: capitalize; font-size: 0; }
-  .testimonial-main-title:lang(en)::after { content: "Student testimonials"; font-size: 26px; text-transform: none; }
+  .testimonial-main-title:lang(en)::after { content: "Student Testimonials"; font-size: 26px; text-transform: none; }
   .testimonial-subtitle {
     margin: 0;
     color: var(--m-muted);
@@ -926,6 +895,12 @@
   .rankers-dialog h2 { margin: 4px 44px 6px; color: var(--m-navy); font: 700 21px/1.3 var(--m-head); text-align: center; }
   .rankers-dialog-close { top: 10px; right: 10px; width: 44px; height: 44px; background: none; color: var(--m-muted); }
   .rankers-dialog-list a { border-radius: 10px; background: var(--m-tint); color: var(--m-navy); font: 600 16px/1.4 var(--m-head); }
+
+  .m-results h3 { margin: 18px 0 8px; color: var(--m-navy); font: 600 15px/1.3 var(--m-head); text-align: left; }
+  .m-results .rankers-dialog-list { grid-template-columns: 1fr 1fr; gap: 8px; max-height: none; }
+  .m-results .rankers-dialog-list a { padding: 10px 6px; font-size: 15px; }
+  .m-results .rankers-dialog-list a:only-child { grid-column: 1 / -1; }
+  .m-results > .rankers-dialog-list { margin-top: 14px; }
 }
 
 /* Narrow phones */
@@ -933,7 +908,6 @@
   .header-content { gap: 8px; padding-left: 10px; padding-right: 118px; }
   .header-content img { height: 40px; }
   .header-text h1 { font-size: 15px; }
-  .m-welcome-actions { grid-template-columns: 1fr; }
   .floating-call, .floating-whatsapp, a.floating-enroll, a.floating-mock-test,
   .floating-rankers-dropdown .result-toggle::after { font-size: 11px; }
 }

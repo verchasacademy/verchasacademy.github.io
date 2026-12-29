@@ -691,8 +691,9 @@
     text-align: left;
     text-indent: 0;
   }
-  #contact .contact-numbers { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: center; }
-  #contact .contact-numbers a { grid-column: 2; justify-self: start; padding: 6px 8px 6px 0; }
+  .contact-label { color: #a65200; font-weight: 700; }
+  #contact .contact-numbers { display: flex; align-items: center; gap: clamp(6px, 2.4vw, 14px); white-space: nowrap; }
+  #contact .contact-numbers a { padding: 6px 0; font-size: clamp(12px, 3.75vw, 16px); }
   .google-social-row { align-items: flex-start; gap: 14px; }
   .google-check,
   .contact-social { justify-content: flex-start; flex-wrap: wrap; gap: 14px; }
@@ -929,6 +930,7 @@
   .header-content { gap: 8px; padding-left: 10px; padding-right: 118px; }
   .header-content img { height: 40px; }
   .header-text h1 { font-size: 15px; }
+  .contact-numbers .contact-label { font-size: 14px; }
   .floating-call, .floating-whatsapp, a.floating-enroll, a.floating-mock-test,
   .floating-rankers-dropdown .result-toggle::after { font-size: 11px; }
 }

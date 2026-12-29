@@ -116,12 +116,4 @@ document.addEventListener("DOMContentLoaded", function () {
       openDialog(button.dataset.rankers);
     });
   });
-
-  // Keep "Results > Rankers Test Series" on phones in step with the same list
-  const menus = document.querySelectorAll("[data-rankers-results]");
-  if (menus.length) {
-    getResults().then(items => {
-      if (items.length) menus.forEach(menu => menu.replaceChildren(...items.map(makeLink)));
-    }).catch(() => {});
-  }
 });

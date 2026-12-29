@@ -892,10 +892,8 @@
   .m-results .rankers-dialog-list { grid-template-columns: 1fr 1fr; gap: 8px; max-height: none; margin-top: 16px; }
   .m-results .rankers-dialog-list a { padding: 11px 6px; font-size: 15px; }
   .m-results .rankers-dialog-list a:only-child,
-  .m-results .m-results-main > *,
-  .m-results .rankers-dialog-list button { grid-column: 1 / -1; }
-  .m-results .m-results-main > *,
-  .m-results .rankers-dialog-list button {
+  .m-results .m-results-main > * { grid-column: 1 / -1; }
+  .m-results .m-results-main > * {
     min-height: 52px;
     padding: 14px;
     border: 0;
@@ -905,8 +903,7 @@
     font: 600 16px/1.4 var(--m-head);
     cursor: pointer;
   }
-  .m-results .m-results-main > :active,
-  .m-results .rankers-dialog-list button:active { background: var(--m-blue); color: #fff; }
+  .m-results .m-results-main > :active { background: var(--m-blue); color: #fff; }
   .m-results-back {
     position: absolute;
     top: 10px;

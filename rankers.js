@@ -8,15 +8,17 @@
 document.addEventListener("DOMContentLoaded", function () {
   const hindi = document.documentElement.lang === "hi" || /hindi/.test(location.pathname);
   const text = hindi ? {
-    results: ["Results", "आप कौन सा रिज़ल्ट देखना चाहते हैं?"],
-    answer: ["Answer Keys", "आप कौन सी Answer Key देखना चाहते हैं?"],
-    solution: ["Solutions", "आप कौन सा Solution देखना चाहते हैं?"],
+    results: "Results",
+    answer: "Answer Keys",
+    solution: "Solutions",
+    select: "अपना टेस्ट चुनें",
     loading: "लोड हो रहा है…", empty: "शीघ्र उपलब्ध",
     error: "लोड नहीं हो सका। कृपया पुनः प्रयास करें।", close: "बंद करें"
   } : {
-    results: ["Results", "Which result do you want to see?"],
-    answer: ["Answer Keys", "Which answer key do you want to see?"],
-    solution: ["Solutions", "Which solution do you want to see?"],
+    results: "Results",
+    answer: "Answer Keys",
+    solution: "Solutions",
+    select: "Select your test",
     loading: "Loading…", empty: "Coming soon",
     error: "Could not load. Please try again.", close: "Close"
   };
@@ -93,8 +95,8 @@ document.addEventListener("DOMContentLoaded", function () {
   let request = 0;
   async function openDialog(kind) {
     const current = ++request;
-    dialog.querySelector("h2").textContent = text[kind][0];
-    dialog.querySelector("p").textContent = text[kind][1];
+    dialog.querySelector("h2").textContent = text[kind];
+    dialog.querySelector("p").textContent = text.select;
     showMessage(text.loading);
     dialog.showModal();
     try {

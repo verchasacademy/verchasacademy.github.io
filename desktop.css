@@ -168,7 +168,7 @@
   .floating-rankers-dropdown .result-menu::before { top: -10px; bottom: auto; }
   .floating-result-dropdown .result-menu a,
   .floating-result-dropdown .result-menu summary,
-  .floating-rankers-dropdown .result-menu button {
+  .result-dropdown .result-menu button {
     min-height: 44px;
     padding: 10px 14px !important;
     border-radius: 9px !important;
@@ -180,8 +180,8 @@
   .floating-result-dropdown .result-menu a:focus-visible,
   .floating-result-dropdown .result-menu summary:hover,
   .floating-result-dropdown .older-tests-group[open] summary,
-  .floating-rankers-dropdown .result-menu button:hover,
-  .floating-rankers-dropdown .result-menu button:focus-visible {
+  .result-dropdown .result-menu button:hover,
+  .result-dropdown .result-menu button:focus-visible {
     background: var(--d-blue) !important;
     color: #fff !important;
     box-shadow: none;
@@ -531,6 +531,7 @@
 
   /* ---------- Free initiatives ---------- */
   .educational-initiatives { padding: 72px var(--d-side); background: var(--d-tint); }
+  .initiatives-accent { color: #a65200; }
   .initiatives-intro { max-width: 46em; margin: 0 auto 28px; color: var(--d-text); font-size: 18px; text-align: center; }
   .initiatives-flex { flex-wrap: nowrap; gap: 20px; max-width: none; }
   .initiative-card { min-width: 0; padding: 32px; border-radius: 18px; text-align: left; box-shadow: none; }

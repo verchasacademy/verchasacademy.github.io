@@ -1,5 +1,5 @@
 /* Rankers Test Series: menu buttons and pop-up (index.html and hindi.html) */
-.floating-rankers-dropdown .result-menu button {
+.result-menu button {
   width: 100%;
   padding: 10px 14px;
   border: 0;
@@ -15,9 +15,9 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
-.floating-rankers-dropdown .result-menu button:hover,
-.floating-rankers-dropdown .result-menu button:focus-visible,
-.floating-rankers-dropdown .result-menu button:active {
+.result-menu button:hover,
+.result-menu button:focus-visible,
+.result-menu button:active {
   position: relative;
   z-index: 1;
   background: #004aad;
@@ -27,7 +27,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .floating-rankers-dropdown .result-menu button {
+  .result-menu button {
     transition: none;
     transform: none !important;
   }

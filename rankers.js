@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Keep "Results > Rankers TS" in step with the same list
+  // Keep "Results > Rankers Test Series" on phones in step with the same list
   const menus = document.querySelectorAll("[data-rankers-results]");
   if (menus.length) {
     getResults().then(items => {

@@ -14,7 +14,7 @@
     --d-muted: #56617a;
     --d-line: #dfe5ef;
     --d-tint: #eef3fc;
-    --d-top: 72px;                                  /* logo row */
+    --d-top: 100px;                                 /* logo row */
     --d-nav: 48px;                                  /* links row */
     --d-side: max(88px, calc(50% - 600px));         /* content up to 1200px wide, clear of the round buttons */
     --d-head: 'Poppins', 'Noto Sans Devanagari', sans-serif;
@@ -57,19 +57,20 @@
     background: #fff;
     transform: none;
   }
-  .header-content img { height: 58px; transform: none; }
+  .header-content img { height: 86px; transform: none; }
   .header-text { width: auto; text-align: left; }
   .header-text h1 {
     color: var(--d-navy);
-    font: 700 22px/1.2 var(--d-head);
-    letter-spacing: -.01em;
+    font: 700 clamp(26px, calc(26px + (100vw - 1180px) * .045), 34px)/1.2 var(--d-head);
+    letter-spacing: -.015em;
+    white-space: nowrap;
     text-align: left;
     text-shadow: none;
     text-transform: none;
   }
   .academy-location {
     color: #b85c00;
-    font: 600 14px/1.3 var(--d-head);
+    font: 600 21px/1.3 var(--d-head);
     letter-spacing: 0;
     text-shadow: none;
     text-transform: none;
@@ -83,7 +84,7 @@
   .floating-result-dropdown,
   .floating-rankers-dropdown {
     position: fixed !important;
-    top: 14px !important;
+    top: 28px !important;
     bottom: auto !important;
     left: auto;
     z-index: 100002;
@@ -692,8 +693,7 @@
   :root { --d-side: 28px; }
   .hero { margin-right: 28px; }
   body > .new-batch-capsule { margin-right: 92px; }
-  .header-content img { height: 50px; }
-  .header-text h1 { font-size: 19px; }
+  .header-text h1 { font-size: 28px; }
   a.floating-mock-test { display: none; } /* still in the links row */
   a.floating-enroll { width: 112px; }
   .hindi-btn { right: calc(var(--d-side) + 122px) !important; }
@@ -714,7 +714,11 @@
   .ticker-track { animation: none; }
 }
 
-@media (min-width: 769px) and (max-width: 860px) {
+@media (min-width: 769px) and (max-width: 999px) {
+  :root { --d-top: 84px; }
   .header-content { gap: 10px; }
-  .header-text h1 { font-size: 16px; }
+  .header-content img { height: 68px; }
+  .header-text h1 { font-size: clamp(16px, calc(16px + (100vw - 769px) * .06), 28px); }
+  .academy-location { font-size: 17px; }
+  .hindi-btn, a.floating-enroll, .floating-result-dropdown, .floating-rankers-dropdown { top: 20px !important; }
 }

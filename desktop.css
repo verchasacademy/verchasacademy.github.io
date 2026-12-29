@@ -611,6 +611,7 @@
   }
   #contact h2 { grid-column: 1 / -1; }
   #contact > p { margin: 0; padding: 14px 0; border-bottom: 1px solid #d3dcec; font-size: 17px; text-align: left; }
+  .contact-label { color: #a65200; font-weight: 700; }
   #contact a[href^="tel"] { margin-right: 10px; white-space: nowrap; }
   #contact .map-section { grid-area: 2 / 2 / 7 / 3; width: 100%; max-width: none !important; margin: 0 !important; }
   #contact .map-section iframe { display: block; height: 100%; min-height: 380px; }

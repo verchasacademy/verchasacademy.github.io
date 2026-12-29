@@ -1,13 +1,12 @@
 /*
-  Educators move sideways in an endless loop (index.html and hindi.html).
+  Educators and student testimonials move sideways in an endless loop (index.html and hindi.html).
   They stop while someone touches, drags or points at them, and can be swiped by hand.
-  To add an educator, add one more .hod-card in the page. The loop adjusts by itself.
+  To add one, add one more .hod-card or .testimonial-card in the page. The loop adjusts by itself.
 */
-document.addEventListener("DOMContentLoaded", function () {
-  const row = document.querySelector(".hod-flex");
-  if (!row) return;
-  const SPEED = 40; // pixels per second
-  const cards = [...row.children];
+// row: the part that scrolls. track: the element that holds the cards. speed: pixels per second.
+function moveSideways(row, track, speed) {
+  if (!row || !track) return;
+  const cards = [...track.children];
 
   // Copies of the cards make the loop endless. Screen readers skip them.
   let firstCopy = null;
@@ -17,12 +16,12 @@ document.addEventListener("DOMContentLoaded", function () {
       copy.setAttribute("aria-hidden", "true");
       return copy;
     });
-    row.append(...copies);
+    track.append(...copies);
     firstCopy = firstCopy || copies[0];
   }
   const loopWidth = () => firstCopy.offsetLeft - cards[0].offsetLeft;
   function fillScreen() { // very wide screens need more than one copy
-    while (row.children.length < cards.length * 6 && row.scrollWidth - row.clientWidth < loopWidth() + 20) addCopies();
+    while (track.children.length < cards.length * 6 && row.scrollWidth - row.clientWidth < loopWidth() + 20) addCopies();
   }
   addCopies();
   fillScreen();
@@ -38,7 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (visible && !busy && !still.matches) {
       // Continue from wherever a swipe left the row
       if (Math.abs(row.scrollLeft - position) > 2) position = row.scrollLeft;
-      position += SPEED * seconds;
+      position += speed * seconds;
       if (position >= loopWidth()) position -= loopWidth();
       row.scrollLeft = position;
     }
@@ -69,4 +68,11 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   ["pointerup", "pointercancel"].forEach(type => window.addEventListener(type, () => { dragFrom = null; }));
   row.addEventListener("dragstart", e => e.preventDefault());
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const educators = document.querySelector(".hod-flex");
+  moveSideways(educators, educators, 40);
+  // Slower, so that the reviews can be read. Same pace as on the old website.
+  moveSideways(document.querySelector(".testimonial-slider"), document.querySelector(".testimonial-track"), 15);
 });

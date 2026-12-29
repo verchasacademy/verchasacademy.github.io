@@ -210,7 +210,7 @@
   }
   .m-welcome-faculty { margin-top: 6px; color: var(--m-amber); font: 600 clamp(13px, 4.2vw, 24px)/1.35 var(--m-head); }
   .m-welcome p { margin: 8px 0 0; color: #d3def3; font-size: 14px; line-height: 1.5; }
-  .m-welcome-actions { display: flex; flex-wrap: wrap; gap: clamp(6px, 2vw, 8px); margin-top: 14px; }
+  .m-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .m-btn {
     display: flex;
     align-items: center;
@@ -225,8 +225,7 @@
     text-align: center;
     text-decoration: none;
   }
-  /* Three buttons share one row on most phones */
-  .m-welcome-actions .m-btn { flex: 1 1 auto; max-width: 190px; padding: 4px clamp(4px, calc(4px + (100vw - 360px) * .03), 14px); font-size: clamp(12px, 3.35vw, 15px); white-space: nowrap; }
+  .m-welcome-actions a[href="#courses"] { display: none; } /* View Courses shows on desktop only */
   .m-btn-line { border-color: rgba(255, 255, 255, .45); background: none; color: #fff; }
 
   /* ---------- Quick links ---------- */

@@ -249,7 +249,7 @@
   .m-welcome-title { max-width: 10em; font: 700 clamp(36px, 4.4vw, 60px)/1.1 var(--d-head); letter-spacing: -.025em; }
   .m-welcome-faculty { margin-top: 18px; color: var(--d-amber); font: 600 clamp(19px, 1.95vw, 30px)/1.35 var(--d-head); text-wrap: balance; }
   .m-welcome p { max-width: 32em; margin: 20px 0 0; color: #d3def3; font-size: 19px; line-height: 1.6; }
-  .m-welcome-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .m-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
   .m-btn {
     display: flex;
     align-items: center;
@@ -263,6 +263,8 @@
     text-decoration: none;
     transition: background .15s ease;
   }
+  /* Three buttons share one row, so their side space follows the screen */
+  .m-welcome-actions .m-btn { padding: 0 clamp(11px, calc(11px + (100vw - 1180px) * .06), 28px); white-space: nowrap; }
   .m-btn:hover { background: #ffd152; }
   .m-btn-line { border-color: rgba(255, 255, 255, .45); background: none; color: #fff; }
   .m-btn-line:hover { background: rgba(255, 255, 255, .12); }
@@ -729,6 +731,7 @@
   .nav-links > a, .nav-links > a:hover, .nav-links > a:focus-visible { font-size: 13px !important; }
   .m-welcome p { font-size: 17px; }
   .m-btn { padding: 0 20px; }
+  .m-welcome-actions .m-btn { padding: 0 12px; font-size: 15px; }
   .founder-cards { grid-template-columns: minmax(0, 1fr); }
   .standout-box { column-gap: 36px; }
   .standout-box h3 { font-size: 22px; }

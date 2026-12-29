@@ -2799,6 +2799,7 @@ white-space:normal;
 }
 /* रैंकर्स TS ya Minor Tests khulne par baaki entries hide ho jayengi */
 .result-menu:has(.older-tests-group[open]) > a,
+.result-menu:has(.older-tests-group[open]) > button,
 .result-menu:has(.older-tests-group[open]) > .older-tests-group:not([open]) {
   display: none !important;
 }
@@ -3016,12 +3017,7 @@ white-space:normal;
   <button type="button" class="cta-animate result-toggle">परीक्षा परिणाम</button>
   <div class="result-menu">
     <a href="result.html?sheet=Misc&lang=hi">स्कॉलरशिप टेस्ट</a>
-    <details class="older-tests-group">
-      <summary>रैंकर्स TS</summary>
-      <div class="older-tests-list" data-rankers-results>
-        <a href="result.html?sheet=Rankers XI-01&lang=hi">XI-01</a>
-      </div>
-    </details>
+    <button type="button" data-rankers="results">रैंकर्स टेस्ट सीरीज़</button>
     <details class="older-tests-group">
       <summary>माइनर टेस्ट</summary>
       <div class="older-tests-list">
@@ -3610,14 +3606,7 @@ NEET एवं IIT-JEE अभ्यर्थियों के लिए हम
   <button type="button" class="result-toggle">परीक्षा परिणाम</button>
   <div class="result-menu">
     <a href="result.html?sheet=Misc&lang=hi">स्कॉलरशिप टेस्ट</a>
-    <details class="older-tests-group">
-      <summary>रैंकर्स टेस्ट सीरीज़</summary>
-      <div class="older-tests-list">
-        <button type="button" data-rankers="results">Results</button>
-        <button type="button" data-rankers="answer">Answer Keys</button>
-        <button type="button" data-rankers="solution">Solutions</button>
-      </div>
-    </details>
+    <button type="button" data-rankers="results">रैंकर्स टेस्ट सीरीज़</button>
     <details class="older-tests-group">
       <summary>माइनर टेस्ट</summary>
       <div class="older-tests-list">
@@ -3641,8 +3630,8 @@ NEET एवं IIT-JEE अभ्यर्थियों के लिए हम
 </button>
 
 <script src="site.js" defer></script>
-<script src="rankers.js?v=4" defer></script>
-<script src="mobile.js?v=3" defer></script>
+<script src="rankers.js?v=5" defer></script>
+<script src="mobile.js?v=4" defer></script>
 <script src="desktop.js?v=2" defer></script>
 <script src="moving-rows.js?v=2" defer></script>
 <script>

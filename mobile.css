@@ -691,7 +691,8 @@
     text-align: left;
     text-indent: 0;
   }
-  #contact a[href^="tel"] { display: inline-block; padding: 4px 8px 4px 0; }
+  #contact .contact-numbers { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: center; }
+  #contact .contact-numbers a { grid-column: 2; justify-self: start; padding: 6px 8px 6px 0; }
   .google-social-row { align-items: flex-start; gap: 14px; }
   .google-check,
   .contact-social { justify-content: flex-start; flex-wrap: wrap; gap: 14px; }

@@ -34,10 +34,10 @@ function moveSideways(row, track, speed) {
     const seconds = Math.min(now - last, 100) / 1000;
     last = now;
     const busy = hovering || touching || dragFrom !== null || now < waitUntil;
-    if (visible && !busy && !still.matches) {
+    if (visible && !busy) {
       // Continue from wherever a swipe left the row
       if (Math.abs(row.scrollLeft - position) > 2) position = row.scrollLeft;
-      position += speed * seconds;
+      position += (still.matches ? Math.min(speed, 15) : speed) * seconds; // slow where the device asks for less motion
       if (position >= loopWidth()) position -= loopWidth();
       row.scrollLeft = position;
     }

@@ -15,7 +15,8 @@
     --d-tint: #eef3fc;
     --d-top: 100px;                                 /* logo row */
     --d-nav: 48px;                                  /* links row */
-    --d-side: max(88px, calc(50% - 600px));         /* content up to 1200px wide, clear of the round buttons */
+    --d-side: max(88px, calc(50% - 740px));         /* content up to 1480px wide, clear of the round buttons */
+    --d-fade: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); /* moving rows */
     --d-head: 'Poppins', 'Noto Sans Devanagari', sans-serif;
   }
 
@@ -233,7 +234,7 @@
     background: var(--d-navy);
     color: #fff;
   }
-  .m-welcome-title { font: 700 clamp(36px, 4.4vw, 60px)/1.1 var(--d-head); letter-spacing: -.025em; }
+  .m-welcome-title { max-width: 10em; font: 700 clamp(36px, 4.4vw, 60px)/1.1 var(--d-head); letter-spacing: -.025em; }
   .m-welcome p { max-width: 32em; margin: 20px 0 0; color: #d3def3; font-size: 19px; line-height: 1.6; }
   .m-welcome-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
   .m-btn {
@@ -258,7 +259,7 @@
     grid-column: 2;
     align-self: center;
     padding: 44px 0 44px 8px;
-    margin-right: max(88px, calc(100% - 600px));
+    margin-right: max(88px, calc(100% - 740px));
     width: auto;
     background: none;
   }
@@ -381,7 +382,7 @@
   .toggle-icon { display: none; }
   .countdown-subtitle { margin: 8px 0 0; color: #d3def3; font-size: 18px; font-weight: 400; text-align: center; }
   .countdown-content { display: block !important; margin-top: 28px; }
-  .exam-countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+  .exam-countdown { max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
   .countdown-box {
     padding: 22px 24px;
     border: 0;
@@ -489,13 +490,15 @@
   .founder-description { grid-column: 1 / -1; margin-top: 16px; color: var(--d-text); font-size: 16px; line-height: 1.65; text-align: left; }
 
   /* ---------- Educators ---------- */
-  .hod-flex { /* moved by moving-rows.js, from edge to edge of the screen */
+  .hod-flex { /* moved by moving-rows.js, faded at both ends */
     display: flex;
     gap: 18px;
-    width: 100vw;
+    width: auto;
     max-width: none;
-    margin: 0 0 0 calc(50% - 50vw);
-    padding: 0 18px;
+    margin: 0;
+    padding: 0;
+    -webkit-mask-image: var(--d-fade);
+    mask-image: var(--d-fade);
     overflow: auto hidden;
     scrollbar-width: none;
     cursor: grab;
@@ -521,7 +524,7 @@
   .hod-department span { margin-left: 5px; }
   .hod-card h4 { margin-top: 0; margin-bottom: 6px; color: var(--d-navy); font: 700 18px/1.25 var(--d-head); }
   .hod-qualification { color: var(--d-muted); font-size: 14px; font-weight: 500; line-height: 1.5; text-align: center; }
-  .hod-description { max-width: 62em; margin: 28px 0 0; color: var(--d-text); font-size: 17px; line-height: 1.7; text-align: left; }
+  .hod-description { max-width: 62em; margin: 28px auto 0; color: var(--d-text); font-size: 17px; line-height: 1.7; text-align: left; }
 
   /* ---------- Free initiatives ---------- */
   .educational-initiatives { padding: 72px var(--d-side); background: var(--d-tint); }
@@ -545,7 +548,7 @@
   .study-card .initiative-btn { align-self: flex-start; }
   .initiative-btn:hover { background: #ffd152; box-shadow: none; transform: none; }
 
-  /* ---------- Reviews: moved by moving-rows.js, from edge to edge of the screen ---------- */
+  /* ---------- Reviews: moved by moving-rows.js, faded at both ends ---------- */
   .testimonial-section { padding: 72px var(--d-side) 56px; overflow: visible; text-align: left; }
   .testimonial-section .section-center { position: relative; max-width: none; padding: 0; }
   .testimonial-intro { margin: 0 0 24px; padding: 0; }
@@ -556,9 +559,11 @@
   .testimonial-divider { display: none; }
   .testimonial-subtitle { margin: 0; color: var(--d-muted); font-size: 17px; font-weight: 500 !important; text-align: center !important; }
   .testimonial-slider {
-    width: 100vw;
-    margin: 0 0 0 calc(50% - 50vw);
-    padding: 4px 18px 14px;
+    width: auto;
+    margin: 0;
+    padding: 4px 0 14px;
+    -webkit-mask-image: var(--d-fade);
+    mask-image: var(--d-fade);
     overflow: auto hidden;
     scrollbar-width: none;
     transform: none;

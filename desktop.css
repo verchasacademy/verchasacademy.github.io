@@ -221,7 +221,19 @@
   .nav-links > a:focus-visible { color: var(--d-blue) !important; box-shadow: inset 0 -3px 0 var(--d-amber) !important; filter: none; }
 
   /* ---------- News line ---------- */
-  .news-ticker-header { margin: 0; padding: 9px 0; background: #fff4d1; }
+  .news-ticker-header { left: 0; width: 100%; margin: 0; padding: 9px 0; background: #fff4d1; transform: none; }
+  /* The text starts and ends in line with the page content, with the same soft fade as the moving rows */
+  .news-ticker-header::before,
+  .news-ticker-header::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 1;
+    width: calc(var(--d-side) + 56px);
+    background: linear-gradient(to left, rgba(255, 244, 209, 0), #fff4d1 56px);
+    pointer-events: none;
+  }
+  .news-ticker-header::after { inset: 0 0 0 auto; background: linear-gradient(to right, rgba(255, 244, 209, 0), #fff4d1 56px); }
   .ticker-track { animation-duration: 40s; animation-direction: reverse; } /* right to left */
   .ticker-track span { padding-right: 0; color: #4a3500; font: 500 20px/1.5 var(--d-head); }
   .ticker-star { margin: 0 16px 0 34px; color: #c77700; font-style: normal; }

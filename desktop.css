@@ -353,7 +353,7 @@
   .course-card h3 span { display: block; margin-top: 2px; color: var(--d-muted); font-size: 15px !important; font-weight: 500; }
   .course-card p { margin: 10px 0 0; color: var(--d-text); font-size: 16px; text-align: left; }
   .course-card .click-info { padding-top: 16px; color: var(--d-blue); font: 600 0/1.3 var(--d-head); }
-  .course-card .click-info::after { content: "View details"; font-size: 15px; }
+  .course-card .click-info::after { content: "View Details"; font-size: 15px; }
   .course-card .click-info:lang(hi)::after { content: "जानकारी देखें"; }
   .courses .course-card.active { background: var(--d-navy); }
   .course-card.active h3,
@@ -538,7 +538,7 @@
   .testimonial-stars-top { margin-bottom: 8px; color: #8a5a00; font: 600 15px/1.4 var(--d-head); letter-spacing: 0; }
   .testimonial-main-title { margin-bottom: 6px; }
   .testimonial-main-title:lang(en) { font-size: 0; }
-  .testimonial-main-title:lang(en)::after { content: "Student testimonials"; font-size: 36px; }
+  .testimonial-main-title:lang(en)::after { content: "Student Testimonials"; font-size: 36px; }
   .testimonial-divider { display: none; }
   .testimonial-subtitle { margin: 0; color: var(--d-muted); font-size: 17px; font-weight: 500 !important; text-align: left !important; }
   .testimonial-slider {

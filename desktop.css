@@ -508,13 +508,13 @@
   .hod-flex:active { cursor: grabbing; }
   .hod-card {
     flex: 0 0 230px;
-    align-items: flex-start;
+    align-items: center;
     min-width: 0;
     padding: 0 0 18px;
     overflow: hidden;
     border: 1px solid var(--d-line);
     border-radius: 18px;
-    text-align: left;
+    text-align: center;
     box-shadow: none;
   }
   .hod-card img { order: -1; width: 100%; margin: 0 0 14px; border-radius: 0; aspect-ratio: 1; object-fit: cover; object-position: top; }
@@ -523,7 +523,7 @@
   .hod-department br { display: none; }
   .hod-department span { margin-left: 5px; }
   .hod-card h4 { margin-top: 0; margin-bottom: 6px; color: var(--d-navy); font: 700 18px/1.25 var(--d-head); }
-  .hod-qualification { color: var(--d-muted); font-size: 14px; font-weight: 500; line-height: 1.5; text-align: left; }
+  .hod-qualification { color: var(--d-muted); font-size: 14px; font-weight: 500; line-height: 1.5; text-align: center; }
   .hod-description { max-width: 62em; margin: 28px auto 0; color: var(--d-text); font-size: 17px; line-height: 1.7; text-align: left; }
 
   /* ---------- Free initiatives ---------- */

@@ -580,12 +580,12 @@
   .testimonial-slider::-webkit-scrollbar { display: none; }
   .hod-card {
     flex: 0 0 min(42vw, 180px);
-    align-items: flex-start;
+    align-items: center;
     padding: 0 0 16px;
     overflow: hidden;
     border: 1px solid var(--m-line);
     border-radius: 16px;
-    text-align: left;
+    text-align: center;
     box-shadow: none;
   }
   .hod-card img {
@@ -608,7 +608,7 @@
   .hod-department br { display: none; }
   .hod-department span { margin-left: 4px; }
   .hod-card h4 { margin-top: 0; margin-bottom: 6px; color: var(--m-navy); font: 700 16px/1.25 var(--m-head); }
-  .hod-qualification { color: var(--m-muted); font-size: 13px; font-weight: 500; line-height: 1.5; text-align: left; }
+  .hod-qualification { color: var(--m-muted); font-size: 13px; font-weight: 500; line-height: 1.5; text-align: center; }
   .hod-description { margin-top: 10px; }
 
   /* ---------- Free initiatives ---------- */

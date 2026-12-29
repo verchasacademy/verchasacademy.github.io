@@ -82,7 +82,6 @@
 
   /* Buttons on the right of the logo row */
   .hindi-btn,
-  a.floating-enroll,
   a.floating-mock-test,
   .floating-result-dropdown,
   .floating-rankers-dropdown {
@@ -108,13 +107,11 @@
     animation: none;
     transition: background .15s ease, border-color .15s ease;
   }
-  a.floating-enroll { right: var(--d-side); width: 8.7em; background: var(--d-amber); }
-  .hindi-btn { right: calc(var(--d-side) + 9.5em) !important; width: 5.2em; border-color: var(--d-line); color: var(--d-blue); }
-  a.floating-mock-test { right: calc(var(--d-side) + 15.5em); width: 7.5em; }
-  .floating-result-dropdown { right: calc(var(--d-side) + 23.2em); width: 8.6em; }
-  .floating-rankers-dropdown { right: calc(var(--d-side) + 32em); width: 13.8em; }
+  .hindi-btn { right: var(--d-side) !important; width: 5.2em; border-color: var(--d-line); color: var(--d-blue); }
+  a.floating-mock-test { right: calc(var(--d-side) + 6em); width: 7.5em; }
+  .floating-result-dropdown { right: calc(var(--d-side) + 13.7em); width: 8.6em; }
+  .floating-rankers-dropdown { right: calc(var(--d-side) + 22.5em); width: 13.8em; }
 
-  a.floating-enroll:hover { background: #ffd152; color: var(--d-navy); box-shadow: none; transform: none; }
   .hindi-btn:hover,
   a.floating-mock-test:hover,
   .floating-result-dropdown:hover,
@@ -725,11 +722,9 @@
   body > .new-batch-capsule { margin-right: 92px; }
   .header-text h1 { font-size: 28px; }
   a.floating-mock-test { display: none; } /* still in the links row */
-  a.floating-enroll { width: 112px; }
-  .hindi-btn { right: calc(var(--d-side) + 122px) !important; }
-  .floating-result-dropdown { right: calc(var(--d-side) + 204px); width: 112px; }
-  .floating-rankers-dropdown { right: calc(var(--d-side) + 316px); width: 186px; }
-  .hindi-btn, a.floating-enroll, .floating-result-dropdown, .floating-rankers-dropdown { font-size: 14px; }
+  .floating-result-dropdown { right: calc(var(--d-side) + 82px); width: 112px; }
+  .floating-rankers-dropdown { right: calc(var(--d-side) + 194px); width: 186px; }
+  .hindi-btn, .floating-result-dropdown, .floating-rankers-dropdown { font-size: 14px; }
   .nav-links > a, .nav-links > a:hover, .nav-links > a:focus-visible { font-size: 13px !important; }
   .m-welcome p { font-size: 17px; }
   .m-btn { padding: 0 20px; }

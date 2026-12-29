@@ -1,0 +1,95 @@
+/* Rankers Test Series: menu buttons and pop-up (index.html and hindi.html) */
+.floating-rankers-dropdown .result-menu button {
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #f4f7fb;
+  color: #004aad;
+  font: inherit;
+  font-size: 0.92em;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.floating-rankers-dropdown .result-menu button:hover,
+.floating-rankers-dropdown .result-menu button:focus-visible {
+  background: #004aad;
+  color: #fff;
+}
+
+.rankers-dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  box-sizing: border-box;
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #333;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+
+.rankers-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.rankers-dialog h2 {
+  margin: 0 36px 6px;
+  color: #004aad;
+  font-size: 1.35em;
+}
+
+.rankers-dialog p {
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.rankers-dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffcc00;
+  color: #002f6c;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rankers-dialog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.rankers-dialog-list a {
+  padding: 13px 8px;
+  border-radius: 8px;
+  background: #e6eefc;
+  color: #004aad;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.rankers-dialog-list a:hover,
+.rankers-dialog-list a:focus-visible {
+  background: #004aad;
+  color: #fff;
+}
+
+.rankers-dialog-list span {
+  grid-column: 1 / -1;
+  padding: 10px 0;
+  font-weight: 600;
+}

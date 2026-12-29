@@ -2875,14 +2875,6 @@ white-space:normal;
   z-index: 100005;
 }
 
-.coming-soon {
-  padding: 10px 14px;
-  color: #555;
-  font-size: 0.92em;
-  font-weight: 600;
-  text-align: center;
-}
-
 @media (max-width: 600px) {
   .floating-rankers-dropdown {
     padding: 0;
@@ -2901,6 +2893,7 @@ white-space:normal;
 }
 
 </style>
+<link rel="stylesheet" href="rankers.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3020,7 +3013,7 @@ white-space:normal;
     <a href="result.html?sheet=Misc&lang=hi">स्कॉलरशिप टेस्ट</a>
     <details class="older-tests-group">
       <summary>रैंकर्स TS</summary>
-      <div class="older-tests-list">
+      <div class="older-tests-list" data-rankers-results>
         <a href="result.html?sheet=Rankers XI-01&lang=hi">XI-01</a>
       </div>
     </details>
@@ -3582,24 +3575,9 @@ NEET एवं IIT-JEE अभ्यर्थियों के लिए हम
 <div class="result-dropdown floating-mock-test floating-scholarship-lhs floating-rankers-dropdown cta-animate">
   <button type="button" class="result-toggle">रैंकर्स टेस्ट सीरीज़</button>
   <div class="result-menu">
-    <details class="older-tests-group">
-      <summary>Results</summary>
-      <div class="older-tests-list">
-        <a href="result.html?sheet=Rankers XI-01&lang=hi">XI-01</a>
-      </div>
-    </details>
-    <details class="older-tests-group">
-      <summary>Answer Keys</summary>
-      <div class="older-tests-list">
-        <span class="coming-soon">शीघ्र उपलब्ध</span>
-      </div>
-    </details>
-    <details class="older-tests-group">
-      <summary>Solutions</summary>
-      <div class="older-tests-list">
-        <span class="coming-soon">शीघ्र उपलब्ध</span>
-      </div>
-    </details>
+    <button type="button" data-rankers="results">Results</button>
+    <button type="button" data-rankers="answer">Answer Keys</button>
+    <button type="button" data-rankers="solution">Solutions</button>
   </div>
 </div>
 <!-- FLOATING STUDY ZONE BUTTON -->
@@ -3611,7 +3589,7 @@ NEET एवं IIT-JEE अभ्यर्थियों के लिए हम
     <a href="result.html?sheet=Misc&lang=hi">स्कॉलरशिप टेस्ट</a>
     <details class="older-tests-group">
       <summary>रैंकर्स TS</summary>
-      <div class="older-tests-list">
+      <div class="older-tests-list" data-rankers-results>
         <a href="result.html?sheet=Rankers XI-01&lang=hi">XI-01</a>
       </div>
     </details>
@@ -3638,6 +3616,7 @@ NEET एवं IIT-JEE अभ्यर्थियों के लिए हम
 </button>
 
 <script src="site.js" defer></script>
+<script src="rankers.js" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", function(){
   function firstSunday(year, monthIndex){

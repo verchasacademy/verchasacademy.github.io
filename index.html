@@ -2973,14 +2973,6 @@ white-space:normal;
   z-index: 100005;
 }
 
-.coming-soon {
-  padding: 10px 14px;
-  color: #555;
-  font-size: 0.92em;
-  font-weight: 600;
-  text-align: center;
-}
-
 @media (max-width: 600px) {
   .floating-rankers-dropdown {
     padding: 0;
@@ -2999,6 +2991,7 @@ white-space:normal;
 }
 
 </style>
+<link rel="stylesheet" href="rankers.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3108,7 +3101,7 @@ white-space:normal;
     <a href="result.html?sheet=Misc">Scholarship Test</a>
     <details class="older-tests-group">
       <summary>Rankers TS</summary>
-      <div class="older-tests-list">
+      <div class="older-tests-list" data-rankers-results>
         <a href="result.html?sheet=Rankers XI-01">XI-01</a>
       </div>
     </details>
@@ -3669,24 +3662,9 @@ Founded & Mentored by Dr Ambrish Sir, Mr Satish Sir and Mr Nikhil Sir, VERCHAS A
 <div class="result-dropdown floating-mock-test floating-scholarship-lhs floating-rankers-dropdown cta-animate">
   <button type="button" class="result-toggle">Rankers Test Series</button>
   <div class="result-menu">
-    <details class="older-tests-group">
-      <summary>Results</summary>
-      <div class="older-tests-list">
-        <a href="result.html?sheet=Rankers XI-01">XI-01</a>
-      </div>
-    </details>
-    <details class="older-tests-group">
-      <summary>Answer Keys</summary>
-      <div class="older-tests-list">
-        <span class="coming-soon">Coming soon</span>
-      </div>
-    </details>
-    <details class="older-tests-group">
-      <summary>Solutions</summary>
-      <div class="older-tests-list">
-        <span class="coming-soon">Coming soon</span>
-      </div>
-    </details>
+    <button type="button" data-rankers="results">Results</button>
+    <button type="button" data-rankers="answer">Answer Keys</button>
+    <button type="button" data-rankers="solution">Solutions</button>
   </div>
 </div>
 <!-- FLOATING STUDY ZONE BUTTON -->
@@ -3698,7 +3676,7 @@ Founded & Mentored by Dr Ambrish Sir, Mr Satish Sir and Mr Nikhil Sir, VERCHAS A
     <a href="result.html?sheet=Misc">Scholarship Test</a>
     <details class="older-tests-group">
       <summary>Rankers TS</summary>
-      <div class="older-tests-list">
+      <div class="older-tests-list" data-rankers-results>
         <a href="result.html?sheet=Rankers XI-01">XI-01</a>
       </div>
     </details>
@@ -3725,6 +3703,7 @@ Founded & Mentored by Dr Ambrish Sir, Mr Satish Sir and Mr Nikhil Sir, VERCHAS A
 </button>
 
 <script src="site.js" defer></script>
+<script src="rankers.js" defer></script>
 <script>
 document.querySelectorAll('.course-card').forEach(card => {
 

@@ -247,6 +247,7 @@
     color: #fff;
   }
   .m-welcome-title { max-width: 10em; font: 700 clamp(36px, 4.4vw, 60px)/1.1 var(--d-head); letter-spacing: -.025em; }
+  .m-welcome-faculty { margin-top: 18px; color: var(--d-amber); font: 600 clamp(19px, 1.95vw, 30px)/1.35 var(--d-head); text-wrap: balance; }
   .m-welcome p { max-width: 32em; margin: 20px 0 0; color: #d3def3; font-size: 19px; line-height: 1.6; }
   .m-welcome-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
   .m-btn {

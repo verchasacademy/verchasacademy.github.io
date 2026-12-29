@@ -208,6 +208,7 @@
     font: 700 clamp(17px, 5.5vw, 32px)/1.2 var(--m-head);
     letter-spacing: -.02em;
   }
+  .m-welcome-faculty { margin-top: 6px; color: var(--m-amber); font: 600 clamp(13px, 4.2vw, 24px)/1.35 var(--m-head); }
   .m-welcome p { margin: 8px 0 0; color: #d3def3; font-size: 14px; line-height: 1.5; }
   .m-welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .m-btn {

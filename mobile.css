@@ -468,7 +468,8 @@
     gap: 18px;
     max-width: 480px;
     overflow: auto hidden;
-    border-radius: 16px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
@@ -478,8 +479,7 @@
     box-sizing: border-box;
     padding: 20px 14px;
     border: 0;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, .09);
+    background: none; /* only the text shows over the clock */
     text-align: center;
     box-shadow: none;
     scroll-snap-align: start;

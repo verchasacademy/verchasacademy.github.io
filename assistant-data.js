@@ -235,7 +235,7 @@ window.VERCHAS_ASSISTANT = {
       hi: "रैंकर्स NEET टेस्ट सीरीज़ 26 दिसंबर 2026 से शुरू हो चुकी है और प्रवेश अभी जारी है। इसमें कक्षा XI और XII का सिलेबस और फिर फुल सिलेबस टेस्ट हैं। सभी तारीखें, समय और टॉपिक शेड्यूल PDF में हैं।",
       links: [["Test Schedule (PDF)", "टेस्ट शेड्यूल (PDF)", "Rankers.pdf"]] },
     { id: "rankersfee", when: ["rankers+fee", "rankers+tests+fee"], weight: 9, gap: true, more: ["rankers"] },
-    { id: "results", label: ["Test Results", "टेस्ट रिजल्ट"], when: ["result", "result+tests", "result+scholarship", "result+scholarship+tests", "result+rankers", "result+rankers+tests"], weight: 4, more: ["answerkey"],
+    { id: "results", label: ["Test Results", "टेस्ट रिजल्ट"], when: ["result", "result+tests", "parents+result", "parents+result+tests", "result+scholarship", "result+scholarship+tests", "result+rankers", "result+rankers+tests"], weight: 4, more: ["answerkey"],
       en: "Choose your test to see the result. Minor Test results are in the Results menu on the home page.",
       hi: "अपना रिजल्ट देखने के लिए टेस्ट चुनें। माइनर टेस्ट के रिजल्ट होम पेज के “परीक्षा परिणाम” मेनू में हैं।",
       links: [["Rankers Test Series", "Rankers Test Series", "rankers:results"], ["Scholarship Test", "स्कॉलरशिप टेस्ट", "result.html?sheet=Misc"]] },
@@ -243,7 +243,7 @@ window.VERCHAS_ASSISTANT = {
       en: "Answer keys and solutions of the Rankers Test Series open from here. Choose your test number, such as XI-01.",
       hi: "रैंकर्स टेस्ट सीरीज़ की Answer Key और Solutions यहाँ से खुलते हैं। अपना टेस्ट नंबर चुनें, जैसे XI-01।",
       links: [["Answer Keys", "Answer Keys", "rankers:answer"], ["Solutions", "Solutions", "rankers:solution"]] },
-    { id: "parents", label: ["Updates For Parents", "अभिभावकों को जानकारी"], when: ["parents", "parents+result", "parents+tests"], weight: 4, more: ["safety", "watchclass"],
+    { id: "parents", label: ["Updates For Parents", "अभिभावकों को जानकारी"], when: ["parents", "parents+tests"], weight: 4, more: ["safety", "watchclass"],
       faq: ["Parent-Teacher Meetings", "पेरेंट-टीचर मीटिंग"] },
     { id: "watchclass", label: ["Can Parents See A Class?", "क्या अभिभावक क्लास देख सकते हैं?"], when: ["watchclass", "watchclass+parents"], weight: 5,
       en: "Yes. Parents can observe the live classroom environment with the permission of the academy authorities.",
@@ -301,8 +301,8 @@ window.VERCHAS_ASSISTANT = {
       en: "You can follow Verchas Academy here:", hi: "वर्चस अकेडमी को यहाँ फॉलो करें:",
       links: [["YouTube", "YouTube", "https://www.youtube.com/channel/UCkq2_eaocfAdiY4hwj03Stw"], ["Instagram", "Instagram", "https://www.instagram.com/verchas.academy/"], ["Facebook", "Facebook", "https://www.facebook.com/share/14Qz4YCwXY2/?mibextid=wwXIfr"]] },
     { id: "privacy", when: ["privacy"],
-      en: "Your name and questions stay only in this browser, for up to 30 days, and are not sent to us. Tap Clear Chat at the top to delete them now. How the academy uses details from its forms is in the Privacy Policy.",
-      hi: "आपका नाम और सवाल सिर्फ इसी ब्राउज़र में, अधिकतम 30 दिन तक रहते हैं और हमें नहीं भेजे जाते। इन्हें अभी हटाने के लिए ऊपर “चैट मिटाएँ” दबाएँ। फॉर्म की जानकारी के उपयोग के बारे में गोपनीयता नीति में पढ़ें।",
+      en: "Your name and questions stay only in this browser, for up to 30 days, and are not sent to us. When you ask for a result, the mobile number is sent to our results system only to find it, and the number and marks are not kept in this browser. Tap Clear Chat at the top to delete them now. How the academy uses details from its forms is in the Privacy Policy.",
+      hi: "आपका नाम और सवाल सिर्फ इसी ब्राउज़र में, अधिकतम 30 दिन तक रहते हैं और हमें नहीं भेजे जाते। रिजल्ट पूछने पर मोबाइल नंबर सिर्फ रिजल्ट खोजने के लिए हमारे रिजल्ट सिस्टम को जाता है; नंबर और अंक इस ब्राउज़र में नहीं रखे जाते। इन्हें अभी हटाने के लिए ऊपर “चैट मिटाएँ” दबाएँ। फॉर्म की जानकारी के उपयोग के बारे में गोपनीयता नीति में पढ़ें।",
       links: [["Privacy Policy", "गोपनीयता नीति", "privacy-policy.html"]] },
     { id: "uncovered", when: ["uncovered"], weight: 6, gap: true }
   ]

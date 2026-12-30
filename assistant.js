@@ -1,6 +1,8 @@
 /*
   Website assistant: the round button and the chat window.
-  Answers come from assistant-data.js and the FAQ pages. Nothing a visitor types leaves the browser.
+  Answers come from assistant-data.js and the FAQ pages. Questions a visitor types do not leave the browser.
+  Results come from VeraERP, the same as on result.html: only the mobile number is sent, and the result
+  is shown when the name matches too. The number, the student's name and the marks are never kept.
   The name and the questions are kept in this browser for 30 days (KEEP_DAYS), until "Clear Chat".
   Questions with a "private" answer in assistant-data.js are never kept.
 */
@@ -22,7 +24,16 @@
       yourName: "Your name is {name}.", noName: "You have not told me your name yet. You can write: My name is …",
       none: "Sorry, I could not find this on our website. Tap the WhatsApp symbol below to send this question to our team, or call us.",
       weak: "I'm not sure I understood fully. This is the closest answer on our website:",
-      wrong: "Something did not load. Please check your internet connection, or call or WhatsApp us." },
+      wrong: "Something did not load. Please check your internet connection, or call or WhatsApp us.",
+      resName: "I can show the subject-wise result here. What is the student's name? Please write it in English letters, as given at the academy.",
+      resMobile: "Now type the 10-digit mobile number given at the academy. It is used only to find the result and is not kept in this chat.",
+      resBadMobile: "That does not look like a 10-digit mobile number. Please type it again.",
+      resWait: "Looking for the result…",
+      resNone: "I could not find a result with this name and mobile number. Please check both and try again, or ask our team.",
+      resFail: "The results could not be loaded just now. Please try again in a little while, or ask our team.",
+      resMore: "Tap a test to see its result:", again: "Try Again",
+      student: "Name", batch: "Batch", subject: "Subject", marks: "Marks", total: "Total", absent: "ABSENT", rank: "Congratulations! Rank {n} in the batch.",
+      scholarship: "Scholarship Test", test: "{name} Test" },
     hi: { open: "वेरा से पूछें", tag: "कोई सवाल है? मुझसे पूछिए!", title: "वेरा", sub: "वर्चुअल असिस्टेंट",
       close: "बंद करें", clear: "चैट मिटाएँ", input: "अपना सवाल लिखें…", send: "भेजें", call: "कॉल करें", whatsapp: "WhatsApp करें", ask: "यह सवाल WhatsApp पर भेजें",
       hello: "नमस्ते! मेरा नाम वेरा है, वर्चस अकेडमी का ऑटोमैटिक सहायक। अपने सवाल हिंदी, अंग्रेज़ी या Hinglish में पूछें। चाहें तो अपना नाम भी बता सकते हैं।",
@@ -32,7 +43,16 @@
       yourName: "आपका नाम {name} है।", noName: "आपने अभी अपना नाम नहीं बताया है। आप लिख सकते हैं: मेरा नाम … है",
       none: "क्षमा करें, यह जानकारी हमारी वेबसाइट पर नहीं मिली। नीचे WhatsApp का चिह्न दबाकर यह सवाल हमारी टीम को भेजें, या कॉल करें।",
       weak: "शायद सवाल पूरा समझ नहीं आया। हमारी वेबसाइट पर इससे मिलता-जुलता जवाब यह है:",
-      wrong: "कुछ लोड नहीं हो सका। कृपया इंटरनेट जाँचें, या हमें कॉल या WhatsApp करें।" }
+      wrong: "कुछ लोड नहीं हो सका। कृपया इंटरनेट जाँचें, या हमें कॉल या WhatsApp करें।",
+      resName: "मैं विषयवार रिजल्ट यहीं दिखा सकती हूँ। छात्र का नाम क्या है? कृपया नाम अंग्रेज़ी अक्षरों में लिखें, जैसा अकेडमी में दिया गया है।",
+      resMobile: "अब अकेडमी में दिया गया 10 अंकों का मोबाइल नंबर लिखें। यह सिर्फ रिजल्ट खोजने के काम आता है और इस चैट में नहीं रखा जाता।",
+      resBadMobile: "यह 10 अंकों का मोबाइल नंबर नहीं लगता। कृपया दोबारा लिखें।",
+      resWait: "रिजल्ट खोजा जा रहा है…",
+      resNone: "इस नाम और मोबाइल नंबर से कोई रिजल्ट नहीं मिला। कृपया दोनों जाँचकर दोबारा कोशिश करें, या हमारी टीम से पूछें।",
+      resFail: "अभी रिजल्ट लोड नहीं हो सका। कृपया थोड़ी देर बाद कोशिश करें, या हमारी टीम से पूछें।",
+      resMore: "रिजल्ट देखने के लिए टेस्ट चुनें:", again: "दोबारा कोशिश करें",
+      student: "नाम", batch: "बैच", subject: "विषय", marks: "अंक", total: "कुल", absent: "अनुपस्थित", rank: "बधाई हो! बैच में रैंक {n}।",
+      scholarship: "स्कॉलरशिप टेस्ट", test: "{name} टेस्ट" }
   };
   const ui = T[pageHindi ? "hi" : "en"];
   const STARTERS = ["courses", "fees", "demo", "scholarship", "hostel", "address"];
@@ -143,6 +163,15 @@
 .va-panel .va-link:hover { background: #ffd152; }
 .va-panel .va-chip { border: 1px solid #b9c9e6; background: #fff; color: var(--va-blue); }
 .va-panel .va-chip:hover { border-color: var(--va-blue); }
+
+.va-result { width: 88%; }
+.va-result strong { display: block; color: var(--va-navy); font-size: 16.5px; }
+.va-result table { width: 100%; margin: 8px 0 2px; border-collapse: collapse; font-size: 15px; line-height: 1.4; white-space: normal; }
+.va-result th, .va-result td { padding: 7px 8px; border: 1px solid var(--va-line); color: #17213a; text-align: left; }
+.va-result th { background: var(--va-tint); color: var(--va-navy); font-weight: 600; }
+.va-result td:last-child, .va-result th:last-child { text-align: right; white-space: nowrap; }
+.va-result .va-total td { background: var(--va-tint); font-weight: 700; }
+.va-result .va-rank { margin-top: 8px; color: #8a4b00; font-weight: 600; }
 
 .va-form { display: flex; flex: none; gap: 8px; padding: 10px; border-top: 1px solid var(--va-line); background: #fff; }
 .va-form input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #b9c4d8; border-radius: 12px; background: #fff; color: #17213a; font-size: 16px; }
@@ -473,13 +502,175 @@
   const talk = (question, text) => {
     list.querySelectorAll(".va-chips").forEach(c => c.remove());
     const mine = say(question, "me");
-    say(text, "bot");
+    const box = say(text, "bot");
     scrollTo(mine);
+    return box;
   };
+
+  /* ---------- A student's result from VeraERP (the same service as result.html) ---------- */
+
+  const RESULTS = "https://vera.runasp.net/api/results";
+  let finding = null; // while asking: { lang, name, mobile }
+
+  const digits = text => text.replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966);
+  const NUMBER = /(?:\+?\s?91[\s-]?|\b0)?((?:\d[\s-]?){9}\d)(?!\d)/;
+  const readMobile = text => {
+    const all = digits(text).replace(/\D/g, ""), m = /^(?:0|91)?([5-9]\d{9})$/.exec(all);
+    return m ? m[1] : "";
+  };
+  const hasNumber = text => (digits(text).match(/\d/g) || []).length >= 8; // never kept in the browser
+
+  // The student's name from "Riya Singh", "naam Riya Singh hai" or "My name is Riya Singh"
+  function studentName(text) {
+    const words = text.replace(NUMBER, " ")
+      .replace(/\b(?:student'?s?|my|mera|meri|mere|uska|name|naa?m|is|hai|he|h|ka|aur|and|mobile|phone|number|no|nu?mbar)\b/gi, " ")
+      .replace(/(^|\s)(?:मेरा|छात्र|का|नाम|है|और|मोबाइल|फोन|नंबर)(?=\s|$)/g, " ")
+      .replace(/[^\p{L}\p{M}\s.]/gu, " ").trim().split(/\s+/).filter(Boolean);
+    if (!words.length || words.length > 5) return "";
+    const { topics, guessed } = understand(words.join(" "));
+    if (!guessed && [...topics].some(t => !TEACHERS.has(t))) return "";
+    return words.some(w => common.has(clean(w)) || hinglish.has(clean(w))) ? "" : words.join(" ");
+  }
+
+  // The first name must match, and every word of the shorter name must be in the longer one. One typing mistake is allowed in a long word.
+  function sameName(typed, real) {
+    const parts = n => clean(n.replace(/\./g, " ")).split(" ").filter(w => w && !/^(mr|ms|miss|mrs|km|ku|kumari|md|mohd|mohammad|mohammed)$/.test(w));
+    const a = parts(typed), b = parts(real);
+    if (!a.length || !b.length) return false;
+    if (a.join("") === b.join("")) return true;
+    const same = (x, y, size = 4) => x === y || (Math.min(x.length, y.length) >= size && x[0] === y[0] && distance(x, y) < 2);
+    const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+    return same(a[0], b[0], 5) && short.every(x => long.some(y => same(x, y)));
+  }
+
+  // Every test in the Results menu, newest first: Rankers from rankers-results.txt, the others from the home page
+  async function tests() {
+    const text = (url, o) => fetch(url, o).then(r => { if (!r.ok) throw new Error(url); return r.text(); });
+    const [rankers, home] = await Promise.all([text("rankers-results.txt", { cache: "no-cache" }), text("index.html")]);
+    const names = [...new Set(rankers.split(/\r?\n/).map(s => s.trim().toUpperCase()).filter(s => /^[A-Z]+-\d+$/.test(s)))]
+      .sort((a, b) => b.localeCompare(a, undefined, { numeric: true })).map(n => "Rankers " + n);
+    const menu = [...new Set(Array.from(home.matchAll(/result\.html\?sheet=([^"&]+)/g), m => decodeURIComponent(m[1])))];
+    return [...names, ...menu.filter(n => n !== "Misc"), ...menu.filter(n => n === "Misc")];
+  }
+
+  async function fetchResult(sheet, mobile) {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
+    try {
+      const res = await fetch(RESULTS + "?sheetName=" + encodeURIComponent(sheet) + "&mobile=" + mobile, { headers: { Accept: "application/json" }, signal: stop.signal });
+      if (res.status >= 500 || res.status === 429) throw new Error("NOT_LOADED");
+      const found = await res.json();
+      return !res.ok || found.error || !found.name ? null : { ...found, sheet };
+    } finally { clearTimeout(timer); }
+  }
+
+  const testName = (sheet, t) => sheet === "Misc" ? t.scholarship : t.test.replace("{name}", t === T.hi ? sheet.replace("Minor", "माइनर") : sheet);
+
+  // Marks come as "540/720 (Physics - 120/180, Chemistry - 130/180)", "ABSENT" or only a total
+  function resultCard(found, lang) {
+    const t = T[lang], box = say("", "bot"), marks = String(found.marks == null ? "" : found.marks).trim();
+    box.classList.add("va-result");
+    box.append(el("strong", "", testName(found.sheet, t)), el("div", "", t.student + ": " + found.name));
+    if (found.batch) box.append(el("div", "", t.batch + ": " + found.batch));
+    const m = /^([^(]*)\((.*)\)\s*$/.exec(marks);
+    const line = (cells, cls, tag) => { const tr = el("tr", cls); tr.append(...cells.map(c => el(tag || "td", "", c))); return tr; };
+    if (m) {
+      const table = el("table");
+      table.append(line([t.subject, t.marks], "", "th"));
+      for (const part of m[2].split(",")) {
+        const p = /^(.*?)\s*-\s*(-?[\d.]+(?:\/[\d.]+)?|[^-]+)$/.exec(part.trim());
+        if (p) table.append(line([p[1].trim(), p[2].trim()]));
+      }
+      if (m[1].trim()) table.append(line([t.total, m[1].trim()], "va-total"));
+      box.append(table);
+    } else box.append(el("div", "", t.marks + ": " + (/^absent$/i.test(marks) ? t.absent : marks || "-")));
+    if ([1, 2, 3].includes(Number(found.rank))) box.append(el("div", "va-rank", "🏆 " + t.rank.replace("{n}", found.rank)));
+    return box;
+  }
+
+  function chip(label, act) {
+    const b = el("button", "va-chip", label);
+    b.type = "button";
+    b.addEventListener("click", act);
+    return b;
+  }
+
+  function otherTests(all, shown, lang) {
+    list.querySelectorAll(".va-chips, .va-more").forEach(c => c.remove());
+    const rest = all.filter(f => f !== shown);
+    if (!rest.length) return;
+    say(T[lang].resMore, "bot").classList.add("va-more");
+    list.append(row("va-chips", rest.map(f => chip(testName(f.sheet, T[lang]), () => {
+      list.querySelectorAll(".va-chips, .va-more").forEach(c => c.remove());
+      const box = resultCard(f, lang);
+      otherTests(all, f, lang);
+      scrollTo(box);
+    }))));
+  }
+
+  // Asks for what is still missing, then shows the result. "shown" is what appears as the visitor's message.
+  async function findResult(shown) {
+    const f = finding, t = T[f.lang];
+    if (!f.name) {
+      talk(shown, t.resName).lang = f.lang;
+      if (name) list.append(row("va-chips", [chip(name, () => { f.name = name; findResult(name); })]));
+      return;
+    }
+    if (!f.mobile) { talk(shown, t.resMobile).lang = f.lang; return; }
+    finding = null;
+    const wait = talk(shown, t.resWait);
+    wait.lang = f.lang;
+    let all = [], problem = false;
+    try {
+      const got = await Promise.allSettled((await tests()).map(sheet => fetchResult(sheet, f.mobile)));
+      problem = got.some(g => g.status === "rejected");
+      all = got.map(g => g.value).filter(v => v && sameName(f.name, String(v.name)));
+    } catch (e) { problem = true; }
+    if (!wait.isConnected) return; // the chat was cleared meanwhile
+    if (!all.length) {
+      wait.textContent = problem ? t.resFail : t.resNone;
+      wait.append(row("va-links", contacts(f.lang)));
+      list.append(row("va-chips", [chip(t.again, () => { finding = { lang: f.lang }; findResult(t.again); })]));
+      return;
+    }
+    wait.remove();
+    const box = resultCard(all[0], f.lang);
+    otherTests(all, all[0], f.lang);
+    scrollTo(box.previousElementSibling || box);
+  }
+
+  // True when the message belongs to finding a result
+  function resultStep(item) {
+    const hidden = text => digits(text).replace(NUMBER, m => "•••••• " + m.replace(/\D/g, "").slice(-4));
+    const picked = item.id === "results";
+    const topics = item.text ? understand(item.text).topics : new Set();
+    const wants = picked || (item.text && (best(topics) || { a: {} }).a.id === "results");
+    if (!finding && !wants) return false;
+    const text = item.text || "", number = (digits(text).match(NUMBER) || [""])[0], mobile = readMobile(number);
+    if (!finding || wants) {
+      finding = { lang: item.lang || language(text), name: "", mobile };
+      const said = /(?:\bname(?: is)?|\bnaa?m|नाम)\s*[:=-]?\s+([\p{L}\p{M} .]+)/iu.exec(text);
+      if (said) finding.name = studentName(said[1]);
+    } else if (!finding.name) {
+      finding.name = studentName(text);
+      if (mobile) finding.mobile = mobile;
+      if (!finding.name && !mobile) { finding = null; return false; } // another question
+    } else if (mobile) finding.mobile = mobile;
+    else if (/\d/.test(digits(text))) { talk(hidden(text), T[finding.lang].resBadMobile).lang = finding.lang; return true; }
+    else {
+      const corrected = studentName(text);
+      if (!corrected) { finding = null; return false; }
+      finding.name = corrected;
+    }
+    findResult(picked ? answers.get("results").label[item.lang === "hi" ? 1 : 0] : hidden(text));
+    return true;
+  }
 
   async function ask(item) {
     try { await load(); } catch (e) { return failed(); }
-    if (item.text && !understand(item.text).topics.has("distress")) {
+    const distress = item.text && understand(item.text).topics.has("distress");
+    if (distress || waitingForName) finding = null;
+    if (!distress && !waitingForName && resultStep(item)) return;
+    if (item.text && !distress) {
       const t = T[language(item.text)], intro = introduction(item.text);
       const plain = waitingForName && readName(item.text);
       waitingForName = false;
@@ -495,7 +686,7 @@
     }
     waitingForName = false;
     const { mine, secret } = show(item);
-    if (!secret) { asked.push(item); save(); }
+    if (!secret && !(item.text && hasNumber(item.text))) { asked.push(item); save(); }
     scrollTo(mine);
   }
 
@@ -504,6 +695,7 @@
     b.type = "button";
     b.addEventListener("click", () => {
       talk(ui.nameChip, ui.askName);
+      finding = null;
       waitingForName = true;
       input.focus({ preventScroll: true });
     });
@@ -513,6 +705,7 @@
   async function start() {
     list.replaceChildren();
     waitingForName = false;
+    finding = null;
     say(name ? withName(ui.back) : ui.hello, "bot");
     try { await load(); } catch (e) { return failed(); }
     if (list.querySelector(".va-me")) return;

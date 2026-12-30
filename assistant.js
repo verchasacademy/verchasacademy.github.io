@@ -40,7 +40,7 @@
   /* ---------- Look of the button and the chat window ---------- */
 
   const STYLES = `
-.va-button, .va-tag, .va-panel { --va-navy: #0a2351; --va-blue: #004aad; --va-saffron: #ff9933; --va-line: #dfe5ef; --va-tint: #eef3fc; box-sizing: border-box; font-family: 'Poppins', 'Noto Sans Devanagari', "Segoe UI", Arial, sans-serif; }
+.va-button, .va-tag, .va-panel { --va-navy: #0a2351; --va-blue: #004aad; --va-amber: #ffc21a; --va-line: #dfe5ef; --va-tint: #eef3fc; box-sizing: border-box; font-family: 'Poppins', 'Noto Sans Devanagari', "Segoe UI", Arial, sans-serif; }
 .va-panel *, .va-button * { box-sizing: border-box; }
 
 .va-button {
@@ -57,13 +57,13 @@
   padding: 0;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: var(--va-saffron);
-  color: var(--va-navy);
+  background: var(--va-blue);
+  color: #fff;
   box-shadow: 0 6px 20px rgba(10, 35, 81, .3);
   cursor: pointer;
 }
 .va-button.va-above { bottom: 86px; } /* above the up arrow */
-.va-button:hover { background: #ffad5c; }
+.va-button:hover { background: var(--va-navy); }
 .va-button svg, .va-face svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .va-tag {
@@ -73,8 +73,8 @@
   z-index: 99990;
   padding: 8px 14px;
   border-radius: 16px;
-  border: 2px solid #fff;
-  background: var(--va-saffron);
+  border: 2px solid var(--va-blue);
+  background: #fff;
   color: var(--va-navy);
   font-size: 15px;
   font-weight: 600;
@@ -88,7 +88,7 @@
   transform-origin: left center;
   transition: opacity .25s ease, transform .25s ease, visibility .25s;
 }
-.va-tag::before { content: ""; position: absolute; top: 50%; left: -9px; border: 8px solid transparent; border-left-width: 0; border-right-color: var(--va-saffron); transform: translateY(-50%); }
+.va-tag::before { content: ""; position: absolute; top: 50%; left: -9px; border: 8px solid transparent; border-left-width: 0; border-right-color: var(--va-blue); transform: translateY(-50%); }
 .va-tag.va-pop { opacity: 1; visibility: visible; transform: none; animation: va-pop .55s ease; }
 .va-button.va-pop svg { animation: va-nod .9s ease .2s 2; }
 @keyframes va-pop { 0% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(1.08); } 80% { transform: scale(.97); } 100% { transform: none; } }
@@ -116,16 +116,16 @@
 }
 .va-panel[hidden] { display: none; }
 .va-panel button, .va-panel input { margin: 0; font-family: inherit; }
-.va-panel :focus-visible, .va-button:focus-visible { outline: 3px solid var(--va-blue); outline-offset: 2px; }
+.va-panel :focus-visible, .va-button:focus-visible { outline: 3px solid var(--va-amber); outline-offset: 2px; }
 
-.va-head { display: flex; align-items: center; gap: 10px; flex: none; padding: 10px 8px 10px 14px; background: var(--va-saffron); color: var(--va-navy); }
-.va-face { display: grid; flex: none; }
+.va-head { display: flex; align-items: center; gap: 10px; flex: none; padding: 10px 8px 10px 14px; background: var(--va-navy); color: #fff; }
+.va-face { display: grid; flex: none; color: var(--va-amber); }
 .va-names { flex: 1; min-width: 0; }
 .va-names strong { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; }
-.va-names span { display: block; font-size: 13px; font-weight: 500; line-height: 1.35; }
-.va-clear { flex: none; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--va-navy); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.va-close { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--va-navy); font-size: 30px; line-height: 1; cursor: pointer; }
-.va-close:hover, .va-clear:hover { background: rgba(255, 255, 255, .35); }
+.va-names span { display: block; color: #d3def3; font-size: 12.5px; line-height: 1.35; }
+.va-clear { flex: none; min-height: 44px; padding: 0 8px; border: 0; background: none; color: #fff; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.va-close { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+.va-close:hover, .va-clear:hover { background: rgba(255, 255, 255, .14); }
 
 .va-list { display: flex; flex: 1; flex-direction: column; gap: 10px; min-height: 0; padding: 16px 14px; overflow-y: auto; overscroll-behavior: contain; background: var(--va-tint); }
 .va-msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 15.5px; white-space: pre-line; overflow-wrap: anywhere; }
@@ -134,18 +134,18 @@
 .va-links, .va-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .va-links { align-items: center; gap: 10px; margin-top: 10px; white-space: normal; }
 .va-panel .va-link, .va-panel .va-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 10px; font-size: 14.5px; font-weight: 600; line-height: 1.3; text-align: left; text-decoration: none; cursor: pointer; }
-.va-panel .va-link { border: 0; background: var(--va-saffron); color: var(--va-navy); }
+.va-panel .va-link { border: 0; background: var(--va-amber); color: var(--va-navy); }
 .va-panel .va-symbol { display: grid; place-items: center; width: 50px; height: 50px; border: 1px solid var(--va-line); border-radius: 50%; background: #fff; box-shadow: 0 3px 10px rgba(10, 35, 81, .2); }
 .va-panel .va-symbol:hover { background: var(--va-tint); }
 .va-panel .va-symbol img { display: block; width: 29px; height: 29px; margin: 0; border: 0; border-radius: 0; box-shadow: none; object-fit: contain; }
 .va-panel .va-symbol[href^="https://wa.me"] img { width: 32px; height: 32px; }
-.va-panel .va-link:hover { background: #ffad5c; }
+.va-panel .va-link:hover { background: #ffd152; }
 .va-panel .va-chip { border: 1px solid #b9c9e6; background: #fff; color: var(--va-blue); }
 .va-panel .va-chip:hover { border-color: var(--va-blue); }
 
 .va-form { display: flex; flex: none; gap: 8px; padding: 10px; border-top: 1px solid var(--va-line); background: #fff; }
 .va-form input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #b9c4d8; border-radius: 12px; background: #fff; color: #17213a; font-size: 16px; }
-.va-send { flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: var(--va-saffron); color: var(--va-navy); cursor: pointer; }
+.va-send { flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: var(--va-blue); color: #fff; cursor: pointer; }
 .va-send svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 768px) {

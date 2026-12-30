@@ -1,10 +1,12 @@
 /*
   Educators and student testimonials move sideways in an endless loop (index.html and hindi.html).
+  On phones, the course cards and the exam countdown move the same way.
   They stop while someone touches, drags or points at them, and can be swiped by hand.
-  To add one, add one more .hod-card or .testimonial-card in the page. The loop adjusts by itself.
+  To add one, add one more card in the page. The loop adjusts by itself.
 */
 // row: the part that scrolls. track: the element that holds the cards. speed: pixels per second.
-function moveSideways(row, track, speed) {
+// only: the screens on which the row moves (a media query), all screens when left out.
+function moveSideways(row, track, speed, only) {
   if (!row || !track) return;
   const cards = [...track.children];
 
@@ -14,7 +16,13 @@ function moveSideways(row, track, speed) {
     const copies = cards.map(card => {
       const copy = card.cloneNode(true);
       copy.setAttribute("aria-hidden", "true");
-      copy.querySelectorAll("button").forEach(button => { button.tabIndex = -1; });
+      copy.classList.add("moving-copy");
+      [copy, ...copy.querySelectorAll("button")].forEach(item => { if (item.matches("a, button, [tabindex]")) item.tabIndex = -1; });
+      if (card.dataset.course) { // opens its information below the row, as the card itself does
+        copy.addEventListener("click", () => card.click());
+        new MutationObserver(() => copy.classList.toggle("active", card.classList.contains("active")))
+          .observe(card, { attributes: true, attributeFilter: ["class"] });
+      }
       return copy;
     });
     track.append(...copies);
@@ -22,6 +30,7 @@ function moveSideways(row, track, speed) {
   }
   const loopWidth = () => firstCopy.offsetLeft - cards[0].offsetLeft;
   function fillScreen() { // very wide screens need more than one copy
+    if (only && !only.matches) return;
     while (track.children.length < cards.length * 6 && row.scrollWidth - row.clientWidth < loopWidth() + 20) addCopies();
   }
   addCopies();
@@ -29,13 +38,14 @@ function moveSideways(row, track, speed) {
   window.addEventListener("resize", fillScreen);
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let position = 0, last = 0, visible = true, hovering = false, touching = false, dragFrom = null, waitUntil = 0;
+  let position = 0, last = 0, visible = true, hovering = false, touching = false, dragFrom = null, dragged = false, waitUntil = 0;
 
   function step(now) {
     const seconds = Math.min(now - last, 100) / 1000;
     last = now;
-    const busy = hovering || touching || dragFrom !== null || now < waitUntil || document.querySelector(".review-dialog[open]");
-    if (visible && !busy) {
+    const busy = hovering || touching || dragFrom !== null || now < waitUntil || document.querySelector(".review-dialog[open]")
+      || track.querySelector(".course-card.active");
+    if (visible && !busy && (!only || only.matches)) {
       // Continue from wherever a swipe left the row
       if (Math.abs(row.scrollLeft - position) > 2) position = row.scrollLeft;
       position += (still.matches ? Math.min(speed, 15) : speed) * seconds; // slow where the device asks for less motion
@@ -60,15 +70,21 @@ function moveSideways(row, track, speed) {
   row.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hovering = true; });
   row.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hovering = false; });
   row.addEventListener("pointerdown", e => {
+    dragged = false;
     if (e.pointerType === "mouse" && e.button === 0) dragFrom = { x: e.clientX, left: row.scrollLeft };
   });
   window.addEventListener("pointermove", e => {
     if (!dragFrom) return;
+    if (Math.abs(dragFrom.x - e.clientX) > 5) dragged = true;
     const width = loopWidth();
     row.scrollLeft = ((dragFrom.left + dragFrom.x - e.clientX) % width + width) % width;
   });
   ["pointerup", "pointercancel"].forEach(type => window.addEventListener(type, () => { dragFrom = null; }));
   row.addEventListener("dragstart", e => e.preventDefault());
+  row.addEventListener("click", e => { // letting go after a drag does not open the card
+    if (dragged) { e.preventDefault(); e.stopPropagation(); }
+    dragged = false;
+  }, true);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -76,6 +92,20 @@ document.addEventListener("DOMContentLoaded", function () {
   moveSideways(educators, educators, 40);
   // Slower, so that the reviews can be read. Same pace as on the old website.
   moveSideways(document.querySelector(".testimonial-slider"), document.querySelector(".testimonial-track"), 15);
+
+  // Phones only, where these cards are in one row
+  const phone = window.matchMedia("(max-width: 768px)");
+  let started = false;
+  function startPhoneRows() {
+    if (started || !phone.matches) return;
+    started = true;
+    const courses = document.querySelector(".courses-set");
+    const exams = document.querySelector(".exam-countdown");
+    moveSideways(courses, courses, 25, phone);
+    moveSideways(exams, exams, 25, phone);
+  }
+  startPhoneRows();
+  phone.addEventListener("change", startPhoneRows);
 });
 
 // "Read More" on a long review opens the whole review in a pop-up.

@@ -198,7 +198,7 @@
   /* ---------- Welcome block ---------- */
   .m-welcome {
     display: block;
-    padding: 18px 20px 62px;
+    padding: 18px 20px 20px;
     background: var(--m-navy);
     color: #fff;
   }
@@ -230,14 +230,10 @@
 
   /* ---------- Quick links ---------- */
   .m-quick {
-    position: relative;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: -48px 14px 0;
-    padding: 14px 4px 12px;
-    border-radius: 16px;
+    padding: 12px 8px;
     background: #fff;
-    box-shadow: 0 8px 26px rgba(10, 35, 81, .16);
   }
   .m-quick a,
   .m-quick button {
@@ -391,14 +387,23 @@
     transform: none;
   }
   .courses-track { display: block; width: auto; transform: none !important; }
-  .courses-set {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* One row, moved by moving-rows.js, and can be swiped. The countdown below works the same way. */
+  .courses-set,
+  .exam-countdown {
+    display: flex;
+    align-items: stretch;
     gap: 12px;
-    padding: 0;
+    max-width: none;
+    margin: 0 -18px;
+    padding: 4px 18px 14px;
+    overflow: auto hidden;
+    scrollbar-width: none;
   }
+  .courses-set::-webkit-scrollbar,
+  .exam-countdown::-webkit-scrollbar { display: none; }
   .courses-set[aria-hidden="true"] { display: none; }
   .courses .course-card {
+    flex: 0 0 min(62vw, 260px);
     width: auto;
     min-width: 0;
     padding: 16px 14px 12px;
@@ -457,8 +462,8 @@
   .countdown-subtitle { margin: 6px 0 0; color: #d3def3; font-size: 15px; font-weight: 400; line-height: 1.5; text-align: center; }
   .countdown-content,
   .exam-countdown-section.expanded .countdown-content { display: block; margin-top: 18px; animation: none; }
-  .exam-countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
   .countdown-box {
+    flex: 0 0 190px;
     padding: 14px;
     border: 0;
     border-radius: 14px;

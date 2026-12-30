@@ -88,7 +88,8 @@ function moveSideways(row, track, speed, only) {
 }
 
 // A faint, large clock behind the whole section. It shows the real time, and its second hand ticks.
-function addClock(section, only) {
+function addClock(section) {
+  if (!section) return;
   const marks = Array.from({ length: 12 }, (_, i) => `<path d="M50 ${i % 3 ? 7 : 6}v${i % 3 ? 4 : 8}" transform="rotate(${i * 30} 50 50)"/>`).join("");
   section.insertAdjacentHTML("afterbegin", `<svg class="countdown-clock" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/>${marks}` +
     '<path class="clock-hour" d="M50 50V27"/><path class="clock-minute" d="M50 50V16"/><path class="clock-second" d="M50 60V10"/><circle class="clock-pin" cx="50" cy="50" r="2"/></svg>');
@@ -97,7 +98,7 @@ function addClock(section, only) {
   function tick() {
     const now = Date.now();
     setTimeout(tick, 1000 - now % 1000);
-    if (!only.matches || document.hidden) return;
+    if (document.hidden) return;
     const seconds = Math.floor((now - dayStart) / 1000); // keeps growing, so the hand never turns back
     const angles = { ".clock-second": seconds * 6, ".clock-minute": Math.floor(seconds / 60) * 6, ".clock-hour": Math.floor(seconds / 60) / 2 };
     Object.entries(angles).forEach(([hand, angle]) => { clock.querySelector(hand).style.transform = `rotate(${angle}deg)`; });
@@ -166,6 +167,8 @@ document.addEventListener("DOMContentLoaded", function () {
   // Slower, so that the reviews can be read. Same pace as on the old website.
   moveSideways(document.querySelector(".testimonial-slider"), document.querySelector(".testimonial-track"), 15);
 
+  addClock(document.querySelector(".exam-countdown-section"));
+
   // Phones only
   const phone = window.matchMedia("(max-width: 768px)");
   let started = false;
@@ -175,7 +178,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const courses = document.querySelector(".courses-set");
     moveSideways(courses, courses, 25, phone);
     showOneByOne(document.querySelector(".exam-countdown"), 3, phone);
-    addClock(document.querySelector(".exam-countdown-section"), phone);
   }
   startPhoneRows();
   phone.addEventListener("change", startPhoneRows);

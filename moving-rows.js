@@ -87,14 +87,12 @@ function moveSideways(row, track, speed, only) {
   }, true);
 }
 
-// A faint clock behind the text of each card. It shows the real time, and its second hand ticks.
-function addClocks(row, only) {
+// A faint, large clock behind the whole section. It shows the real time, and its second hand ticks.
+function addClock(section, only) {
   const marks = Array.from({ length: 12 }, (_, i) => `<path d="M50 ${i % 3 ? 7 : 6}v${i % 3 ? 4 : 8}" transform="rotate(${i * 30} 50 50)"/>`).join("");
-  const clocks = [...row.children].map(card => {
-    card.insertAdjacentHTML("afterbegin", `<svg class="countdown-clock" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/>${marks}` +
-      '<path class="clock-hour" d="M50 50V27"/><path class="clock-minute" d="M50 50V16"/><path class="clock-second" d="M50 60V10"/><circle class="clock-pin" cx="50" cy="50" r="2.5"/></svg>');
-    return card.firstElementChild;
-  });
+  section.insertAdjacentHTML("afterbegin", `<svg class="countdown-clock" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/>${marks}` +
+    '<path class="clock-hour" d="M50 50V27"/><path class="clock-minute" d="M50 50V16"/><path class="clock-second" d="M50 60V10"/><circle class="clock-pin" cx="50" cy="50" r="2"/></svg>');
+  const clock = section.firstElementChild;
   const dayStart = new Date().setHours(0, 0, 0, 0);
   function tick() {
     const now = Date.now();
@@ -102,7 +100,7 @@ function addClocks(row, only) {
     if (!only.matches || document.hidden) return;
     const seconds = Math.floor((now - dayStart) / 1000); // keeps growing, so the hand never turns back
     const angles = { ".clock-second": seconds * 6, ".clock-minute": Math.floor(seconds / 60) * 6, ".clock-hour": Math.floor(seconds / 60) / 2 };
-    clocks.forEach(clock => Object.entries(angles).forEach(([hand, angle]) => { clock.querySelector(hand).style.transform = `rotate(${angle}deg)`; }));
+    Object.entries(angles).forEach(([hand, angle]) => { clock.querySelector(hand).style.transform = `rotate(${angle}deg)`; });
   }
   tick();
 }
@@ -118,7 +116,6 @@ function showOneByOne(row, seconds, only) {
   copy.setAttribute("aria-hidden", "true");
   copy.classList.add("moving-copy");
   row.append(copy);
-  addClocks(row, only);
 
   const dots = document.createElement("div");
   dots.className = "countdown-dots";
@@ -178,6 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const courses = document.querySelector(".courses-set");
     moveSideways(courses, courses, 25, phone);
     showOneByOne(document.querySelector(".exam-countdown"), 3, phone);
+    addClock(document.querySelector(".exam-countdown-section"), phone);
   }
   startPhoneRows();
   phone.addEventListener("change", startPhoneRows);

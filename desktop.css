@@ -422,10 +422,11 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    height: calc(100% - 24px);
+    width: 361px;
+    height: 361px;
     transform: translate(-50%, -50%);
     fill: none;
-    stroke: rgba(255, 255, 255, .15);
+    stroke: rgba(255, 255, 255, .24);
     stroke-width: 1.2;
     stroke-linecap: round;
   }
@@ -434,8 +435,8 @@
   .countdown-clock .clock-second { transform-origin: 50px 50px; }
   .countdown-clock .clock-hour { stroke-width: 2.6; }
   .countdown-clock .clock-minute { stroke-width: 1.8; }
-  .countdown-clock .clock-second { stroke: rgba(255, 255, 255, .36); stroke-width: .8; transition: transform .18s cubic-bezier(.3, 1.6, .6, 1); }
-  .countdown-clock .clock-pin { fill: rgba(255, 255, 255, .36); stroke: none; }
+  .countdown-clock .clock-second { stroke: rgba(255, 255, 255, .55); stroke-width: .9; transition: transform .18s cubic-bezier(.3, 1.6, .6, 1); }
+  .countdown-clock .clock-pin { fill: rgba(255, 255, 255, .55); stroke: none; }
 
   /* ---------- Why Verchas: two columns ---------- */
   section.features .section-center { padding: 0; }

@@ -63,6 +63,7 @@
   cursor: pointer;
 }
 .va-button.va-above { bottom: 86px; } /* above the up arrow */
+.va-name { display: none; }
 .va-button:hover { background: var(--va-navy); }
 .va-button svg, .va-face svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -149,17 +150,20 @@
 .va-send svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 768px) {
-  .va-button { --va-size: 48px; left: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); }
-  .va-button svg { width: 28px; height: 28px; }
-  /* On the home pages: above the up arrow, which sits above the bottom bar */
-  .va-button.va-above { bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 68px); }
-  .va-tag { left: 71px; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); padding: 7px 12px; font-size: 14px; }
-  .va-tag.va-above { bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 74px); }
+  /* In the middle at the bottom, with the bubble above */
+  .va-button, .va-button.va-above { --va-size: 52px; left: calc(50% - 26px); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+  .va-button svg { width: 30px; height: 30px; }
+  .va-tag, .va-tag.va-above { left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); width: max-content; margin: 0 auto; padding: 7px 12px; font-size: 14px; transform-origin: center bottom; }
+  .va-tag::before { top: auto; bottom: -9px; left: calc(50% - 8px); border: 8px solid transparent; border-bottom-width: 0; border-top-color: var(--va-blue); transform: none; }
+  /* On the home pages: the middle place of the bottom bar, a little raised */
+  .va-button.va-bar { z-index: 99999; bottom: calc(env(safe-area-inset-bottom, 0px) + 27px); }
+  .va-button.va-bar .va-name { position: absolute; top: calc(100% + 1px); left: 50%; display: block; color: var(--va-navy); font-size: 12px; font-weight: 600; line-height: 1.25; transform: translateX(-50%); }
+  .va-tag.va-bar { bottom: calc(env(safe-area-inset-bottom, 0px) + 91px); }
   .va-panel { inset: 0 0 auto; width: 100%; height: 100vh; height: 100dvh; border-radius: 0; }
   .va-form { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   .va-open, .va-open body { overflow: hidden; }
 }
-@media (max-width: 350px) { .va-tag { padding: 7px 10px; font-size: 13px; } }
+@media (max-width: 350px) { .va-tag, .va-tag.va-above { padding: 7px 10px; font-size: 13px; } }
 @media print { .va-button, .va-tag, .va-panel { display: none; } }
 `;
 
@@ -611,6 +615,9 @@
     button = el("button", "va-button" + (document.querySelector(".scroll-to-top") ? " va-above" : ""));
     button.type = "button";
     button.innerHTML = FACE;
+    button.append(el("span", "va-name", ui.title));
+    const bar = document.querySelector(".m-tab"); // the phone bottom bar of the home pages
+    if (bar) button.classList.add("va-bar");
     button.setAttribute("aria-label", ui.open);
     button.setAttribute("aria-expanded", "false");
     button.title = ui.open;
@@ -618,6 +625,7 @@
     document.body.append(button);
     // The bubble beside the button: pops up, goes away and comes back, but not while the chat is open
     tag = el("span", "va-tag" + (button.classList.contains("va-above") ? " va-above" : ""), ui.tag);
+    if (bar) tag.classList.add("va-bar");
     tag.setAttribute("aria-hidden", "true"); // screen readers have the button's own name
     tag.addEventListener("click", () => button.click());
     document.body.append(tag);

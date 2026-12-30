@@ -760,7 +760,7 @@
 
   footer { padding: 26px 66px 72px; background: var(--m-navy); color: #d3def3; font-size: 14px; }
 
-  /* ---------- Bottom bar: FAQ, Study Zone, Career, Rankers ---------- */
+  /* ---------- Bottom bar: FAQ, Study Zone, Vera (the assistant, from assistant.js), Career, Rankers ---------- */
   body::after {
     content: "";
     position: fixed;
@@ -786,7 +786,7 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    width: 25%;
+    width: 20%;
     height: var(--m-tabs);
     padding: 0;
     border-radius: 0;
@@ -801,10 +801,11 @@
     animation: none;
   }
   .m-tab-faq { left: 0; }
-  a.floating-mock-test { left: 25%; }
-  .m-tab-career { left: 50%; }
-  .floating-rankers-dropdown { left: 75%; }
+  a.floating-mock-test { left: 20%; }
+  .m-tab-career { left: 60%; }
+  .floating-rankers-dropdown { left: 80%; }
   .floating-rankers-dropdown.open { z-index: 100005; }
+  @media (max-width: 400px) { .m-tab, a.floating-mock-test, .floating-rankers-dropdown .result-toggle::after { font-size: 11px !important; } }
 
   /* Round buttons: Call and WhatsApp on the right, up arrow on the left */
   .floating-contact,

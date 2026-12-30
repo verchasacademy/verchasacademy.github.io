@@ -354,6 +354,7 @@
   .courses-set[aria-hidden="true"],
   .courses-set .moving-copy,
   .exam-countdown .moving-copy,
+  .countdown-clock,
   .countdown-dots { display: none; } /* copies for the moving rows on phones */
   .courses .course-card {
     width: auto;

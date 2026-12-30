@@ -488,6 +488,26 @@
   .countdown-label { color: #fff; font: 600 17px/1.35 var(--m-head); text-transform: none; }
   .countdown-days { margin-top: 6px; color: var(--m-amber); font: 700 56px/1.1 var(--m-head); }
   .countdown-text { margin-top: 4px; color: #d3def3; font-size: 15px; font-weight: 400; }
+  .countdown-box > span { position: relative; } /* above the clock */
+  .countdown-clock {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 146px;
+    height: 146px;
+    margin: -73px 0 0 -73px;
+    fill: none;
+    stroke: rgba(255, 255, 255, .17);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .countdown-clock .clock-hour,
+  .countdown-clock .clock-minute,
+  .countdown-clock .clock-second { transform-origin: 50px 50px; }
+  .countdown-clock .clock-hour { stroke-width: 3.2; }
+  .countdown-clock .clock-minute { stroke-width: 2.2; }
+  .countdown-clock .clock-second { stroke: rgba(255, 255, 255, .4); stroke-width: 1.2; transition: transform .18s cubic-bezier(.3, 1.6, .6, 1); }
+  .countdown-clock .clock-pin { fill: rgba(255, 255, 255, .5); stroke: none; }
   .countdown-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
   .countdown-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .35); }
   .countdown-dots .on { background: var(--m-amber); }

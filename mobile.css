@@ -387,11 +387,9 @@
     transform: none;
   }
   .courses-track { display: block; width: auto; transform: none !important; }
-  /* One row, moved by moving-rows.js, and can be swiped. The countdown below works the same way. */
-  .courses-set,
-  .exam-countdown {
+  /* One row, moved by moving-rows.js, and can be swiped */
+  .courses-set {
     display: flex;
-    align-items: stretch;
     gap: 12px;
     max-width: none;
     margin: 0 -18px;
@@ -399,8 +397,7 @@
     overflow: auto hidden;
     scrollbar-width: none;
   }
-  .courses-set::-webkit-scrollbar,
-  .exam-countdown::-webkit-scrollbar { display: none; }
+  .courses-set::-webkit-scrollbar { display: none; }
   .courses-set[aria-hidden="true"] { display: none; }
   .courses .course-card {
     flex: 0 0 min(62vw, 260px);
@@ -462,20 +459,38 @@
   .countdown-subtitle { margin: 6px 0 0; color: #d3def3; font-size: 15px; font-weight: 400; line-height: 1.5; text-align: center; }
   .countdown-content,
   .exam-countdown-section.expanded .countdown-content { display: block; margin-top: 18px; animation: none; }
+  /* One card at a time. moving-rows.js slides to the next one, and it can be swiped. */
+  .exam-countdown {
+    display: flex;
+    align-items: stretch;
+    gap: 18px;
+    max-width: 480px;
+    overflow: auto hidden;
+    border-radius: 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .exam-countdown::-webkit-scrollbar { display: none; }
   .countdown-box {
-    flex: 0 0 190px;
-    padding: 14px;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    padding: 20px 14px;
     border: 0;
-    border-radius: 14px;
+    border-radius: 16px;
     background: rgba(255, 255, 255, .09);
-    text-align: left;
+    text-align: center;
     box-shadow: none;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
     animation: none;
   }
   .countdown-box::after { display: none; }
-  .countdown-label { color: #fff; font: 500 13px/1.35 var(--m-head); text-transform: none; }
-  .countdown-days { margin-top: 6px; color: var(--m-amber); font: 700 36px/1.1 var(--m-head); }
-  .countdown-text { margin-top: 2px; color: #d3def3; font-size: 13px; font-weight: 400; }
+  .countdown-label { color: #fff; font: 600 17px/1.35 var(--m-head); text-transform: none; }
+  .countdown-days { margin-top: 6px; color: var(--m-amber); font: 700 56px/1.1 var(--m-head); }
+  .countdown-text { margin-top: 4px; color: #d3def3; font-size: 15px; font-weight: 400; }
+  .countdown-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+  .countdown-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .35); }
+  .countdown-dots .on { background: var(--m-amber); }
 
   /* ---------- Why Verchas ---------- */
   .standout-box {

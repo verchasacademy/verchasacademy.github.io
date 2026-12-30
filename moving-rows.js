@@ -1,6 +1,6 @@
 /*
   Educators and student testimonials move sideways in an endless loop (index.html and hindi.html).
-  On phones, the course cards and the exam countdown move the same way.
+  On phones, the course cards move the same way, and the exam countdown shows one card at a time.
   They stop while someone touches, drags or points at them, and can be swiped by hand.
   To add one, add one more card in the page. The loop adjusts by itself.
 */
@@ -87,22 +87,76 @@ function moveSideways(row, track, speed, only) {
   }, true);
 }
 
+// Shows one card at a time and slides to the next one by itself. Can be swiped by hand.
+// row: the part that scrolls and holds the cards. seconds: how long each card stays. only: as above.
+function showOneByOne(row, seconds, only) {
+  if (!row) return;
+  const cards = [...row.children];
+
+  // A copy of the first card at the end lets the last card slide on to the first
+  const copy = cards[0].cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  copy.classList.add("moving-copy");
+  row.append(copy);
+
+  const dots = document.createElement("div");
+  dots.className = "countdown-dots";
+  dots.setAttribute("aria-hidden", "true");
+  dots.append(...cards.map(() => document.createElement("span")));
+  row.after(dots);
+
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const cardStep = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const current = () => Math.round(row.scrollLeft / cardStep());
+  let timer = 0, visible = false, touching = false, hovering = false;
+
+  function wait() {
+    clearTimeout(timer);
+    if (visible && !touching && !hovering && only.matches) timer = setTimeout(next, seconds * 1000);
+  }
+  function next() {
+    if (current() >= cards.length) row.scrollLeft = 0; // from the copy back to the first card, unseen
+    row.scrollTo({ left: (current() + 1) * cardStep(), behavior: still.matches ? "auto" : "smooth" });
+    wait();
+  }
+  function markDot() {
+    if (!only.matches) return;
+    [...dots.children].forEach((dot, i) => dot.classList.toggle("on", i === current() % cards.length));
+  }
+  markDot();
+
+  let settled = 0;
+  row.addEventListener("scroll", () => {
+    markDot();
+    clearTimeout(settled);
+    settled = setTimeout(() => {
+      if (!touching && row.scrollLeft >= cards.length * cardStep() - 1) row.scrollLeft = 0;
+    }, 150);
+  }, { passive: true });
+
+  row.addEventListener("touchstart", () => { touching = true; wait(); }, { passive: true });
+  ["touchend", "touchcancel"].forEach(type => row.addEventListener(type, () => { touching = false; wait(); }));
+  row.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hovering = true; wait(); } });
+  row.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hovering = false; wait(); } });
+  only.addEventListener("change", () => { row.scrollLeft = 0; markDot(); wait(); });
+  new IntersectionObserver(entries => { visible = entries[entries.length - 1].isIntersecting; wait(); }).observe(row);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   const educators = document.querySelector(".hod-flex");
   moveSideways(educators, educators, 40);
   // Slower, so that the reviews can be read. Same pace as on the old website.
   moveSideways(document.querySelector(".testimonial-slider"), document.querySelector(".testimonial-track"), 15);
 
-  // Phones only, where these cards are in one row
+  // Phones only
   const phone = window.matchMedia("(max-width: 768px)");
   let started = false;
   function startPhoneRows() {
     if (started || !phone.matches) return;
     started = true;
     const courses = document.querySelector(".courses-set");
-    const exams = document.querySelector(".exam-countdown");
     moveSideways(courses, courses, 25, phone);
-    moveSideways(exams, exams, 25, phone);
+    showOneByOne(document.querySelector(".exam-countdown"), 3, phone);
   }
   startPhoneRows();
   phone.addEventListener("change", startPhoneRows);

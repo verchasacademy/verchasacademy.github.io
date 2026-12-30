@@ -23,6 +23,8 @@
       nice: "Nice to meet you, {name}! What would you like to know?",
       yourName: "Your name is {name}.", noName: "You have not told me your name yet. You can write: My name is …",
       none: "Sorry, I could not find this on our website. Tap the WhatsApp symbol below to send this question to our team, or call us.",
+      near: "I did not fully understand. Did you mean one of these? You can also send the question to our team.",
+      clockTime: "It is {t} now (India time).", clockToday: "Today is {d}.", clockTomorrow: "Tomorrow is {d}.", clockYesterday: "Yesterday was {d}.", clockAfter: "The day after tomorrow is {d}.",
       weak: "I'm not sure I understood fully. This is the closest answer on our website:",
       wrong: "Something did not load. Please check your internet connection, or call or WhatsApp us.",
       resName: "Please type the student's name and mobile number together, as given at the academy. For example: Riya Singh 98XXXXXXXX. The number is used only to find the result and is not kept in this chat.",
@@ -47,6 +49,8 @@
       nice: "आपसे मिलकर अच्छा लगा, {name}! आप क्या जानना चाहते हैं?",
       yourName: "आपका नाम {name} है।", noName: "आपने अभी अपना नाम नहीं बताया है। आप लिख सकते हैं: मेरा नाम … है",
       none: "क्षमा करें, यह जानकारी हमारी वेबसाइट पर नहीं मिली। नीचे WhatsApp का चिह्न दबाकर यह सवाल हमारी टीम को भेजें, या कॉल करें।",
+      near: "मैं सवाल पूरा नहीं समझ पाई। क्या आप इनमें से कुछ पूछना चाहते हैं? सवाल हमारी टीम को भी भेज सकते हैं।",
+      clockTime: "अभी {t} हुए हैं (भारतीय समय)।", clockToday: "आज {d} है।", clockTomorrow: "कल {d} है।", clockYesterday: "कल {d} था।", clockAfter: "परसों {d} है।",
       weak: "शायद सवाल पूरा समझ नहीं आया। हमारी वेबसाइट पर इससे मिलता-जुलता जवाब यह है:",
       wrong: "कुछ लोड नहीं हो सका। कृपया इंटरनेट जाँचें, या हमें कॉल या WhatsApp करें।",
       resName: "छात्र का नाम और मोबाइल नंबर एक साथ लिखें, जैसा अकेडमी में दिया गया है। जैसे: Riya Singh 98XXXXXXXX। नंबर सिर्फ रिजल्ट खोजने के काम आता है और इस चैट में नहीं रखा जाता।",
@@ -226,26 +230,66 @@
     return d[a.length][b.length];
   }
 
-  let data, common, hinglish, single, phrases, answers, faqs;
+  // How a word sounds: "achhe" and "ache", "phis" and "fis" are the same
+  const sound = w => w.replace(/ph/g, "f").replace(/aa/g, "a").replace(/ee|ie|y$/g, "i").replace(/oo|ou/g, "u").replace(/w/g, "v").replace(/z/g, "j").replace(/ck|q/g, "k").replace(/x/g, "ks")
+    .replace(/c(?!h)/g, "k").replace(/([b-df-hj-np-tv-z])h/g, "$1").replace(/ai|ay|ei|ey/g, "e").replace(/au/g, "o").replace(/(.)\1+/g, "$1");
+  const bones = w => sound(w).replace(/[aeiou]/g, "").replace(/j/g, w.includes("z") ? "s" : "j"); // "ktni" and "kitni"
+
+  let data, common, hinglish, single, phrases, together, spelled, sounds, skeletons, answers, faqs;
+
+  // The question with the usual spelling of each word. "guessed" holds the words that were found by their sound only.
+  function tidy(question) {
+    const guessed = new Set();
+    const text = question
+      .replace(/(\d)\s*%/g, "$1 percent ").replace(/%/g, " percent ")
+      .replace(/\b(k[iy]?t?n[aei]|mobile|mob|phone|whats ?app|wp|contact|sir ka|apna|aapka) (?:no|num|nmbr)\b\.?/gi, "$1 number").replace(/\bno\.? (do|dedo|dena|dijiye|bhejo|chahiye|kya|milega|kat\w*)\b/gi, "number $1")
+      .replace(/\bke bad\b/gi, "ke baad").replace(/\bwhats app\b/gi, "whatsapp")
+      .replace(/[a-z]+/gi, word => {
+        const w = word.toLowerCase();
+        if (spelled.has(w)) return spelled.get(w);
+        if (w.length < 3 || known(w)) return word;
+        const s = sounds.get(sound(w)) || (w.length > 3 && !/[aeiou].*[aeiou]/.test(w) && bones(w).length > 2 && skeletons.get(bones(w)));
+        if (!s) return word;
+        guessed.add(s);
+        return s;
+      });
+    return { text, guessed };
+  }
+  const known = w => single.has(w) || common.has(w) || hinglish.has(w);
 
   function prepare(raw) {
     data = raw;
     common = new Set(clean(raw.common).split(" "));
+    spelled = new Map(Object.entries(raw.spellings).flatMap(([w, list]) => list.split(" ").map(x => [x, w])));
+    const usual = text => text.split(" ").map(w => spelled.get(w) || w).join(" ");
+    for (const w of [...common]) common.add(usual(w));
+    Object.keys(raw.spellings).forEach(w => { if (hinglishOnly.has(w)) common.add(w); });
     hinglish = new Set(raw.hinglish.split(" "));
     single = new Map();
     phrases = [];
     for (const [topic, words] of Object.entries(raw.words)) for (const word of words) {
-      const any = word.endsWith("*"), w = clean(word);
+      const any = word.endsWith("*"), w = usual(clean(word));
       if (any || w.includes(" ")) phrases.push({ topic, w, any, size: w.split(" ").length });
       else single.set(w, (single.get(w) || []).concat(topic));
     }
     phrases.sort((a, b) => b.size - a.size);
+    together = Object.entries(raw.together).flatMap(([topic, rules]) => rules.map(rule => ({ topic, sets: rule.split(" & ").map(x => new Set(x.split("/").flatMap(w => [w, usual(w)]))) })));
+    sounds = new Map();
+    skeletons = new Map();
+    for (const w of [...single.keys(), ...Object.keys(raw.spellings), ...common, ...hinglish]) {
+      if (!/^[a-z]{3,}$/.test(w)) continue;
+      if (!sounds.has(sound(w))) sounds.set(sound(w), spelled.get(w) || w);
+      if (w.length > 3 && bones(w).length > 2 && !skeletons.has(bones(w))) skeletons.set(bones(w), spelled.get(w) || w);
+    }
     answers = new Map(raw.answers.map(a => [a.id, a]));
   }
 
+  // Words of "spellings" that carry no topic
+  const hinglishOnly = new Set("hai hain kya kab kahan kaise kitna kitni kitne kaun kaunsa nahi karna karte kar karo kare karwana karke sakte chahiye batao bhejo mujhe mera aapka aap yahan wahan aur bhi raha rahi rahe hoga hota hoti milegi milega milta milti lena liye baad baje din saal bahut pehle samajh dobara matlab kyun pata question questions exam preparation taiyari bachche padh class classes number".split(" "));
+
   // Which topics a question is about, and how many of its words were not understood
   function understand(question) {
-    const words = clean(question).split(" ").filter(Boolean);
+    const tidied = tidy(question), words = clean(tidied.text).split(" ").filter(Boolean);
     const line = " " + words.join(" ") + " ";
     const topics = new Set(), used = new Set();
     for (const p of phrases) {
@@ -257,7 +301,14 @@
       topics.add(p.topic);
       spots.forEach(i => used.add(i));
     }
+    for (const t of together) {
+      const spots = t.sets.map(set => words.findIndex(w => set.has(w)));
+      if (spots.includes(-1)) continue;
+      topics.add(t.topic);
+      spots.forEach(i => { if (!single.has(words[i])) used.add(i); }); // "neet" in "neet kab" still counts as itself
+    }
     let unknown = 0, guessed = false;
+    const sure = new Set(topics);
     words.forEach((word, i) => {
       if (used.has(i)) return;
       let found = single.get(word);
@@ -268,13 +319,13 @@
         for (const [w, t] of single) {
           if (w.length < 5 || w[0] !== word[0] || Math.abs(w.length - word.length) > allowed) continue;
           const n = distance(word, w);
-          if (n < best) { best = n; found = t; guessed = true; }
+          if (n < best && (word.length > 5 ? distance(bones(w), bones(word)) < 2 : bones(w) === bones(word))) { best = n; found = t; guessed = true; }
         }
       }
-      if (found) { found.forEach(t => topics.add(t)); used.add(i); }
-      else unknown++;
+      if (found) { found.forEach(t => { topics.add(t); if (!guessed && !tidied.guessed.has(word)) sure.add(t); }); used.add(i); }
+      else if (!/^\d+$/.test(word)) unknown++;
     });
-    return { topics, unknown, guessed, known: used.size, words };
+    return { topics, unknown, guessed: guessed || topics.size > sure.size, sure, known: used.size, words, text: tidied.text };
   }
 
   const examTopics = new Set(["neet", "jee", "cuet", "nursing", "foundation", "prefoundation", "board", "advanced", "course"]);
@@ -307,7 +358,7 @@
 
   function language(question) {
     if (/[\u0900-\u097f]/.test(question)) return "hi";
-    const words = clean(question).split(" ");
+    const words = clean(tidy(question).text).split(" ");
     if (words.some(w => hinglish.has(w))) return "hi";
     return words.length > 2 ? "en" : pageHindi ? "hi" : "en"; // a word or two, such as "fees": the page's language
   }
@@ -316,10 +367,10 @@
 
   function reply(a, lang) {
     if (a.exam) return examReply(...a.exam.split(" ").map((x, i) => i ? [x] : x), lang, "");
-    if (a.gap) return { text: T[lang].none, contact: true, more: a.more || [] };
+    if (a.gap) return { id: a.id, text: T[lang].none, contact: true, more: a.more || [] };
     const text = a.faq ? faqAnswer(a, lang) : a[lang];
     if (!text) return { text: T[lang].none, contact: true, more: [] };
-    return { text, links: a.links, contact: a.contact, more: a.more || [] };
+    return { id: a.id, text, links: a.links, contact: a.contact, more: a.more || [] };
   }
 
   /* ---------- Exam facts of the course pages, from "exams" in assistant-data.js ---------- */
@@ -342,15 +393,15 @@
     const noted = exam.notes && keys.some(k => exam.notes[k]);
     const alone = keys.length === 1 && lines[0].includes(id === "jee" ? "JEE" : id === "advanced" ? "JEE Advanced" : id === "nursing" ? "BSc" : id.toUpperCase());
     return { text: (alone ? "" : name + "\n") + lines.join("\n") + (noted ? "\n\n" + exam.note[n] : ""), more: exam.more,
-      links: [...facets.map(f => exam.links && exam.links[f]).filter(Boolean), exam.page], exam: true };
+      id: id + ":" + (facets.includes("syllabus") ? "syllabus," : "") + keys, links: [...facets.map(f => exam.links && exam.links[f]).filter(Boolean), exam.page], exam: true };
   }
 
-  function examAnswer(question, topics, lang) {
+  function examAnswer(question, topics, lang, kept) {
     const text = digits(question).replace(/[.]/g, "").replace(/[-/]/g, " ");
     let exams = ["neet", "jee", "advanced", "cuet", "nursing"].filter(x => topics.has(x));
     if (topics.has("advanced") && !asks(text, "mains?|मेन")) exams = exams.filter(x => x !== "jee");
     if (!exams.length || ["rankers", "topper", "answerkey", "fee", "hostel", "demo", "teacher", "roadmedical", "roadengineer"].some(x => topics.has(x))) return null;
-    let facets = Object.keys(data.facets).filter(f => asks(text, data.facets[f]));
+    let facets = kept || Object.keys(data.facets).filter(f => asks(text, data.facets[f]));
     if (facets.length > 1) facets = facets.filter(f => f !== "overview");
     // "NEET ki coaching online hai kya" is about the academy, not the exam
     if (asks(text, "coaching|class(?:es)?(?! ?1[0-2])|batch|padhate|teachers?|faculty|कोचिंग|कक्षाएँ|कक्षाएं") && !facets.some(f => ["eligibility", "pattern", "syllabus", "marking"].includes(f))) return null;
@@ -377,9 +428,14 @@
     const label = test => test.replace(/^FULL-/, "Full Test ");
     const date = day => new Date(day).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) +
       (day === today ? " (" + t.today + ")" : day === tomorrow ? " (" + t.tomorrow + ")" : "");
-    const answerWith = (text, contact) => ({ text, contact, links: [["Test Schedule (PDF)", "टेस्ट शेड्यूल (PDF)", "Rankers.pdf"]], more: ["rankers", "results"] });
+    const answerWith = (text, contact) => ({ id: "plan", text, contact, links: [["Test Schedule (PDF)", "टेस्ट शेड्यूल (PDF)", "Rankers.pdf"]], more: ["rankers", "results"] });
     const describe = (intro, x, contact) => answerWith([intro.replace("{test}", label(x.test)), t.date + ": " + date(x.day), t.time + ": 1:00 PM - 4:00 PM", "",
       ...["physics", "chemistry", "biology"].map((s, i) => t[s] + ": " + (x.subjects[i] || x.subjects[0])), ...(contact ? ["", t.minorAsk] : [])].join("\n"), contact);
+
+    // One test by its date, "2 january"
+    const months = ["jan(?:uary)?|जनवरी", "feb(?:ruary)?|फरवरी", "march|मार्च", "april|अप्रैल"].map(m => new RegExp("(?:^|\\D)(\\d{1,2})(?:st|nd|rd|th)? ?(?:" + m + ")", "i").exec(digits(question)));
+    const month = months.findIndex(Boolean), dated = month >= 0 && all.find(x => x.day === "2027-0" + (month + 1) + "-" + months[month][1].padStart(2, "0"));
+    if (dated) return describe(coming.includes(dated) ? t.isOn : t.wasOn, dated);
 
     // One test by its name, "XI-02" or "Full Test 3", or by its number in the series
     const m = /(?:rankers?|test|टेस्ट)\D{0,12}?0*(\d{1,2})(?!\d)|0*(\d{1,2})(?:st|nd|rd|th)\s*test/i.exec(digits(question));
@@ -388,7 +444,7 @@
     if (one) return describe(coming.includes(one) ? t.isOn : t.wasOn, one);
 
     if (has("start|started|shuru|suru|begin|began|शुरू")) return null;
-    const asksWhen = has("next|agl[aei]|upcoming|coming|aane ?wal[aei]|kab|when|dates?|tarikh|tareekh|din|day|today|tomorrow|aaj|kal|time|timing|baje|अगल[ाीे]|आने वाल[ाीे]|कब|तारीख|तारीखें|दिन|आज|कल|समय|बजे");
+    const asksWhen = has("next|agl[aei]|upcoming|coming|aane ?wal[aei]|kab|when|dates?|tarikh|tareekh|(?:kis|kaun|kaunsa) din|day|today|tomorrow|aaj|kal|time|timing|baje|अगल[ाीे]|आने वाल[ाीे]|कब|तारीख|तारीखें|किस दिन|आज|कल|समय|बजे");
     if (rankers && has("schedule|time ?table|dates|all|list|sare|saare|sabhi|शेड्यूल|सभी|सारे|तारीखें|सूची")) {
       return answerWith(coming.length ? [t.list, ...coming.map(x => label(x.test) + ": " + date(x.day))].join("\n") : t.over.replace("{test}", label(last.test)));
     }
@@ -399,24 +455,94 @@
     return describe(full ? t.nextFull : t.next, next, !rankers);
   }
 
+  // "aaj kitni tarikh hai", "what time is it": from the visitor's clock, in India time
+  function dateAndTime(text, topics, lang) {
+    const other = [...topics].some(t => !["examdate", "timing", "fee", "officetime"].includes(t));
+    if (other || asks(text, "exam|paper|test|class(?:es)?|coaching|office|batch|admission|form|khul\\w*|band|open|closed?|chhutti|holiday|last date|start|shuru|result")) return "";
+    const day = asks(text, "kal|tomorrow|कल") ? (asks(text, "tha|thi|was|yesterday|था|थी") ? -1 : 1) : asks(text, "yesterday") ? -1 : asks(text, "parso|परसों") ? 2 : 0;
+    const now = asks(text, "aaj|abhi|today|now|current|kal|tomorrow|yesterday|parso|आज|अभी|कल|परसों");
+    const time = asks(text, "kitne baje|kitna baja|baj (?:raha|rahe|gaye)|what time is it|what(?:'s| is) the time|(?:abhi|current|now).*(?:time|samay)|time kya (?:hai|hua|ho raha)|(?:time|samay) (?:batao|kitna)|कितने बजे हैं|कितना बजा|बज (?:रहे|गए)|समय क्या (?:है|हुआ)|अभी.*समय");
+    const date = asks(text, "tarikh|tareekh|tarik|date|तारीख") && (now || asks(text, "what(?:'s| is) the date|(?:tarikh|date) kya hai|kitni tarikh|कितनी तारीख|तारीख क्या है"));
+    const weekday = asks(text, "(?:kaunsa|kaun|kya) (?:sa )?din|din (?:kaunsa|kya)|what day|which day|कौन ?सा दिन|क्या दिन") || (now && asks(text, "day|din|दिन|vaar|var|वार"));
+    const month = asks(text, "(?:kaunsa|kaun sa|what|which) (?:month|mahina|year|saal)|कौन ?सा महीना");
+    if (!time && !date && !weekday && !month) return "";
+    const at = new Date(Date.now() + day * 864e5), show = o => at.toLocaleString(lang === "hi" ? "hi-IN" : "en-IN", { timeZone: "Asia/Kolkata", ...o });
+    const t = T[lang], which = day === 1 ? "clockTomorrow" : day === -1 ? "clockYesterday" : day === 2 ? "clockAfter" : "clockToday";
+    if (time && !date && !weekday && !day) return t.clockTime.replace("{t}", show({ hour: "numeric", minute: "2-digit", hour12: true }).replace(/am|pm/i, x => x.toUpperCase()));
+    return t[which].replace("{d}", show({ weekday: "long" }) + ", " + show({ day: "numeric", month: "long", year: "numeric" }));
+  }
+
+  let before = null; // the last question's exams and facts, for "aur JEE ka?" and "aur fees?"
+
+  // A short follow-up takes what it leaves out from the question before it
+  function follow(question, seen) {
+    const examIds = Object.keys(data.exams), now = examIds.filter(x => seen.topics.has(x));
+    const text = digits(seen.text), facets = Object.keys(data.facets).filter(f => asks(text, data.facets[f]));
+    const joined = /^\s*(?:aur|or|and|और|phir|fir|uski|uska|uske|iski|iska|iske|unki|unka|उसकी|उसका|इसकी|इसका)(?=\s)/i.test(question);
+    const short = seen.words.length < 6 && (joined || seen.words.filter(w => !common.has(w)).length < 3);
+    let add = [];
+    if (before && short) {
+      if (now.length && !facets.length && before.facets.length && (joined || seen.words.length < 4) && [...seen.topics].every(t => examIds.includes(t))) add = ["facets"];
+      else if (!now.length && before.exams.length && facets.length && !["rankers", "tests"].some(t => seen.topics.has(t))) add = ["exams"];
+      else if (now.length && before.topics.includes("examdate") && [...seen.topics].every(t => examIds.includes(t))) add = ["date"];
+      else if (joined && !now.length) add = ["topics"];
+    }
+    let topics = seen.topics;
+    if (add[0] === "exams") topics = new Set([...topics, ...before.exams]);
+    if (add[0] === "date") topics = new Set([...topics, "examdate"]);
+    if (add[0] === "topics") {
+      const both = new Set([...topics, ...before.topics]), rule = best(both);
+      if (rule && rule.need.length > 1 && rule.need.some(t => topics.has(t)) && rule.need.some(t => !topics.has(t))) topics = new Set(rule.need);
+    }
+    const result = { ...seen, topics, facets: add[0] === "facets" ? before.facets : null };
+    if (topics.size) before = { exams: examIds.filter(x => topics.has(x)), facets: result.facets || facets, topics: [...topics] };
+    return result;
+  }
+
+  // The questions closest to one that was not understood, as buttons
+  function closest(seen) {
+    const votes = new Map(), vote = (t, n) => votes.set(t, (votes.get(t) || 0) + n);
+    seen.topics.forEach(t => vote(t, seen.sure.has(t) ? 3 : 2));
+    for (const word of seen.words) {
+      if (common.has(word) || single.has(word) || !/^[a-z]{4,}$/.test(word)) continue;
+      const heard = sound(word);
+      for (const [w, topics] of single) if (w.length > 3 && /^[a-z]+$/.test(w) && sound(w)[0] === heard[0] && distance(sound(w), heard) < (heard.length > 7 ? 3 : 2)) topics.forEach(t => vote(t, 1));
+    }
+    for (const t of together) {
+      const hit = t.sets.filter(set => seen.words.some(w => set.has(w) && !common.has(w))).length;
+      if (hit) vote(t.topic, hit / t.sets.length / 2);
+    }
+    return [...answers.values()].filter(a => a.label && a.when).map(a => ({ id: a.id, n: Math.max(...a.when.map(rule => {
+      const need = rule.split("+");
+      return need.reduce((n, t) => n + (votes.get(t) || 0), 0) / Math.sqrt(need.length);
+    })) })).filter(x => x.n >= 1.5).sort((a, b) => b.n - a.n).slice(0, 3).map(x => x.id);
+  }
+
   function answer(question) {
-    const lang = language(question);
-    const { topics, unknown, guessed, known, words } = understand(question);
+    const lang = language(question), seen = follow(question, understand(question));
+    const { topics, unknown, guessed, known, words, text, sure } = seen;
+    if (/^(?:(?:aap|tum|vera|hi|hello) )?kaise (?:ho|hai|hain)(?: (?:aap|tum|vera))?$/.test(words.join(" "))) return { lang, parts: [reply(answers.get("hello"), lang)] };
+    const clock = !topics.has("distress") && dateAndTime(text, topics, lang);
+    if (clock) return { lang, parts: [{ id: "clock", text: clock, more: ["courses", "admission"] }] };
     const first = best(topics);
-    if (first && first.a.id === "distress") return { lang, secret: true, parts: [reply(first.a, lang)] };
-    const plan = testPlan(question, topics, lang);
+    if (topics.has("distress")) return { lang, secret: true, parts: [reply(answers.get("distress"), lang)] };
+    const plan = testPlan(text, topics, lang);
     if (plan) return { lang, parts: [plan] };
-    const exam = examAnswer(question, topics, lang);
+    const exam = examAnswer(text, topics, lang, seen.facets);
     if (exam) return { lang, parts: exam };
     const extra = newFaq(words, lang);
     if (extra && (!first || unknown)) return { lang, parts: [{ text: extra.a, more: [] }] };
-    // A general word such as "coaching" beside words we don't know is not enough for an answer
-    if (!first || (first.score <= 1 && unknown) || (unknown > known && (guessed || unknown > 2))) return { lang, missed: true, parts: [{ text: T[lang].none, contact: true, more: ["courses", "admission"] }] };
+    // Not sure: a general word such as "coaching" beside unknown words, words found only by a likeness, or mostly unknown words
+    const unsure = !first || (first.score <= 1 && unknown > 1) || (guessed && !first.need.some(t => sure.has(t)) && unknown >= known) || (unknown > known && unknown > 2);
+    if (unsure) {
+      const near = closest(seen);
+      return { lang, missed: true, near, parts: [{ text: near.length ? T[lang].near : T[lang].none, contact: true, more: near.length ? near : ["courses", "admission"] }] };
+    }
     const parts = [reply(first.a, lang)];
     // Two questions in one, such as fees and address
     const rest = new Set([...topics].filter(t => !first.need.includes(t) && !examTopics.has(t)));
     const second = !first.a.gap && !first.a.alone && best(rest);
-    if (second && second.score >= 3 && second.a !== first.a) parts.push(reply(second.a, lang));
+    if (second && second.score >= 3 && second.a !== first.a && !second.a.gap) parts.push(reply(second.a, lang));
     return { lang, weak: unknown > known, secret: first.a.private || topics.has("stress"), parts };
   }
 
@@ -539,7 +665,7 @@
     };
     const chat = symbol(question ? T[lang].ask : T[lang].whatsapp, "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "whatsapp-chat.webp");
     const call = symbol(T[lang].call, "tel:" + PHONE, "call.webp");
-    return [row("va-pair", question ? [chat, call] : [call, chat])]; // the question is already written in WhatsApp
+    return [row("va-pair", [call, chat])];
   }
 
   function row(className, items) {
@@ -604,7 +730,7 @@
 
   const RESULTS = "https://vera.runasp.net/api/results";
   let finding = null; // while asking: { lang, name, mobile, test }
-  let known = null; // the student whose result is on the screen, for "and the 8th Minor?". Only until the page or chat is closed
+  let seenStudent = null; // the student whose result is on the screen, for "and the 8th Minor?". Only until the page or chat is closed
 
   const digits = text => text.replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966);
   const NUMBER = /(?<!\d)(?:\+?\s?91[\s-]?|\b0)?((?:\d[\s-]?){9}\d)(?!\d)/;
@@ -783,12 +909,12 @@
       return;
     }
     wait.remove();
-    known = { name: f.name, mobile: f.mobile };
+    seenStudent = { name: f.name, mobile: f.mobile };
     const box = showResults(all, f);
     scrollTo(box.previousElementSibling || box);
   }
 
-  const asksResult = item => item.id === "results" || !!item.text && !examAnswer(item.text, understand(item.text).topics, "en") && (best(understand(plainTest(item.text)).topics) || { a: {} }).a.id === "results";
+  const asksResult = item => item.id === "results" || !!item.text && !examAnswer(tidy(item.text).text, understand(item.text).topics, "en") && (best(understand(plainTest(item.text)).topics) || { a: {} }).a.id === "results";
 
   // True when the message belongs to finding a result. The name, the number and the test can come in any order, together or one by one.
   function resultStep(item) {
@@ -799,14 +925,14 @@
     const test = testIn(rest), bad = !mobile && /\d(?:[\s-]?\d){4,}/.test(plain);
     const other = [...topics].some(t => !["result", "tests", "rankers", "scholarship", "parents", "contact", ...examTopics, ...TEACHERS].includes(t));
     let who = other ? "" : studentName(plainTest(rest));
-    const start = wants || (mobile && who && !other && !/\b(?:call|whatsapp|contact)\b/i.test(text)) || (known && test && !other && topics.size && !finding && !/kya|kab|when|what/i.test(text));
+    const start = wants || (mobile && who && !other && !/\b(?:call|whatsapp|contact)\b/i.test(text)) || (seenStudent && test && !other && topics.size && !finding && !/kya|kab|when|what/i.test(text));
     if (!finding && !start) return false;
     if (!finding || wants) {
       // Without a number, a single leftover word is a name only in "Riya ka result", "result of Riya"
       if (!mobile && who && !who.includes(" ") && !/\b(?:ka|ki|ke|of|for|naa?m|name)\b|['’]s\b|(?:^|\s)(?:का|की|के|नाम)(?=\s|$)/i.test(text)) who = "";
-      const before = finding || {};
-      const same = !before.lang && known && test && !who && !mobile ? known : {};
-      finding = { lang: item.lang || language(text), name: who || before.name || same.name || "", mobile: mobile || before.mobile || same.mobile || "", test: test || before.test, bad };
+      const was = finding || {};
+      const same = !was.lang && seenStudent && test && !who && !mobile ? seenStudent : {};
+      finding = { lang: item.lang || language(text), name: who || was.name || same.name || "", mobile: mobile || was.mobile || same.mobile || "", test: test || was.test, bad };
     } else {
       if (!who && !mobile && !bad && !(test && !other)) { finding = null; return false; } // another question
       Object.assign(finding, { name: who || finding.name, mobile: mobile || finding.mobile, test: test || finding.test, bad });
@@ -856,7 +982,7 @@
   async function start() {
     list.replaceChildren();
     waitingForName = false;
-    finding = known = null;
+    finding = seenStudent = before = null;
     say(name ? withName(ui.back) : ui.hello, "bot");
     try { await load(); } catch (e) { return failed(); }
     if (list.querySelector(".va-me")) return;
@@ -987,5 +1113,5 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", begin); else begin();
 
-  window.verchasAssistantTest = async q => { await load(); return answer(q); };
+  window.verchasAssistantTest = async (q, keep) => { await load(); if (!keep) before = null; return asksResult({ text: q }) ? { lang: language(q), parts: [{ id: "results", text: "" }] } : answer(q); };
 })();

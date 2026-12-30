@@ -354,7 +354,6 @@
   .courses-set[aria-hidden="true"],
   .courses-set .moving-copy,
   .exam-countdown .moving-copy,
-  .countdown-clock,
   .countdown-dots { display: none; } /* copies for the moving rows on phones */
   .courses .course-card {
     width: auto;
@@ -415,6 +414,28 @@
   .countdown-label { color: #fff; font: 500 15px/1.35 var(--d-head); text-transform: none; }
   .countdown-days { margin-top: 8px; color: var(--d-amber); font: 700 52px/1.1 var(--d-head); }
   .countdown-text { color: #d3def3; font-size: 15px; font-weight: 400; }
+  /* The running clock behind the section, from moving-rows.js */
+  .exam-countdown-section { position: relative; overflow: hidden; }
+  .countdown-header-mobile,
+  .countdown-content { position: relative; }
+  .countdown-clock {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: calc(100% - 24px);
+    transform: translate(-50%, -50%);
+    fill: none;
+    stroke: rgba(255, 255, 255, .15);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+  .countdown-clock .clock-hour,
+  .countdown-clock .clock-minute,
+  .countdown-clock .clock-second { transform-origin: 50px 50px; }
+  .countdown-clock .clock-hour { stroke-width: 2.6; }
+  .countdown-clock .clock-minute { stroke-width: 1.8; }
+  .countdown-clock .clock-second { stroke: rgba(255, 255, 255, .36); stroke-width: .8; transition: transform .18s cubic-bezier(.3, 1.6, .6, 1); }
+  .countdown-clock .clock-pin { fill: rgba(255, 255, 255, .36); stroke: none; }
 
   /* ---------- Why Verchas: two columns ---------- */
   section.features .section-center { padding: 0; }

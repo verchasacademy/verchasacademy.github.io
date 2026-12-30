@@ -353,7 +353,8 @@
   .courses-set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 0; }
   .courses-set[aria-hidden="true"],
   .courses-set .moving-copy,
-  .exam-countdown .moving-copy { display: none; } /* copies for the moving rows on phones */
+  .exam-countdown .moving-copy,
+  .countdown-dots { display: none; } /* copies for the moving rows on phones */
   .courses .course-card {
     width: auto;
     min-width: 0;

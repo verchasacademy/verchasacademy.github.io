@@ -25,13 +25,18 @@
       none: "Sorry, I could not find this on our website. Tap the WhatsApp symbol below to send this question to our team, or call us.",
       weak: "I'm not sure I understood fully. This is the closest answer on our website:",
       wrong: "Something did not load. Please check your internet connection, or call or WhatsApp us.",
-      resName: "I can show the subject-wise result here. What is the student's name? Please write it in English letters, as given at the academy.",
-      resMobile: "Now type the 10-digit mobile number given at the academy. It is used only to find the result and is not kept in this chat.",
+      resName: "Please type the student's name and mobile number together, as given at the academy. For example: Riya Singh 98XXXXXXXX. The number is used only to find the result and is not kept in this chat.",
+      resMobile: "{who}: now type the 10-digit mobile number given at the academy. It is used only to find the result and is not kept in this chat.",
+      resWho: "Now type the student's name, as given at the academy.",
       resBadMobile: "That does not look like a 10-digit mobile number. Please type it again.",
       resWait: "Looking for the result…",
-      resNone: "I could not find a result with this name and mobile number. Please check both and try again, or ask our team.",
+      resNone: "I could not find a result for {who} with this mobile number. Please check both and try again, or ask our team.",
       resFail: "The results could not be loaded just now. Please try again in a little while, or ask our team.",
+      resNotIn: "There is no result for {who} in this test: {test}. These results are available:",
       resMore: "Tap a test to see its result:", again: "Try Again",
+      next: "The next Rankers test is {test}.", nextFull: "The next Full Test of the Rankers series is {test}.", isOn: "Rankers {test} is on this date:", wasOn: "Rankers {test} has already been held.", lastIs: "The last Rankers test is {test}.",
+      over: "All tests in the Rankers schedule are over. The last one was {test}.", minorAsk: "For the dates of Minor and Major Tests, please ask our team.",
+      list: "Rankers tests still to come (each 1:00 PM - 4:00 PM):", date: "Date", time: "Time", today: "today", tomorrow: "tomorrow", physics: "Physics", chemistry: "Chemistry", biology: "Biology",
       student: "Name", batch: "Batch", subject: "Subject", marks: "Marks", total: "Total", absent: "ABSENT", rank: "Congratulations! Rank {n} in the batch.",
       scholarship: "Scholarship Test", test: "{name} Test" },
     hi: { open: "वेरा से पूछें", tag: "कोई सवाल है? मुझसे पूछिए!", title: "वेरा", sub: "वर्चुअल असिस्टेंट",
@@ -44,13 +49,18 @@
       none: "क्षमा करें, यह जानकारी हमारी वेबसाइट पर नहीं मिली। नीचे WhatsApp का चिह्न दबाकर यह सवाल हमारी टीम को भेजें, या कॉल करें।",
       weak: "शायद सवाल पूरा समझ नहीं आया। हमारी वेबसाइट पर इससे मिलता-जुलता जवाब यह है:",
       wrong: "कुछ लोड नहीं हो सका। कृपया इंटरनेट जाँचें, या हमें कॉल या WhatsApp करें।",
-      resName: "मैं विषयवार रिजल्ट यहीं दिखा सकती हूँ। छात्र का नाम क्या है? कृपया नाम अंग्रेज़ी अक्षरों में लिखें, जैसा अकेडमी में दिया गया है।",
-      resMobile: "अब अकेडमी में दिया गया 10 अंकों का मोबाइल नंबर लिखें। यह सिर्फ रिजल्ट खोजने के काम आता है और इस चैट में नहीं रखा जाता।",
+      resName: "छात्र का नाम और मोबाइल नंबर एक साथ लिखें, जैसा अकेडमी में दिया गया है। जैसे: Riya Singh 98XXXXXXXX। नंबर सिर्फ रिजल्ट खोजने के काम आता है और इस चैट में नहीं रखा जाता।",
+      resWho: "अब छात्र का नाम लिखें, जैसा अकेडमी में दिया गया है।",
+      resMobile: "{who}: अब अकेडमी में दिया गया 10 अंकों का मोबाइल नंबर लिखें। यह सिर्फ रिजल्ट खोजने के काम आता है और इस चैट में नहीं रखा जाता।",
       resBadMobile: "यह 10 अंकों का मोबाइल नंबर नहीं लगता। कृपया दोबारा लिखें।",
       resWait: "रिजल्ट खोजा जा रहा है…",
-      resNone: "इस नाम और मोबाइल नंबर से कोई रिजल्ट नहीं मिला। कृपया दोनों जाँचकर दोबारा कोशिश करें, या हमारी टीम से पूछें।",
+      resNone: "{who} के नाम और इस मोबाइल नंबर से कोई रिजल्ट नहीं मिला। कृपया दोनों जाँचकर दोबारा कोशिश करें, या हमारी टीम से पूछें।",
       resFail: "अभी रिजल्ट लोड नहीं हो सका। कृपया थोड़ी देर बाद कोशिश करें, या हमारी टीम से पूछें।",
+      resNotIn: "{who} का इस टेस्ट में रिजल्ट नहीं मिला: {test}। ये रिजल्ट उपलब्ध हैं:",
       resMore: "रिजल्ट देखने के लिए टेस्ट चुनें:", again: "दोबारा कोशिश करें",
+      next: "रैंकर्स का अगला टेस्ट {test} है।", nextFull: "रैंकर्स सीरीज़ का अगला फुल टेस्ट {test} है।", isOn: "रैंकर्स {test} इस तारीख को है:", wasOn: "रैंकर्स {test} हो चुका है।", lastIs: "रैंकर्स का आखिरी टेस्ट {test} है।",
+      over: "रैंकर्स शेड्यूल के सभी टेस्ट हो चुके हैं। आखिरी टेस्ट {test} था।", minorAsk: "माइनर और मेजर टेस्ट की तारीख के लिए हमारी टीम से पूछें।",
+      list: "रैंकर्स के आने वाले टेस्ट (हर टेस्ट दोपहर 1:00 से 4:00 बजे):", date: "तारीख", time: "समय", today: "आज", tomorrow: "कल", physics: "भौतिकी (Physics)", chemistry: "रसायन (Chemistry)", biology: "जीव विज्ञान (Biology)",
       student: "नाम", batch: "बैच", subject: "विषय", marks: "अंक", total: "कुल", absent: "अनुपस्थित", rank: "बधाई हो! बैच में रैंक {n}।",
       scholarship: "स्कॉलरशिप टेस्ट", test: "{name} टेस्ट" }
   };
@@ -153,6 +163,7 @@
 .va-bot { align-self: flex-start; border-bottom-left-radius: 4px; background: #fff; }
 .va-me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--va-blue); color: #fff; }
 .va-links, .va-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.va-pair { display: inline-flex; gap: 10px; } /* Call and WhatsApp stay side by side */
 .va-links { align-items: center; gap: 10px; margin-top: 10px; white-space: normal; }
 .va-panel .va-link, .va-panel .va-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border-radius: 10px; font-size: 14.5px; font-weight: 600; line-height: 1.3; text-align: left; text-decoration: none; cursor: pointer; }
 .va-panel .va-link { border: 0; background: var(--va-amber); color: var(--va-navy); }
@@ -304,10 +315,88 @@
   const faqAnswer = (a, lang) => (faqs[lang].find(f => f.q.includes(a.faq[lang === "hi" ? 1 : 0])) || {}).a;
 
   function reply(a, lang) {
+    if (a.exam) return examReply(...a.exam.split(" ").map((x, i) => i ? [x] : x), lang, "");
     if (a.gap) return { text: T[lang].none, contact: true, more: a.more || [] };
     const text = a.faq ? faqAnswer(a, lang) : a[lang];
     if (!text) return { text: T[lang].none, contact: true, more: [] };
     return { text, links: a.links, contact: a.contact, more: a.more || [] };
+  }
+
+  /* ---------- Exam facts of the course pages, from "exams" in assistant-data.js ---------- */
+
+  const asks = (text, words) => new RegExp("(?:^|[^\\p{L}\\p{M}\\p{N}])(?:" + words + ")(?![\\p{L}\\p{M}\\p{N}])", "iu").test(text);
+
+  function examReply(id, facets, lang, question) {
+    const exam = data.exams[id], n = lang === "hi" ? 1 : 0, name = exam.name[n];
+    const keys = [...new Set(facets.flatMap(f => exam[f] && Array.isArray(exam[f]) ? exam[f] : [f]))].filter(k => exam.facts[k]);
+    if (exam.facts.cnet && keys.includes("questions") && !keys.includes("cnet") && asks(question, "cnet|abvmu")) keys.splice(keys.indexOf("questions"), 1, "cnet");
+    const lines = keys.map(k => (keys.length > 1 ? "• " : "") + exam.facts[k][n]);
+    if (facets.includes("syllabus") && exam.syllabus) {
+      const t = T[lang], subject = { physics: t.physics, chemistry: t.chemistry, biology: t.biology, gk: lang === "hi" ? "सामान्य ज्ञान" : "General Knowledge", aptitude: "Nursing Aptitude", english: "English" };
+      const words = { physics: "physics|फिजिक्स|भौतिकी", chemistry: "chemistry|केमिस्ट्री|रसायन", biology: "bio(?:logy)?|बायोलॉजी|जीव विज्ञान", gk: "gk|general knowledge", aptitude: "aptitude", english: "english" };
+      const only = Object.keys(words).filter(s => asks(question, words[s]));
+      const which = Object.keys(exam.syllabus).filter(x => asks(question, "cnet|abvmu|up") ? /CNET/.test(x) : asks(question, "aiims|एम्स") ? /AIIMS/.test(x) : true);
+      for (const x of which) lines.push((lines.length ? "\n" : "") + x + ":", ...Object.entries(exam.syllabus[x]).filter(([s]) => !only.length || only.includes(s)).map(([s, list]) => "• " + subject[s] + ": " + list));
+    }
+    if (!lines.length) return null;
+    const noted = exam.notes && keys.some(k => exam.notes[k]);
+    const alone = keys.length === 1 && lines[0].includes(id === "jee" ? "JEE" : id === "advanced" ? "JEE Advanced" : id === "nursing" ? "BSc" : id.toUpperCase());
+    return { text: (alone ? "" : name + "\n") + lines.join("\n") + (noted ? "\n\n" + exam.note[n] : ""), more: exam.more,
+      links: [...facets.map(f => exam.links && exam.links[f]).filter(Boolean), exam.page], exam: true };
+  }
+
+  function examAnswer(question, topics, lang) {
+    const text = digits(question).replace(/[.]/g, "").replace(/[-/]/g, " ");
+    let exams = ["neet", "jee", "advanced", "cuet", "nursing"].filter(x => topics.has(x));
+    if (topics.has("advanced") && !asks(text, "mains?|मेन")) exams = exams.filter(x => x !== "jee");
+    if (!exams.length || ["rankers", "topper", "answerkey", "fee", "hostel", "demo", "teacher", "roadmedical", "roadengineer"].some(x => topics.has(x))) return null;
+    let facets = Object.keys(data.facets).filter(f => asks(text, data.facets[f]));
+    if (facets.length > 1) facets = facets.filter(f => f !== "overview");
+    // "NEET ki coaching online hai kya" is about the academy, not the exam
+    if (asks(text, "coaching|class(?:es)?(?! ?1[0-2])|batch|padhate|teachers?|faculty|कोचिंग|कक्षाएँ|कक्षाएं") && !facets.some(f => ["eligibility", "pattern", "syllabus", "marking"].includes(f))) return null;
+    if (facets.includes("eligibility") || facets.includes("pattern")) { // the whole list, unless something narrower was asked too
+      const narrow = facets.filter(f => !["eligibility", "pattern"].includes(f));
+      if (narrow.length && !facets.some(f => ["syllabus"].includes(f))) facets = narrow.filter(f => f !== "subjects").length ? narrow : facets;
+    }
+    const parts = exams.map(x => examReply(x, facets, lang, text)).filter(Boolean);
+    return parts.length ? parts : null;
+  }
+
+  /* ---------- Dates and syllabus of the Rankers tests, from "schedule" in assistant-data.js ---------- */
+
+  function testPlan(question, topics, lang) {
+    const t = T[lang], has = words => new RegExp("(?:^|[^\\p{L}\\p{M}])(?:" + words + ")(?![\\p{L}\\p{M}])", "iu").test(question);
+    if (["result", "topper", "answerkey", "fee", "admission", "neetdate"].some(x => topics.has(x))) return null;
+    const all = data.schedule.map(([test, day, ...subjects]) => ({ test, day, subjects }));
+    const now = new Date(Date.now() + 5.5 * 36e5).toISOString(); // the date and time in India
+    const today = now.slice(0, 10), tomorrow = new Date(Date.parse(today) + 864e5).toISOString().slice(0, 10);
+    const coming = all.filter(x => x.day + "T16:00" > now), last = all[all.length - 1];
+    const named = testIn(question), other = has("minor|major|माइनर|मेजर"), full = has("full|फुल");
+    const rankers = topics.has("rankers") || (named && /^Rankers/.test(named.sheet || named.start));
+    if (other || !(rankers || topics.has("tests")) || [...topics].some(x => ["jee", "cuet", "nursing", "scholarship"].includes(x))) return null;
+    const label = test => test.replace(/^FULL-/, "Full Test ");
+    const date = day => new Date(day).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) +
+      (day === today ? " (" + t.today + ")" : day === tomorrow ? " (" + t.tomorrow + ")" : "");
+    const answerWith = (text, contact) => ({ text, contact, links: [["Test Schedule (PDF)", "टेस्ट शेड्यूल (PDF)", "Rankers.pdf"]], more: ["rankers", "results"] });
+    const describe = (intro, x, contact) => answerWith([intro.replace("{test}", label(x.test)), t.date + ": " + date(x.day), t.time + ": 1:00 PM - 4:00 PM", "",
+      ...["physics", "chemistry", "biology"].map((s, i) => t[s] + ": " + (x.subjects[i] || x.subjects[0])), ...(contact ? ["", t.minorAsk] : [])].join("\n"), contact);
+
+    // One test by its name, "XI-02" or "Full Test 3", or by its number in the series
+    const m = /(?:rankers?|test|टेस्ट)\D{0,12}?0*(\d{1,2})(?!\d)|0*(\d{1,2})(?:st|nd|rd|th)\s*test/i.exec(digits(question));
+    let one = named && named.sheet && all.find(x => "Rankers " + x.test === named.sheet);
+    if (!one && rankers && !full && m) one = all[Number(m[1] || m[2]) - 1];
+    if (one) return describe(coming.includes(one) ? t.isOn : t.wasOn, one);
+
+    if (has("start|started|shuru|suru|begin|began|शुरू")) return null;
+    const asksWhen = has("next|agl[aei]|upcoming|coming|aane ?wal[aei]|kab|when|dates?|tarikh|tareekh|din|day|today|tomorrow|aaj|kal|time|timing|baje|अगल[ाीे]|आने वाल[ाीे]|कब|तारीख|तारीखें|दिन|आज|कल|समय|बजे");
+    if (rankers && has("schedule|time ?table|dates|all|list|sare|saare|sabhi|शेड्यूल|सभी|सारे|तारीखें|सूची")) {
+      return answerWith(coming.length ? [t.list, ...coming.map(x => label(x.test) + ": " + date(x.day))].join("\n") : t.over.replace("{test}", label(last.test)));
+    }
+    if (rankers && has("last|final|aakhri|akhri|aakhiri|आखिरी|अंतिम")) return describe(coming.length ? t.lastIs : t.over, last);
+    if (!asksWhen && !(rankers && full)) return null;
+    if (!coming.length) return { ...answerWith(t.over.replace("{test}", label(last.test)) + (rankers ? "" : "\n" + t.minorAsk)), contact: true };
+    const next = full ? coming.find(x => /^FULL/.test(x.test)) : coming[0];
+    return describe(full ? t.nextFull : t.next, next, !rankers);
   }
 
   function answer(question) {
@@ -315,6 +404,10 @@
     const { topics, unknown, guessed, known, words } = understand(question);
     const first = best(topics);
     if (first && first.a.id === "distress") return { lang, secret: true, parts: [reply(first.a, lang)] };
+    const plan = testPlan(question, topics, lang);
+    if (plan) return { lang, parts: [plan] };
+    const exam = examAnswer(question, topics, lang);
+    if (exam) return { lang, parts: exam };
     const extra = newFaq(words, lang);
     if (extra && (!first || unknown)) return { lang, parts: [{ text: extra.a, more: [] }] };
     // A general word such as "coaching" beside words we don't know is not enough for an answer
@@ -322,7 +415,7 @@
     const parts = [reply(first.a, lang)];
     // Two questions in one, such as fees and address
     const rest = new Set([...topics].filter(t => !first.need.includes(t) && !examTopics.has(t)));
-    const second = !first.a.gap && best(rest);
+    const second = !first.a.gap && !first.a.alone && best(rest);
     if (second && second.score >= 3 && second.a !== first.a) parts.push(reply(second.a, lang));
     return { lang, weak: unknown > known, secret: first.a.private || topics.has("stress"), parts };
   }
@@ -446,7 +539,7 @@
     };
     const chat = symbol(question ? T[lang].ask : T[lang].whatsapp, "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "whatsapp-chat.webp");
     const call = symbol(T[lang].call, "tel:" + PHONE, "call.webp");
-    return question ? [chat, call] : [call, chat]; // the question is already written in WhatsApp
+    return [row("va-pair", question ? [chat, call] : [call, chat])]; // the question is already written in WhatsApp
   }
 
   function row(className, items) {
@@ -510,35 +603,72 @@
   /* ---------- A student's result from VeraERP (the same service as result.html) ---------- */
 
   const RESULTS = "https://vera.runasp.net/api/results";
-  let finding = null; // while asking: { lang, name, mobile }
+  let finding = null; // while asking: { lang, name, mobile, test }
+  let known = null; // the student whose result is on the screen, for "and the 8th Minor?". Only until the page or chat is closed
 
   const digits = text => text.replace(/[०-९]/g, d => d.charCodeAt(0) - 0x966);
-  const NUMBER = /(?:\+?\s?91[\s-]?|\b0)?((?:\d[\s-]?){9}\d)(?!\d)/;
+  const NUMBER = /(?<!\d)(?:\+?\s?91[\s-]?|\b0)?((?:\d[\s-]?){9}\d)(?!\d)/;
   const readMobile = text => {
     const all = digits(text).replace(/\D/g, ""), m = /^(?:0|91)?([5-9]\d{9})$/.exec(all);
     return m ? m[1] : "";
   };
   const hasNumber = text => (digits(text).match(/\d/g) || []).length >= 8; // never kept in the browser
 
-  // The student's name from "Riya Singh", "naam Riya Singh hai" or "My name is Riya Singh"
+  // Words around a name in "Riya Singh 98… ka result dikhao 9th Minor test"
+  const AROUND = new Set(("student students name naam nam mobile mob phone number numbers no num nmbr nambar ph contact result results marks score of for from in and " +
+    "show check see view find open send dikha dikhao dikhaye dikhaiye dikhana dikhado dikhaao dekhna dekhe dekho dekhu dekhen dekhni bata batana btado batado bataen bhejo bhej do dena dijiye de " +
+    "aaya aaye aya aye aayi mila mile jaldi abhi aaj kal last latest naya nayi pichla pichle uska uski unka iska is wale wali bacche bachche bache ladka ladki bhai behan bahan dost friend papa mummy beta beti bete " +
+    "next ts full class batch roll test tests minor major series ranker rankers scholarship xi xii karo kar kro karke ye yeh wo woh han haan its s hey hello hi " +
+    "का की के को में से और है हैं मेरा मेरी मेरे मुझे छात्र छात्रा नाम मोबाइल फोन नंबर नम्बर रिजल्ट परिणाम अंक दिखाओ दिखाइए दिखाएँ दिखाएं दिखा दो बताओ बताइए बताएँ बताएं देखना देखें कृपया टेस्ट माइनर मेजर रैंकर्स सीरीज स्कॉलरशिप कक्षा बैच आज कल इस उस यह वह").split(" ").map(clean));
+
   function studentName(text) {
-    const words = text.replace(NUMBER, " ")
-      .replace(/\b(?:student'?s?|my|mera|meri|mere|uska|name|naa?m|is|hai|he|h|ka|aur|and|mobile|phone|number|no|nu?mbar)\b/gi, " ")
-      .replace(/(^|\s)(?:मेरा|छात्र|का|नाम|है|और|मोबाइल|फोन|नंबर)(?=\s|$)/g, " ")
-      .replace(/[^\p{L}\p{M}\s.]/gu, " ").trim().split(/\s+/).filter(Boolean);
-    if (!words.length || words.length > 5) return "";
-    const { topics, guessed } = understand(words.join(" "));
-    if (!guessed && [...topics].some(t => !TEACHERS.has(t))) return "";
-    return words.some(w => common.has(clean(w)) || hinglish.has(clean(w))) ? "" : words.join(" ");
+    const words = text.replace(/['’]s\b/gi, " ").replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ").split(/\s+/).filter(word => {
+      const w = clean(word);
+      if (!w || /\d/.test(digits(w)) || AROUND.has(w) || common.has(w) || hinglish.has(w)) return false;
+      if ((single.get(w) || []).some(t => !TEACHERS.has(t))) return false;
+      return !["result", "results", "minor", "rankers"].some(x => x[0] === w[0] && w.length > 3 && distance(w, x) < 3);
+    });
+    return words.length < 5 ? words.map(w => w[0].toUpperCase() + w.slice(1)).join(" ") : "";
   }
 
-  // The first name must match, and every word of the shorter name must be in the longer one. One typing mistake is allowed in a long word.
+  // The test named in a message, as VeraERP calls it: "9th minor", "minor test 9", "XI 01", "Rankers", "scholarship"
+  const ORDER = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
+  const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+  function testIn(text) {
+    const t = digits(text).toLowerCase().replace(/माइनर/g, "minor").replace(/रैंकर[\p{M}\p{L}]*/gu, "rankers").replace(/स्कॉलरशिप/g, "scholarship").replace(/टेस्ट/g, "test")
+      .replace(new RegExp("\\b(" + ORDER.join("|") + ")\\b", "g"), w => String(ORDER.indexOf(w) + 1));
+    let m = /\b(xii?)[\s/-]*0*(\d{1,2})\b/.exec(t);
+    if (m) return { sheet: "Rankers " + m[1].toUpperCase() + "-" + m[2].padStart(2, "0") };
+    m = /\b(?:full|फुल)\s*(?:syllabus\s*)?(?:test\s*)?(?:no\.?\s*)?[\s-]*0*(\d{1,2})\b/u.exec(t) || /फुल\s*(?:test\s*)?0*(\d{1,2})/.exec(t);
+    if (m) return { sheet: "Rankers FULL-" + m[1].padStart(2, "0") };
+    m = /\brankers?\b(?:\s*(?:neet|test|series|no\.?|number))*[\s-]*0*(\d{1,2})\b/.exec(t);
+    if (m) return { sheet: "Rankers XI-" + m[1].padStart(2, "0") };
+    m = /\b(\d{1,2})\s*(?:st|nd|rd|th|va|vi|ve|van|वा[ंँ]?|वीं?|वें?)?\s*minor/u.exec(t) || /\bminor\s*(?:test)?\s*(?:no\.?|number)?[\s-]*(\d{1,2})\b/.exec(t);
+    if (m) return { sheet: nth(Number(m[1])) + " Minor" };
+    if (/\brankers?\b/.test(t)) return { start: "Rankers" };
+    if (/minor/.test(t)) return { end: "Minor" };
+    return /scholarship/.test(t) ? { sheet: "Misc" } : null;
+  }
+  // The message without the number of the test, so that "8th Minor" is not read as class 8
+  const plainTest = text => digits(text)
+    .replace(new RegExp("\\b(?:" + ORDER.join("|") + "|\\d{1,2})\\s*(?:st|nd|rd|th|va|vi|ve|van|वा[ंँ]?|वीं?|वें?)?\\s*(minor|माइनर)", "giu"), "$1")
+    .replace(/\b(xii?)[\s/-]*0*\d{1,2}\b/gi, "rankers");
+  const isTest = (test, sheet) => test.sheet ? sheet.toLowerCase() === test.sheet.toLowerCase() : test.start ? sheet.startsWith(test.start) : sheet.endsWith(test.end);
+
+  // A name typed in Hindi, in English letters: रिया शर्मा, riya sharma
+  const LETTERS = { क: "k", ख: "kh", ग: "g", घ: "gh", ङ: "n", च: "ch", छ: "ch", ज: "j", झ: "jh", ञ: "n", ट: "t", ठ: "th", ड: "d", ढ: "dh", ण: "n", त: "t", थ: "th", द: "d", ध: "dh", न: "n", प: "p", फ: "f", ब: "b", भ: "bh", म: "m", य: "y", र: "r", ल: "l", व: "v", श: "sh", ष: "sh", स: "s", ह: "h",
+    अ: "a", आ: "a", इ: "i", ई: "i", उ: "u", ऊ: "u", ऋ: "ri", ए: "e", ऐ: "ai", ओ: "o", औ: "au", "ा": "a", "ि": "i", "ी": "i", "ु": "u", "ू": "u", "ृ": "ri", "े": "e", "ै": "ai", "ो": "o", "ौ": "au", "ं": "n", "ँ": "n" };
+  const inEnglish = text => clean(text).replace(/सिंह/g, "singh").split(" ").map(w => Array.from(w, (c, i) =>
+    (LETTERS[c] || (c === "्" ? "" : c)) + (/[क-ह]/.test(c) && /[क-हंँ]/.test(w[i + 1] || "") ? "a" : "")).join("")).join(" ");
+
+  // The first name must match, and every word of the shorter name must be in the longer one. A small spelling difference is allowed in a long word.
   function sameName(typed, real) {
     const parts = n => clean(n.replace(/\./g, " ")).split(" ").filter(w => w && !/^(mr|ms|miss|mrs|km|ku|kumari|md|mohd|mohammad|mohammed)$/.test(w));
-    const a = parts(typed), b = parts(real);
+    const written = /[\u0900-\u097f]/.test(typed + real) ? 2 : 1; // names are spelled in more ways between Hindi and English
+    const a = parts(inEnglish(typed)), b = parts(inEnglish(real));
     if (!a.length || !b.length) return false;
     if (a.join("") === b.join("")) return true;
-    const same = (x, y, size = 4) => x === y || (Math.min(x.length, y.length) >= size && x[0] === y[0] && distance(x, y) < 2);
+    const same = (x, y, size = 4) => x === y || (Math.min(x.length, y.length) >= size && x[0] === y[0] && distance(x, y) <= (x.length > 4 ? written : 1));
     const [short, long] = a.length <= b.length ? [a, b] : [b, a];
     return same(a[0], b[0], 5) && short.every(x => long.some(y => same(x, y)));
   }
@@ -594,28 +724,48 @@
     return b;
   }
 
-  function otherTests(all, shown, lang) {
-    list.querySelectorAll(".va-chips, .va-more").forEach(c => c.remove());
-    const rest = all.filter(f => f !== shown);
-    if (!rest.length) return;
-    say(T[lang].resMore, "bot").classList.add("va-more");
-    list.append(row("va-chips", rest.map(f => chip(testName(f.sheet, T[lang]), () => {
+  // A button for each test. "all" stays the same list, so every result can be opened again.
+  function resultChips(some, all, lang) {
+    return some.map(f => chip(testName(f.sheet, T[lang]), () => {
       list.querySelectorAll(".va-chips, .va-more").forEach(c => c.remove());
       const box = resultCard(f, lang);
       otherTests(all, f, lang);
       scrollTo(box);
-    }))));
+    }));
+  }
+
+  function otherTests(all, shown, lang) {
+    const rest = all.filter(f => f !== shown);
+    if (!rest.length) return;
+    say(T[lang].resMore, "bot").classList.add("va-more");
+    list.append(row("va-chips", resultChips(rest, all, lang)));
+  }
+
+  function showResults(all, f) {
+    const t = T[f.lang], wanted = f.test ? all.filter(v => isTest(f.test, v.sheet)) : all;
+    if (!wanted.length) {
+      const test = testName(f.test.sheet || f.test.start || f.test.end, t);
+      const box = say(t.resNotIn.replace("{who}", all[0].name).replace("{test}", test), "bot");
+      list.append(row("va-chips", resultChips(all, all, f.lang)));
+      return box;
+    }
+    const box = resultCard(wanted[0], f.lang);
+    otherTests([...wanted, ...all.filter(v => !wanted.includes(v))], wanted[0], f.lang);
+    return box;
   }
 
   // Asks for what is still missing, then shows the result. "shown" is what appears as the visitor's message.
   async function findResult(shown) {
     const f = finding, t = T[f.lang];
-    if (!f.name) {
-      talk(shown, t.resName).lang = f.lang;
+    const askFor = text => { talk(shown, text).lang = f.lang; };
+    if (f.bad) { f.bad = false; return askFor(t.resBadMobile); }
+    if (!f.name && !f.mobile) {
+      askFor(t.resName);
       if (name) list.append(row("va-chips", [chip(name, () => { f.name = name; findResult(name); })]));
       return;
     }
-    if (!f.mobile) { talk(shown, t.resMobile).lang = f.lang; return; }
+    if (!f.name) return askFor(t.resWho);
+    if (!f.mobile) return askFor(t.resMobile.replace("{who}", f.name));
     finding = null;
     const wait = talk(shown, t.resWait);
     wait.lang = f.lang;
@@ -626,42 +776,43 @@
       all = got.map(g => g.value).filter(v => v && sameName(f.name, String(v.name)));
     } catch (e) { problem = true; }
     if (!wait.isConnected) return; // the chat was cleared meanwhile
-    if (!all.length) {
-      wait.textContent = problem ? t.resFail : t.resNone;
+    if (!all.length || (problem && f.test && !all.some(v => isTest(f.test, v.sheet)))) {
+      wait.textContent = problem ? t.resFail : t.resNone.replace("{who}", f.name);
       wait.append(row("va-links", contacts(f.lang)));
-      list.append(row("va-chips", [chip(t.again, () => { finding = { lang: f.lang }; findResult(t.again); })]));
+      list.append(row("va-chips", [chip(t.again, () => { finding = { lang: f.lang, test: f.test }; findResult(t.again); })]));
       return;
     }
     wait.remove();
-    const box = resultCard(all[0], f.lang);
-    otherTests(all, all[0], f.lang);
+    known = { name: f.name, mobile: f.mobile };
+    const box = showResults(all, f);
     scrollTo(box.previousElementSibling || box);
   }
 
-  // True when the message belongs to finding a result
+  const asksResult = item => item.id === "results" || !!item.text && !examAnswer(item.text, understand(item.text).topics, "en") && (best(understand(plainTest(item.text)).topics) || { a: {} }).a.id === "results";
+
+  // True when the message belongs to finding a result. The name, the number and the test can come in any order, together or one by one.
   function resultStep(item) {
-    const hidden = text => digits(text).replace(NUMBER, m => "•••••• " + m.replace(/\D/g, "").slice(-4));
-    const picked = item.id === "results";
-    const topics = item.text ? understand(item.text).topics : new Set();
-    const wants = picked || (item.text && (best(topics) || { a: {} }).a.id === "results");
-    if (!finding && !wants) return false;
-    const text = item.text || "", number = (digits(text).match(NUMBER) || [""])[0], mobile = readMobile(number);
+    const text = item.text || "", plain = digits(text), wants = asksResult(item);
+    const number = (plain.match(NUMBER) || [""])[0], mobile = readMobile(number), rest = plain.replace(NUMBER, " ");
+    const topics = text ? understand(plainTest(rest)).topics : new Set();
+    if (topics.has("topper")) return false;
+    const test = testIn(rest), bad = !mobile && /\d(?:[\s-]?\d){4,}/.test(plain);
+    const other = [...topics].some(t => !["result", "tests", "rankers", "scholarship", "parents", "contact", ...examTopics, ...TEACHERS].includes(t));
+    let who = other ? "" : studentName(plainTest(rest));
+    const start = wants || (mobile && who && !other && !/\b(?:call|whatsapp|contact)\b/i.test(text)) || (known && test && !other && topics.size && !finding && !/kya|kab|when|what/i.test(text));
+    if (!finding && !start) return false;
     if (!finding || wants) {
-      finding = { lang: item.lang || language(text), name: "", mobile };
-      const said = /(?:\bname(?: is)?|\bnaa?m|नाम)\s*[:=-]?\s+([\p{L}\p{M} .]+)/iu.exec(text);
-      if (said) finding.name = studentName(said[1]);
-    } else if (!finding.name) {
-      finding.name = studentName(text);
-      if (mobile) finding.mobile = mobile;
-      if (!finding.name && !mobile) { finding = null; return false; } // another question
-    } else if (mobile) finding.mobile = mobile;
-    else if (/\d/.test(digits(text))) { talk(hidden(text), T[finding.lang].resBadMobile).lang = finding.lang; return true; }
-    else {
-      const corrected = studentName(text);
-      if (!corrected) { finding = null; return false; }
-      finding.name = corrected;
+      // Without a number, a single leftover word is a name only in "Riya ka result", "result of Riya"
+      if (!mobile && who && !who.includes(" ") && !/\b(?:ka|ki|ke|of|for|naa?m|name)\b|['’]s\b|(?:^|\s)(?:का|की|के|नाम)(?=\s|$)/i.test(text)) who = "";
+      const before = finding || {};
+      const same = !before.lang && known && test && !who && !mobile ? known : {};
+      finding = { lang: item.lang || language(text), name: who || before.name || same.name || "", mobile: mobile || before.mobile || same.mobile || "", test: test || before.test, bad };
+    } else {
+      if (!who && !mobile && !bad && !(test && !other)) { finding = null; return false; } // another question
+      Object.assign(finding, { name: who || finding.name, mobile: mobile || finding.mobile, test: test || finding.test, bad });
     }
-    findResult(picked ? answers.get("results").label[item.lang === "hi" ? 1 : 0] : hidden(text));
+    const hidden = plain.replace(NUMBER, m => (/^\s/.test(m) ? " " : "") + "•••••• " + m.replace(/\D/g, "").slice(-4));
+    findResult(item.id === "results" ? answers.get("results").label[item.lang === "hi" ? 1 : 0] : number ? hidden : text);
     return true;
   }
 
@@ -705,12 +856,13 @@
   async function start() {
     list.replaceChildren();
     waitingForName = false;
-    finding = null;
+    finding = known = null;
     say(name ? withName(ui.back) : ui.hello, "bot");
     try { await load(); } catch (e) { return failed(); }
     if (list.querySelector(".va-me")) return;
     list.append(row("va-chips", [...chips(STARTERS, pageHindi ? "hi" : "en"), ...(name ? [] : [nameChip()])]));
     let last;
+    asked = asked.filter(item => item && !asksResult(item)); // results are never kept, so their questions aren't either
     for (const item of asked) if (item && (item.text || (answers.get(item.id) || {}).label)) last = show(item).mine;
     if (last) scrollTo(last);
   }

@@ -19,6 +19,7 @@
     --d-btn: clamp(15px, calc(15px + (100vw - 1180px) * .0075), 19px);      /* text of the header buttons */
     --d-link: clamp(15px, calc(15px + (100vw - 1180px) * .0115), 19px);     /* text of the links row */
     --d-side: max(88px, calc(50% - 740px));         /* content up to 1480px wide, clear of the round buttons */
+    --d-pad: clamp(28px, calc(28px + (100vw - 1180px) * .1), 44px); /* space inside the blue panels */
     --d-fade: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); /* moving rows */
     --d-head: 'Poppins', 'Noto Sans Devanagari', sans-serif;
   }
@@ -218,15 +219,15 @@
   .nav-links > a:focus-visible { color: var(--d-blue) !important; box-shadow: inset 0 -3px 0 var(--d-amber) !important; filter: none; }
 
   /* ---------- News line ---------- */
-  .news-ticker-header { left: 0; width: 100%; margin: 0; padding: 9px 0; background: #fff4d1; transform: none; }
-  /* The text starts and ends in line with the page content, with the same soft fade as the moving rows */
+  .news-ticker-header { left: 0; width: auto; margin: 16px var(--d-side) 0; padding: 9px 0; border-radius: 14px; background: #fff4d1; transform: none; }
+  /* The text fades softly at both ends of the strip, like the moving rows */
   .news-ticker-header::before,
   .news-ticker-header::after {
     content: "";
     position: absolute;
     inset: 0 auto 0 0;
     z-index: 1;
-    width: calc(var(--d-side) + 56px);
+    width: 72px;
     background: linear-gradient(to left, rgba(255, 244, 209, 0), #fff4d1 56px);
     pointer-events: none;
   }
@@ -242,7 +243,9 @@
     flex-direction: column;
     justify-content: center;
     grid-row: 2;
-    padding: 64px calc(50% + 28px) 64px var(--d-side);
+    margin: 16px var(--d-side) 0;
+    padding: 64px calc(50% - var(--d-side) + 14px) 64px var(--d-pad);
+    border-radius: 24px;
     background: var(--d-navy);
     color: #fff;
   }
@@ -264,7 +267,7 @@
     transition: background .15s ease;
   }
   /* Three buttons share one row, so their side space follows the screen */
-  .m-welcome-actions .m-btn { padding: 0 clamp(11px, calc(11px + (100vw - 1180px) * .06), 28px); white-space: nowrap; }
+  .m-welcome-actions .m-btn { padding: 0 clamp(8px, calc(8px + (100vw - 1180px) * .06), 28px); white-space: nowrap; }
   .m-btn:hover { background: #ffd152; }
   .m-btn-line { border-color: rgba(255, 255, 255, .45); background: none; color: #fff; }
   .m-btn-line:hover { background: rgba(255, 255, 255, .12); }
@@ -273,8 +276,8 @@
     grid-row: 2;
     grid-column: 2;
     align-self: center;
-    padding: 44px 0 44px 8px;
-    margin-right: max(88px, calc(100% - 740px));
+    padding: var(--d-pad) 0 var(--d-pad) 8px;
+    margin: 16px calc(max(88px, 100% - 740px) + var(--d-pad)) 0 0;
     width: auto;
     background: none;
   }
@@ -387,10 +390,10 @@
   .exam-countdown-section {
     width: auto;
     max-width: none;
-    margin: 0;
-    padding: 60px var(--d-side);
+    margin: 72px var(--d-side) 0;
+    padding: 60px var(--d-pad);
     border: 0;
-    border-radius: 0;
+    border-radius: 24px;
     background: var(--d-navy);
     box-shadow: none;
     text-align: left;
@@ -746,8 +749,8 @@
 
 /* Tablets and small laptop windows */
 @media (min-width: 769px) and (max-width: 1179px) {
-  :root { --d-side: 28px; }
-  .hero { margin-right: 28px; }
+  :root { --d-side: 28px; --d-pad: 28px; }
+  .hero { margin-right: calc(var(--d-side) + var(--d-pad)); }
   body > .new-batch-capsule { margin-right: 92px; }
   .header-text h1 { font-size: 28px; }
   a.floating-mock-test { display: none; } /* still in the links row */

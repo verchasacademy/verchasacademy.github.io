@@ -667,7 +667,7 @@
   .initiative-card::before { display: none; }
   .career-card { background: var(--m-blue); }
   .study-card { background: var(--m-navy); }
-  .initiative-card h3 { margin: 0 0 8px; color: #fff; font: 700 20px/1.3 var(--m-head); }
+  .initiative-card h3 { margin: 0 0 8px; color: #fff; font: 700 20px/1.3 var(--m-head); text-align: center; }
   .initiative-card p { max-width: none; margin: 0 0 18px; color: #e3ebfa; font-size: 15px; line-height: 1.6; text-align: left; }
   .initiative-btn-group { gap: 10px; }
   .initiative-btn {

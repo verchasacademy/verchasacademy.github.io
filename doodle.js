@@ -7,7 +7,7 @@
   const START = Date.parse("2027-01-01T00:00:00+05:30");
   const END = Date.parse("2027-01-04T00:00:00+05:30");
   const ONCE = true;
-  const STAY = 8000; // how long the greeting stays, in milliseconds
+  const STAY = 3000; // how long the greeting stays after its last word appears, in milliseconds
 
   if (Date.now() < START || Date.now() >= END || !window.HTMLDialogElement) return;
   try {
@@ -132,16 +132,19 @@
   }
 
   function greet() {
+    let written = 0; // when the last word has appeared
     message.classList.add("nyb-show");
     if (!still) {
       message.querySelector("img").animate(
         [{ transform: "scale(.2)", opacity: 0 }, { transform: "scale(1.1)", opacity: 1, offset: .7 }, { transform: "scale(1)" }],
         { duration: 550, easing: "ease-out" });
-      message.querySelectorAll("span").forEach((word, i) => word.animate(
+      const all = message.querySelectorAll("span");
+      written = 250 + (all.length - 1) * 85 + 420;
+      all.forEach((word, i) => word.animate(
         [{ transform: "translateY(18px) scale(.6)", opacity: 0 }, { transform: "translateY(0) scale(1.08)", opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }],
         { duration: 420, delay: 250 + i * 85, fill: "backwards", easing: "ease-out" }));
     }
-    wait(STAY, close);
+    wait(written + STAY, close);
   }
 
   document.documentElement.classList.add("nyb-open");

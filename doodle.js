@@ -1,7 +1,8 @@
 /*
   New Year doodle (index.html and hindi.html): when the website opens, balloons rise and burst,
   and then the greeting appears in Hindi on both pages.
-  It shows from START until END, India time, once per visit, and closes on a tap or by itself.
+  It shows from START until END, India time, once per visit and again after each
+  switch between English and Hindi, and closes on a tap or by itself.
 */
 (function () {
   const START = Date.parse("2027-01-01T00:00:00+05:30");
@@ -10,6 +11,11 @@
   const STAY = 3000; // how long the greeting stays after its last word appears, in milliseconds
 
   if (Date.now() < START || Date.now() >= END || !window.HTMLDialogElement) return;
+  // The language button brings the doodle back on the other page
+  document.querySelectorAll(".hindi-btn").forEach(button => button.addEventListener("click", () => {
+    try { sessionStorage.removeItem("newYearShown"); } catch (e) { /* storage is off */ }
+  }));
+
   try {
     if (ONCE && sessionStorage.getItem("newYearShown")) return;
     sessionStorage.setItem("newYearShown", "true");

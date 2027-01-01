@@ -5,8 +5,8 @@
 */
 document.addEventListener("DOMContentLoaded", function () {
   const API_URL = "https://vera.runasp.net/api/callbacks";
-  const openBtn = document.querySelector(".callback-open");
-  if (!openBtn) return;
+  const openBtns = document.querySelectorAll(".callback-open, .callback-top");
+  if (!openBtns.length) return;
 
   const hindi = document.documentElement.lang === "hi" || /hindi/.test(location.pathname);
   const text = hindi ? {
@@ -80,12 +80,12 @@ document.addEventListener("DOMContentLoaded", function () {
   // Accepts 98765 43210, 09876543210 and +91 98765 43210
   const cleanMobile = value => value.replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10}$)/, "");
 
-  openBtn.addEventListener("click", () => {
+  openBtns.forEach(button => button.addEventListener("click", () => {
     error.textContent = "";
     form.hidden = false;
     done.hidden = true;
     dialog.showModal();
-  });
+  }));
   dialog.querySelector(".callback-close").addEventListener("click", () => dialog.close());
   done.querySelector("button").addEventListener("click", () => dialog.close());
 

@@ -1,0 +1,33 @@
+/* Buttons zoom in when the mouse is on them, like the social media links.
+   Used by every page. "scale" is separate from "transform", so the buttons' own positions and animations stay as they are. */
+@media (hover: hover) {
+  :is(button, summary, .links > a, .btn, .home-btn, .back-home-btn, .back-link, .m-btn, .hindi-btn, .capsule-btn, .initiative-btn,
+    .floating-mock-test, .floating-contact, .scroll-to-top, .m-tab, .nav-links > a, .result-menu a, .rankers-dialog-list a,
+    .va-link, .va-symbol):not(:disabled) {
+    --zoom: 1.1;
+    transition: scale .25s ease, background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .25s ease, transform .25s ease !important;
+  }
+  /* Small round buttons grow more */
+  :is(.floating-contact, .scroll-to-top, .va-button, .va-symbol, .va-close, .va-send, .popup-close-btn, .rankers-dialog-close, .nyb-close):not(:disabled):not(:empty) { --zoom: 1.2; }
+  /* Wide ones grow less, so that they stay inside their box */
+  :is(.result-menu a, .result-menu button, .result-menu summary, .rankers-dialog-list a, .rankers-dialog-list button, .popup-capsule .capsule-btn,
+    .va-chip, .va-link:not(.va-symbol), form button:not(.va-send), #viewResultBtn, #downloadBtn):not(:disabled):not(:empty) { --zoom: 1.05; }
+
+  :is(button, summary, .links > a, .btn, .home-btn, .back-home-btn, .back-link, .m-btn, .hindi-btn, .capsule-btn, .initiative-btn,
+    .floating-mock-test, .floating-contact, .scroll-to-top, .m-tab, .nav-links > a, .result-menu a, .rankers-dialog-list a,
+    .va-link, .va-symbol):not(:disabled):hover {
+    scale: var(--zoom);
+  }
+}
+
+/* Header menu buttons: the light box grows together with its words, while the open menu keeps its size */
+@media (hover: hover) and (min-width: 769px) {
+  html .floating-result-dropdown:hover,
+  html .floating-rankers-dropdown:hover { background: none; }
+  .floating-result-dropdown:hover > .result-toggle,
+  .floating-rankers-dropdown:hover > .result-toggle { background: var(--d-tint); }
+  .floating-rankers-dropdown > .result-toggle:not(:disabled):not(:empty) { --zoom: 1.06; } /* the widest one, close to Results */
+}
+
+/* Room for the tests at the edges of the pop-up to grow */
+.rankers-dialog-list { margin: 0 -8px; padding: 6px 8px; }

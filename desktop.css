@@ -24,7 +24,10 @@
     --d-head: 'Poppins', 'Noto Sans Devanagari', sans-serif;
   }
 
-  html { scroll-padding-top: calc(var(--d-top) + var(--d-nav)); }
+  /* After scrolling, the header gets smaller (desktop.js adds header-small). The page below keeps its place. */
+  :root { --d-top-small: 62px; --d-nav-small: 44px; --d-top-now: var(--d-top); --d-nav-now: var(--d-nav); --d-shrink: .25s ease; }
+  :root.header-small { --d-top-now: var(--d-top-small); --d-nav-now: var(--d-nav-small); }
+  html { scroll-padding-top: calc(var(--d-top-small) + var(--d-nav-small)); }
 
   body {
     display: grid;
@@ -55,13 +58,14 @@
     align-items: center;
     justify-content: flex-start;
     gap: 14px;
-    height: var(--d-top);
+    height: var(--d-top-now);
     min-height: 0;
     padding: 0 var(--d-side);
     background: #fff;
     transform: none;
+    transition: height var(--d-shrink);
   }
-  .header-content img { height: calc(var(--d-top) - 14px); transform: none; }
+  .header-content img { height: calc(var(--d-top-now) - 14px); transform: none; transition: height var(--d-shrink); }
   .header-text { width: auto; text-align: left; }
   .header-text h1 {
     color: var(--d-navy);
@@ -79,6 +83,10 @@
     text-shadow: none;
     text-transform: none;
   }
+  .header-text h1,
+  .academy-location { transition: font-size var(--d-shrink); }
+  .header-small .header-content .header-text h1 { font-size: clamp(16px, calc(16px + (100vw - 769px) * .02), 29px); }
+  .header-small .header-content .academy-location { font-size: 16px; line-height: 1.2; }
   .header-text p { display: none; } /* shown larger in the welcome block */
 
   /* Buttons on the right of the logo row */
@@ -87,7 +95,7 @@
   .floating-result-dropdown,
   .floating-rankers-dropdown {
     position: fixed !important;
-    top: calc((var(--d-top) - 2.9em) / 2) !important;
+    top: calc((var(--d-top-now) - 2.9em) / 2) !important;
     bottom: auto !important;
     left: auto;
     z-index: 100002;
@@ -106,8 +114,11 @@
     box-shadow: none;
     transform: none;
     animation: none;
-    transition: background .15s ease, border-color .15s ease;
+    transition: background .15s ease, border-color .15s ease, top var(--d-shrink);
   }
+  /* Same as in zoom.css, plus the move up when the header gets smaller */
+  :root:root body .hindi-btn,
+  :root:root body a.floating-mock-test { transition: top var(--d-shrink), scale .25s ease, background-color .15s ease, border-color .15s ease, color .15s ease !important; }
   .hindi-btn { right: var(--d-side) !important; width: 5.2em; border-color: var(--d-line); color: var(--d-blue); }
   a.floating-mock-test { right: calc(var(--d-side) + 6em); width: 7.5em; }
   .floating-result-dropdown { right: calc(var(--d-side) + 13.7em); width: 8.6em; }
@@ -190,9 +201,10 @@
   /* ---------- Links row ---------- */
   nav {
     position: fixed;
-    inset: var(--d-top) 0 auto;
+    inset: var(--d-top-now) 0 auto;
     z-index: 99999;
-    height: var(--d-nav);
+    height: var(--d-nav-now);
+    transition: top var(--d-shrink), height var(--d-shrink);
     padding: 0 var(--d-side);
     background: #fff;
     border-top: 1px solid var(--d-line);
@@ -768,6 +780,7 @@
 
 @media (min-width: 769px) and (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  :root { --d-shrink: 0s; }
   .ticker-track { animation: none; }
 }
 

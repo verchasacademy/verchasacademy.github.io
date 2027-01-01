@@ -11,14 +11,11 @@
   const STAY = 3000; // how long the greeting stays after its last word appears, in milliseconds
 
   if (Date.now() < START || Date.now() >= END || !window.HTMLDialogElement) return;
-  // The language button brings the doodle back on the other page
-  document.querySelectorAll(".hindi-btn").forEach(button => button.addEventListener("click", () => {
-    try { sessionStorage.removeItem("newYearShown"); } catch (e) { /* storage is off */ }
-  }));
-
+  // Remember which language page showed it last: the other page then shows it again
+  const page = document.documentElement.lang === "hi" || /hindi/.test(location.pathname) ? "hi" : "en";
   try {
-    if (ONCE && sessionStorage.getItem("newYearShown")) return;
-    sessionStorage.setItem("newYearShown", "true");
+    if (ONCE && sessionStorage.getItem("newYearShown") === page) return;
+    sessionStorage.setItem("newYearShown", page);
   } catch (e) { /* storage is off: show it anyway */ }
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;

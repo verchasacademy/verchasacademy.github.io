@@ -1,5 +1,4 @@
 /* Book A Call Back: button in Contact Us and its pop-up form (index.html and hindi.html) */
-.callback-open,
 .callback-form button[type="submit"],
 .callback-done button {
   min-height: 48px;
@@ -14,9 +13,33 @@
   cursor: pointer;
 }
 
-.callback-open { display: block; width: fit-content; margin: 16px 0; }
-.callback-open:hover,
-.callback-open:focus-visible { background: #002f6c; }
+.callback-open {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px 0;
+  padding: 10px 18px 10px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #0a2351, #004aad 65%, #1766d6);
+  color: #fff;
+  font: inherit;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 74, 173, 0.28);
+}
+.callback-open:hover { box-shadow: 0 12px 26px rgba(0, 74, 173, 0.4); }
+.callback-open:focus-visible,
+.callback-top:focus-visible { outline: 3px solid #ffc21a; outline-offset: 3px; }
+.callback-icon { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: #ffc21a; }
+.callback-icon svg { width: 24px; height: 24px; fill: #0a2351; }
+.callback-words { flex: 1; min-width: 0; }
+.callback-words strong { display: block; font-size: 18px; font-weight: 700; }
+.callback-words small { display: block; color: #dbe6fb; font-size: 13.5px; }
+.callback-arrow { flex: none; width: 20px; height: 20px; fill: none; stroke: #ffc21a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 768px) {
   .callback-open { width: 100%; }

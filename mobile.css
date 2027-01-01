@@ -225,7 +225,6 @@
     text-align: center;
     text-decoration: none;
   }
-  .m-welcome-actions a[href="#courses"] { display: none; } /* View Courses shows on desktop only */
   .m-btn-line { border-color: rgba(255, 255, 255, .45); background: none; color: #fff; }
 
   /* ---------- Quick links ---------- */

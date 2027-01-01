@@ -2,13 +2,13 @@
    Used by every page. "scale" is separate from "transform", so the buttons' own positions and animations stay as they are. */
 @media (hover: hover) {
   :is(button, summary, .links > a, .btn, .home-btn, .back-home-btn, .back-link, .m-btn, .hindi-btn, .capsule-btn, .initiative-btn,
-    .floating-mock-test, .floating-contact, .scroll-to-top, .m-tab, .nav-links > a, .result-menu a, .rankers-dialog-list a,
+    a.floating-mock-test, .floating-contact, .scroll-to-top, .m-tab, .nav-links > a, .result-menu a, .rankers-dialog-list a,
     .va-link, .va-symbol):not(:disabled) {
     transition: scale .25s ease, background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, opacity .25s ease, transform .25s ease !important;
   }
 
   :is(button, summary, .links > a, .btn, .home-btn, .back-home-btn, .back-link, .m-btn, .hindi-btn, .capsule-btn, .initiative-btn,
-    .floating-mock-test, .floating-contact, .scroll-to-top, .m-tab, .nav-links > a, .result-menu a, .rankers-dialog-list a,
+    a.floating-mock-test, .floating-contact, .scroll-to-top, .m-tab, .nav-links > a, .result-menu a, .rankers-dialog-list a,
     .va-link, .va-symbol):not(:disabled):hover {
     scale: 1.05;
   }

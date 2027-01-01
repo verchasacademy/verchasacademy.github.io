@@ -146,8 +146,8 @@
 
   document.documentElement.classList.add("nyb-open");
   box.tabIndex = -1;
-  box.setAttribute("autofocus", ""); // so that the close button has no focus ring at the start
   box.showModal();
+  box.focus(); // so that the close button has no focus ring at the start
   if (still) return greet();
 
   // Balloons burst one after another across the screen; the big one in the middle is last

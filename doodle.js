@@ -56,6 +56,13 @@
 }
 .nyb-close:focus-visible { outline: 3px solid #ffc21a; outline-offset: 2px; }
 @media (min-width: 769px) { .nyb-close { top: calc(var(--d-top, 110px) + var(--d-nav, 52px) + 14px); right: 24px; } }
+
+.nyb-msg { width: max-content; max-width: min(780px, calc(100vw - 50px)); box-sizing: border-box; padding: clamp(18px, 2.4vw, 34px) clamp(18px, 4vw, 60px) clamp(20px, 2.6vw, 38px); border-radius: 26px; background: #fffdf6; box-shadow: 0 0 0 3px #d9a21b, 0 0 0 9px #fffdf6, 0 0 0 11px #d9a21b, 0 18px 50px 8px rgba(10, 35, 81, .5); }
+.nyb-msg img { filter: none; height: clamp(88px, 15vh, 130px); margin-bottom: 10px; }
+.nyb-msg .nyb-from { font-size: clamp(21px, 2.6vw, 38px); font-weight: 600; }
+.nyb-msg .nyb-big { font-size: clamp(32px, 4.8vw, 64px); }
+.nyb-msg span::before { content: none; }
+
 .nyb-open #newBatchPopup { visibility: hidden; } /* the Rankers pop-up waits for the greeting to close */`;
   document.head.appendChild(style);
 
@@ -66,7 +73,7 @@
   box.lang = "hi";
   box.setAttribute("aria-labelledby", "nybText");
   box.innerHTML = `<div class="nyb-msg" id="nybText"><img src="verchas-logo.webp" alt="">
-    <p>${words("वर्चस अकेडमी की तरफ़ से आप सभी को")}</p>
+    <p class="nyb-from">${words("वर्चस अकेडमी की तरफ़ से आप सभी को")}</p>
     <p class="nyb-big">${words("नव वर्ष 2027 की हार्दिक शुभकामनाएँ")}</p></div>
     <button type="button" class="nyb-close" aria-label="बंद करें">&times;</button>`;
   document.body.appendChild(box);

@@ -40,8 +40,14 @@
 }
 .nyb-msg.nyb-show { visibility: visible; }
 .nyb-msg img { display: block; height: clamp(96px, 17vh, 150px); width: auto; margin: 0 auto 14px; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #fff) drop-shadow(0 4px 10px rgba(10, 35, 81, .5)); }
-.nyb-msg p { margin: 0; color: #0a2351; text-align: center; text-wrap: balance; font-weight: 700; font-size: clamp(20px, 2.7vw, 36px); line-height: 1.6; }
-.nyb-msg .nyb-big { margin-top: 4px; color: #d81f3c; font-size: clamp(35px, 5.6vw, 72px); line-height: 1.45; }
+.nyb-msg p { margin: 0; color: #0a2351; text-align: center; text-wrap: balance; font-weight: 700; }
+/* The first line sits on a solid gold strip, so that the page behind it never shows through */
+.nyb-msg p.nyb-from {
+  width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 auto; padding: .28em .9em .22em; border: 3px solid #fff; border-radius: .7em; background: #ffc928;
+  box-shadow: 0 5px 16px rgba(10, 35, 81, .45); font-size: clamp(25px, 3.3vw, 48px); line-height: 1.4;
+}
+.nyb-msg .nyb-from span::before { content: none; }
+.nyb-msg .nyb-big { margin-top: 10px; color: #d81f3c; font-size: clamp(35px, 5.6vw, 72px); line-height: 1.45; }
 /* Each word has a thick white edge behind it, so that it can be read over any part of the page */
 .nyb-msg span { position: relative; display: inline-block; isolation: isolate; }
 .nyb-msg span::before {
@@ -66,7 +72,7 @@
   box.lang = "hi";
   box.setAttribute("aria-labelledby", "nybText");
   box.innerHTML = `<div class="nyb-msg" id="nybText"><img src="verchas-logo.webp" alt="">
-    <p>${words("वर्चस अकेडमी की तरफ़ से आप सभी को")}</p>
+    <p class="nyb-from">${words("वर्चस अकेडमी की तरफ़ से आप सभी को")}</p>
     <p class="nyb-big">${words("नव वर्ष 2027 की हार्दिक शुभकामनाएँ")}</p></div>
     <button type="button" class="nyb-close" aria-label="बंद करें">&times;</button>`;
   document.body.appendChild(box);
@@ -157,6 +163,9 @@
       message.querySelector("img").animate(
         [{ transform: "scale(.2)", opacity: 0 }, { transform: "scale(1.1)", opacity: 1, offset: .7 }, { transform: "scale(1)" }],
         { duration: 550, easing: "ease-out" });
+      message.querySelector(".nyb-from").animate(
+        [{ transform: "scaleX(.1)", opacity: 0 }, { transform: "scaleX(1.03)", opacity: 1, offset: .75 }, { transform: "none" }],
+        { duration: 380, easing: "ease-out" });
       const all = message.querySelectorAll("span");
       written = 250 + (all.length - 1) * 85 + 420;
       all.forEach((word, i) => word.animate(

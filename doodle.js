@@ -40,15 +40,16 @@
 }
 .nyb-msg.nyb-show { visibility: visible; }
 .nyb-msg img { display: block; height: clamp(96px, 17vh, 150px); width: auto; margin: 0 auto 14px; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #fff) drop-shadow(0 4px 10px rgba(10, 35, 81, .5)); }
-.nyb-msg p { margin: 0; color: #0a2351; text-align: center; text-wrap: balance; font-weight: 700; font-size: clamp(20px, 2.7vw, 36px); line-height: 1.6; }
-.nyb-msg .nyb-big { margin-top: 4px; color: #d81f3c; font-size: clamp(35px, 5.6vw, 72px); line-height: 1.45; }
-/* Each word has a thick white edge behind it, so that it can be read over any part of the page */
-.nyb-msg span { position: relative; display: inline-block; isolation: isolate; }
-.nyb-msg span::before {
-  content: attr(data-w); position: absolute; inset: 0; z-index: -1; color: #fff;
-  -webkit-text-stroke: .34em #fff; paint-order: stroke; stroke-linejoin: round;
-  filter: drop-shadow(0 3px 6px rgba(10, 35, 81, .45));
+.nyb-msg p { margin: 0; text-align: center; text-wrap: balance; font-weight: 700; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+.nyb-msg .nyb-from { color: #fff; font-size: clamp(24px, 3.5vw, 50px); line-height: 1.6; }
+.nyb-msg .nyb-big { margin-top: 4px; color: #ffd02e; font-size: clamp(35px, 5.6vw, 72px); line-height: 1.45; }
+.nyb-msg span { display: inline-block; }
+/* While the greeting shows, the page behind it is blurred and dimmed, so that every word is clear */
+.nyb::before {
+  content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .58);
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); opacity: 0; transition: opacity .4s; pointer-events: none;
 }
+.nyb.nyb-dim::before { opacity: 1; }
 .nyb-close {
   position: absolute; top: calc(var(--m-bar, 62px) + 12px); right: 14px; z-index: 2; width: 48px; height: 48px; padding: 0;
   border: 3px solid #fff; border-radius: 50%; background: #0a2351; color: #fff; font: 400 28px/40px sans-serif;
@@ -59,14 +60,14 @@
 .nyb-open #newBatchPopup { visibility: hidden; } /* the Rankers pop-up waits for the greeting to close */`;
   document.head.appendChild(style);
 
-  const words = s => s.split(" ").map(w => `<span data-w="${w}">${w}</span>`).join(" ");
+  const words = s => s.split(" ").map(w => `<span>${w}</span>`).join(" ");
   const box = document.createElement("div");
   box.className = "nyb";
   box.setAttribute("role", "region");
   box.lang = "hi";
   box.setAttribute("aria-labelledby", "nybText");
   box.innerHTML = `<div class="nyb-msg" id="nybText"><img src="verchas-logo.webp" alt="">
-    <p>${words("वर्चस अकेडमी की तरफ़ से आप सभी को")}</p>
+    <p class="nyb-from">${words("वर्चस अकेडमी की तरफ़ से आप सभी को")}</p>
     <p class="nyb-big">${words("नव वर्ष 2027 की हार्दिक शुभकामनाएँ")}</p></div>
     <button type="button" class="nyb-close" aria-label="बंद करें">&times;</button>`;
   document.body.appendChild(box);
@@ -153,6 +154,7 @@
   function greet() {
     let written = 0; // when the last word has appeared
     message.classList.add("nyb-show");
+    box.classList.add("nyb-dim");
     if (!still) {
       message.querySelector("img").animate(
         [{ transform: "scale(.2)", opacity: 0 }, { transform: "scale(1.1)", opacity: 1, offset: .7 }, { transform: "scale(1)" }],
